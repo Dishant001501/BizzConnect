@@ -1,0 +1,472 @@
+
+/* =====================================
+   PROBLEMS PAGE
+===================================== */
+
+.problems-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 4%;
+  background: #f3f3f0;
+  color: #171717;
+  box-sizing: border-box;
+}
+
+.problems-page *,
+.problems-page *::before,
+.problems-page *::after {
+  box-sizing: border-box;
+}
+
+.problems-container {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.problems-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 2px dotted #aaa;
+}
+
+.problems-heading h1 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.problems-heading h1 span {
+  color: #83b83d;
+}
+
+.problems-heading p {
+  max-width: 600px;
+  margin: 18px 0 0;
+  color: #686868;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   PROBLEMS GRID
+===================================== */
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+/* First row: 2 large cards */
+
+.problem-card:nth-child(1),
+.problem-card:nth-child(2) {
+  grid-column: span 15;
+  min-height: 240px;
+}
+
+/* Second row: 3 medium cards */
+
+.problem-card:nth-child(3),
+.problem-card:nth-child(4),
+.problem-card:nth-child(5) {
+  grid-column: span 10;
+  min-height: 220px;
+}
+
+/* Third row: 5 small cards */
+
+.problem-card:nth-child(n + 6) {
+  grid-column: span 6;
+  min-height: 210px;
+}
+
+/* =====================================
+   CARD DESIGN
+===================================== */
+
+.problem-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+  padding: 22px;
+  border: 1px solid #e1e1db;
+  border-radius: 18px;
+
+  /* Left and bottom ledge */
+  box-shadow:
+    -6px 0 0 #171717,
+    0 6px 0 #171717;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Lime gradient overlay */
+
+.problem-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+
+  background: linear-gradient(
+    to top,
+    rgba(183, 255, 85, 0.6) 0%,
+    rgba(183, 255, 85, 0.22) 45%,
+    rgba(183, 255, 85, 0) 100%
+  );
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.problem-card:hover::after {
+  opacity: 1;
+}
+
+/* =====================================
+   CARD HOVER EFFECT
+===================================== */
+
+/* Default hover: white cards */
+
+.problem-card:hover {
+  transform: translate(-3px, -3px);
+
+  box-shadow:
+    -8px 0 0 #171717,
+    0 10px 0 #171717,
+    0 20px 34px rgba(131, 184, 61, 0.35);
+}
+
+/* Dark cards: green shadow and green glow */
+
+.problem-card.dark:hover {
+  transform: translate(-3px, -3px);
+
+  box-shadow:
+    -8px 0 0 #83b83d,
+    0 10px 0 #83b83d,
+    0 20px 34px rgba(131, 184, 61, 0.35);
+}
+
+/* Lime cards: black shadow and black glow */
+
+.problem-card.lime:hover {
+  transform: translate(-3px, -3px);
+
+  box-shadow:
+    -8px 0 0 #171717,
+    0 10px 0 #171717,
+    0 20px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* Click / Active effect */
+
+.problem-card:active {
+  transform: translate(4px, 4px);
+
+  box-shadow:
+    -3px 0 0 #171717,
+    0 2px 0 #171717;
+}
+
+/* Black cards: keep green shadows when clicked */
+
+.problem-card.dark:active {
+  box-shadow:
+    -3px 0 0 #83b83d,
+    0 2px 0 #83b83d;
+}
+
+/* Large background number */
+
+.problem-number {
+  position: absolute;
+  top: -15px;
+  right: 12px;
+  font-size: 105px;
+  line-height: 1;
+  font-weight: 900;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+/* Card top */
+
+.problem-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.problem-category {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Card content */
+
+.problem-card-content {
+  position: relative;
+  z-index: 1;
+  margin-top: 25px;
+}
+
+.problem-index {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  opacity: 0.65;
+}
+
+.problem-card-content h2 {
+  max-width: 95%;
+  margin: 0;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.problem-card-content p {
+  max-width: 95%;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.72;
+}
+
+/* Card bottom */
+
+.problem-card-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.problem-card-bottom span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.problem-card-bottom svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.problem-card:hover .problem-card-bottom svg {
+  transform: translate(4px, -4px);
+}
+
+/* =====================================
+   THREE COLOR THEMES
+===================================== */
+
+/* LIME CARD */
+
+.problem-card.lime {
+  background: #b7ff55;
+  color: #171717;
+}
+
+.problem-card.lime .problem-category {
+  background: #171717;
+  color: #b7ff55;
+}
+
+/* BLACK CARD */
+
+.problem-card.dark {
+  background: #171717;
+  color: #ffffff;
+
+  /* Permanent green border and shadows */
+  border: 1px solid #83b83d;
+
+  box-shadow:
+    -6px 0 0 #83b83d,
+    0 6px 0 #83b83d;
+}
+
+.problem-card.dark .problem-category {
+  background: #b7ff55;
+  color: #171717;
+}
+
+/* WHITE CARD */
+
+.problem-card.white {
+  background: #ffffff;
+  color: #171717;
+}
+
+.problem-card.white .problem-category {
+  background: #171717;
+  color: #ffffff;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.problems-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid #d5d5ce;
+  color: #777;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .problems-page {
+    padding: 35px 4%;
+  }
+
+  .problems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .problem-card:nth-child(n) {
+    grid-column: span 1;
+    min-height: 230px;
+  }
+
+  .problem-card:nth-child(1),
+  .problem-card:nth-child(2) {
+    min-height: 250px;
+  }
+
+  .problem-card-content h2 {
+    font-size: 22px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .problems-page {
+    padding: 30px 5%;
+  }
+
+  .problems-heading {
+    align-items: flex-start;
+  }
+
+  .problems-heading h1 {
+    font-size: 32px;
+    letter-spacing: -1.5px;
+  }
+
+  .problems-heading p {
+    font-size: 13px;
+  }
+
+  .problems-count strong {
+    font-size: 40px;
+  }
+
+  .problems-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .problem-card:nth-child(n) {
+    grid-column: span 1;
+    min-height: 210px;
+    padding: 20px;
+  }
+
+  .problem-card-content h2 {
+    font-size: 23px;
+  }
+
+  .problem-number {
+    font-size: 85px;
+  }
+
+  .problems-footer {
+    flex-direction: column;
+    font-size: 8px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .problems-heading h1 {
+    font-size: 27px;
+  }
+
+  .problems-count strong {
+    font-size: 32px;
+  }
+
+  .problem-card-content h2 {
+    font-size: 20px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-card,
+  .problem-card::after,
+  .problem-card-bottom svg {
+    transition: none;
+  }
+}

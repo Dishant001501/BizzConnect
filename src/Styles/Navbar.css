@@ -1,0 +1,160 @@
+
+/* NAVBAR */
+
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 4%;
+  background: #f3f3f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #171717;
+  box-sizing: border-box;
+  border-bottom: 1px solid #deded9;
+  position: relative;
+  z-index: 100;
+}
+
+/* LOGO */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #171717;
+  white-space: nowrap;
+}
+
+/* NAVIGATION */
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 470px;
+  min-height: 48px;
+  padding: 6px 12px;
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-radius: 12px;
+}
+
+/* NAV LINKS */
+
+.nav-link {
+  height: 30px;
+  padding: 0 12px;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav-link-text {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.nav-link-text span {
+  display: block;
+  flex-shrink: 0;
+  height: 30px;
+  line-height: 30px;
+  color: #686868;
+  transition: color 0.3s ease;
+}
+
+/* KEEP TEXT REVEAL ANIMATION */
+
+.nav-link:hover .nav-link-text {
+  transform: translateY(-30px);
+}
+
+.nav-link:hover .nav-link-text span {
+  color: #83b83d;
+}
+
+/* RIGHT SIDE BUTTONS */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.business-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  background: #b7ff55;
+  border: 1px solid #b7ff55;
+  border-radius: 8px;
+  color: #171717;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.business-btn:hover {
+  background: #a3e846;
+  border-color: #a3e846;
+  transform: translateY(-2px);
+}
+
+.signin-btn {
+  color: #171717;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.signin-btn:hover {
+  color: #83b83d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px 4%;
+  }
+
+  .navbar-menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar-logo {
+    font-size: 17px;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .business-btn {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .nav-link {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,258 @@
+
+/* ========================================
+   EXPLORE STARTUPS BY CITY
+======================================== */
+
+.city-explore-section {
+  width: 100%;
+  padding: 75px 5%;
+  background: #f3f3f0;
+  color: #171717;
+  box-sizing: border-box;
+}
+
+.city-explore-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+}
+
+/* HEADING */
+
+.city-explore-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.city-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #719d35;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.city-explore-heading h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+}
+
+.city-explore-heading h2 span {
+  color: #83b83d;
+}
+
+.city-explore-heading p {
+  margin: 13px 0 0;
+  color: #77776f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.city-count {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border: 1px solid #dcdcd4;
+  border-radius: 30px;
+  color: #55554e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* CITY GRID */
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* CITY CARD */
+
+.city-card {
+  min-width: 0;
+  min-height: 82px;
+  padding: 17px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #171717;
+  border-radius: 12px;
+
+  box-shadow: 5px 6px 0 #171717;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.city-card:hover,
+.city-card.active {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 9px 0 #83b83d;
+}
+
+.city-card-text {
+  min-width: 0;
+}
+
+.city-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  color: #171717;
+  transition: color 0.3s ease;
+}
+
+.city-card span {
+  display: block;
+  color: #88887f;
+  font-size: 11px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.city-card:hover h3,
+.city-card.active h3 {
+  color: #ffffff;
+}
+
+.city-card:hover span,
+.city-card.active span {
+  color: #c4c4bc;
+}
+
+/* GREEN ARROW */
+
+.city-arrow {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  box-sizing: border-box;
+
+  background: #b7ff55;
+  color: #171717;
+  border-radius: 50%;
+
+  opacity: 1;
+  transform: none;
+
+  transition: transform 0.3s ease;
+}
+
+.city-card:hover .city-arrow,
+.city-card.active .city-arrow {
+  background: #b7ff55;
+  color: #171717;
+  transform: rotate(45deg);
+}
+
+/* SELECTION */
+
+.city-selection {
+  margin: 20px 0 0;
+  color: #77776f;
+  font-size: 13px;
+}
+
+.city-selection strong {
+  color: #171717;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .city-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .city-explore-section {
+    padding: 60px 5%;
+  }
+
+  .city-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .city-card {
+    min-height: 76px;
+    padding: 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+  .city-explore-section {
+    padding: 45px 6%;
+  }
+
+  .city-explore-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .city-explore-heading h2 {
+    font-size: 32px;
+  }
+
+  .city-explore-heading p {
+    font-size: 13px;
+  }
+
+  .city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .city-card {
+    min-height: 72px;
+    padding: 13px 12px;
+  }
+
+  .city-card h3 {
+    font-size: 13px;
+  }
+
+  .city-card span {
+    font-size: 10px;
+  }
+
+  .city-arrow {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .city-card,
+  .city-arrow {
+    transition: none;
+  }
+}
