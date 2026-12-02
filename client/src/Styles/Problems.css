@@ -1,133 +1,148 @@
-
-/* =====================================
+/* ========================================
    PROBLEMS PAGE
-===================================== */
+======================================== */
 
 .problems-page {
+  --problems-green: #b7ff55;
+  --problems-accent: #83b83d;
+  --problems-dark: #171717;
+
   width: 100%;
   min-height: 100vh;
-  padding: 45px 4%;
-  background: #f3f3f0;
-  color: #171717;
-  box-sizing: border-box;
-}
+  padding: 34px 5% 42px;
 
-.problems-page *,
-.problems-page *::before,
-.problems-page *::after {
-  box-sizing: border-box;
+  background: #f3f3f0;
+  color: var(--problems-dark);
+
+  color-scheme: light;
+  overflow-x: clip;
 }
 
 .problems-container {
   width: 100%;
-  max-width: 1700px;
+  max-width: 1450px;
   margin: 0 auto;
 }
 
-/* =====================================
-   HEADING
-===================================== */
+/* ========================================
+   PAGE HEADING
+======================================== */
 
 .problems-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 25px;
-  padding-bottom: 25px;
-  margin-bottom: 25px;
+  gap: 18px;
+
+  padding-bottom: 19px;
+  margin-bottom: 20px;
+
   border-bottom: 2px dotted #aaa;
 }
 
 .problems-heading h1 {
   margin: 0;
-  font-size: clamp(38px, 5vw, 65px);
+
+  font-size: clamp(30px, 3.8vw, 49px);
   font-weight: 900;
-  letter-spacing: -3px;
-  line-height: 1;
+  letter-spacing: -2px;
+  line-height: 1.05;
 }
 
 .problems-heading h1 span {
-  color: #83b83d;
+  color: var(--problems-accent);
 }
 
 .problems-heading p {
-  max-width: 600px;
-  margin: 18px 0 0;
+  max-width: 480px;
+  margin: 13px 0 0;
+
   color: #686868;
-  font-size: 15px;
+
+  font-size: 13px;
   line-height: 1.7;
 }
 
-/* =====================================
-   PROBLEMS GRID
-===================================== */
+/* ========================================
+   PROBLEMS BENTO GRID
+======================================== */
 
 .problems-grid {
   display: grid;
   grid-template-columns: repeat(30, minmax(0, 1fr));
-  gap: 22px;
+
+  gap: 16px;
   width: 100%;
 }
 
-/* First row: 2 large cards */
+/* FIRST ROW — TWO LARGE CARDS */
 
-.problem-card:nth-child(1),
-.problem-card:nth-child(2) {
+.problems-grid .problem-card:where(:nth-child(-n + 2)) {
   grid-column: span 15;
-  min-height: 240px;
+  min-height: 180px;
 }
 
-/* Second row: 3 medium cards */
+/* SECOND ROW — THREE MEDIUM CARDS */
 
-.problem-card:nth-child(3),
-.problem-card:nth-child(4),
-.problem-card:nth-child(5) {
+.problems-grid .problem-card:where(
+  :nth-child(n + 3):nth-child(-n + 5)
+) {
   grid-column: span 10;
-  min-height: 220px;
+  min-height: 165px;
 }
 
-/* Third row: 5 small cards */
+/* THIRD ROW — FIVE SMALL CARDS */
 
-.problem-card:nth-child(n + 6) {
+.problems-grid .problem-card:where(:nth-child(n + 6)) {
   grid-column: span 6;
-  min-height: 210px;
+  min-height: 160px;
 }
 
-/* =====================================
-   CARD DESIGN
-===================================== */
+/* ========================================
+   PROBLEM CARD
+======================================== */
 
-.problem-card {
+.problems-page .problem-card {
+  --problem-ledge: #171717;
+  --problem-glow: rgba(131, 184, 61, 0.35);
+
   position: relative;
   min-width: 0;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   overflow: hidden;
 
-  padding: 22px;
-  border: 1px solid #e1e1db;
-  border-radius: 18px;
+  padding: 16px;
 
-  /* Left and bottom ledge */
+  border: 1px solid #e1e1db;
+  border-radius: 14px;
+
   box-shadow:
-    -6px 0 0 #171717,
-    0 6px 0 #171717;
+    -5px 0 0 var(--problem-ledge),
+    0 5px 0 var(--problem-ledge);
 
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-/* Lime gradient overlay */
+/* ========================================
+   GRADIENT HOVER EFFECT
+======================================== */
 
-.problem-card::after {
+.problems-page .problem-card::after {
   content: "";
+
   position: absolute;
   z-index: 0;
+
   left: 0;
   right: 0;
   bottom: 0;
+
   height: 60%;
 
   background: linear-gradient(
@@ -138,312 +153,371 @@
   );
 
   opacity: 0;
-  transition: opacity 0.35s ease;
   pointer-events: none;
+
+  transition: opacity 0.35s ease;
 }
 
-.problem-card:hover::after {
+.problems-page .problem-card:hover::after {
   opacity: 1;
 }
 
-/* =====================================
-   CARD HOVER EFFECT
-===================================== */
+/* ========================================
+   CARD HOVER AND ACTIVE EFFECT
+======================================== */
 
-/* Default hover: white cards */
-
-.problem-card:hover {
+.problems-page .problem-card:hover {
   transform: translate(-3px, -3px);
 
   box-shadow:
-    -8px 0 0 #171717,
-    0 10px 0 #171717,
-    0 20px 34px rgba(131, 184, 61, 0.35);
+    -6px 0 0 var(--problem-ledge),
+    0 8px 0 var(--problem-ledge),
+    0 15px 26px var(--problem-glow);
 }
 
-/* Dark cards: green shadow and green glow */
-
-.problem-card.dark:hover {
-  transform: translate(-3px, -3px);
+.problems-page .problem-card:active {
+  transform: translate(3px, 3px);
 
   box-shadow:
-    -8px 0 0 #83b83d,
-    0 10px 0 #83b83d,
-    0 20px 34px rgba(131, 184, 61, 0.35);
+    -3px 0 0 var(--problem-ledge),
+    0 2px 0 var(--problem-ledge);
 }
 
-/* Lime cards: black shadow and black glow */
+/* ========================================
+   BACKGROUND NUMBER
+======================================== */
 
-.problem-card.lime:hover {
-  transform: translate(-3px, -3px);
-
-  box-shadow:
-    -8px 0 0 #171717,
-    0 10px 0 #171717,
-    0 20px 34px rgba(0, 0, 0, 0.35);
-}
-
-/* Click / Active effect */
-
-.problem-card:active {
-  transform: translate(4px, 4px);
-
-  box-shadow:
-    -3px 0 0 #171717,
-    0 2px 0 #171717;
-}
-
-/* Black cards: keep green shadows when clicked */
-
-.problem-card.dark:active {
-  box-shadow:
-    -3px 0 0 #83b83d,
-    0 2px 0 #83b83d;
-}
-
-/* Large background number */
-
-.problem-number {
+.problems-page .problem-number {
   position: absolute;
-  top: -15px;
-  right: 12px;
-  font-size: 105px;
+
+  top: -11px;
+  right: 9px;
+
+  font-size: 80px;
   line-height: 1;
   font-weight: 900;
+
   opacity: 0.09;
   pointer-events: none;
 }
 
-/* Card top */
+/* KEEP CONTENT ABOVE GRADIENT */
 
-.problem-card-top {
+.problems-page :is(
+  .problem-card-top,
+  .problem-card-content,
+  .problem-card-bottom
+) {
   position: relative;
   z-index: 1;
+}
+
+/* ========================================
+   CARD TOP
+======================================== */
+
+.problems-page .problem-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 7px;
 }
 
-.problem-category {
+.problems-page .problem-card-top svg {
+  max-width: 24px;
+  max-height: 24px;
+  flex-shrink: 0;
+}
+
+.problems-page .problem-category {
   display: inline-block;
   width: fit-content;
-  padding: 6px 9px;
+  max-width: 100%;
+
+  padding: 5px 7px;
+
   border-radius: 4px;
-  font-size: 9px;
+
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.7px;
+
+  overflow-wrap: anywhere;
 }
 
-/* Card content */
+/* ========================================
+   CARD CONTENT
+======================================== */
 
-.problem-card-content {
-  position: relative;
-  z-index: 1;
-  margin-top: 25px;
+.problems-page .problem-card-content {
+  margin-top: 18px;
 }
 
-.problem-index {
+.problems-page .problem-index {
   display: block;
-  margin-bottom: 9px;
-  font-size: 9px;
+  margin-bottom: 7px;
+
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1px;
+
   opacity: 0.65;
 }
 
-.problem-card-content h2 {
-  max-width: 95%;
+.problems-page .problem-card-content h2 {
+  max-width: 100%;
   margin: 0;
-  font-size: clamp(18px, 2vw, 28px);
+
+  font-size: clamp(16px, 1.5vw, 21px);
   line-height: 1.25;
   font-weight: 800;
-  letter-spacing: -0.7px;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
 }
 
-.problem-card-content p {
-  max-width: 95%;
-  margin: 10px 0 0;
+.problems-page .problem-card-content p {
+  max-width: 100%;
+  margin: 8px 0 0;
+
   font-size: 12px;
   line-height: 1.6;
+
   opacity: 0.72;
+  overflow-wrap: anywhere;
 }
 
-/* Card bottom */
+/* ========================================
+   CARD BOTTOM
+======================================== */
 
-.problem-card-bottom {
-  position: relative;
-  z-index: 1;
+.problems-page .problem-card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 25px;
-  padding-top: 12px;
+  gap: 8px;
+
+  margin-top: 18px;
+  padding-top: 9px;
+
   border-top: 1px solid rgba(128, 128, 128, 0.3);
 }
 
-.problem-card-bottom span {
-  font-size: 9px;
+.problems-page .problem-card-bottom span {
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.7px;
+
+  overflow-wrap: anywhere;
 }
 
-.problem-card-bottom svg {
+.problems-page .problem-card-bottom svg {
+  width: 16px;
+  height: 16px;
+
   flex-shrink: 0;
+
   transition: transform 0.25s ease;
 }
 
-.problem-card:hover .problem-card-bottom svg {
-  transform: translate(4px, -4px);
+.problems-page .problem-card:hover .problem-card-bottom svg {
+  transform: translate(3px, -3px);
 }
 
-/* =====================================
-   THREE COLOR THEMES
-===================================== */
+/* ========================================
+   LIME CARD THEME
+======================================== */
 
-/* LIME CARD */
+.problems-page .problem-card.lime {
+  --problem-glow: rgba(0, 0, 0, 0.35);
 
-.problem-card.lime {
-  background: #b7ff55;
-  color: #171717;
+  background: var(--problems-green);
+  color: var(--problems-dark);
 }
 
-.problem-card.lime .problem-category {
-  background: #171717;
-  color: #b7ff55;
+.problems-page .problem-card.lime .problem-category {
+  background: var(--problems-dark);
+  color: var(--problems-green);
 }
 
-/* BLACK CARD */
+/* ========================================
+   DARK CARD THEME
+======================================== */
 
-.problem-card.dark {
-  background: #171717;
+.problems-page .problem-card.dark {
+  --problem-ledge: #83b83d;
+
+  background: var(--problems-dark);
   color: #ffffff;
 
-  /* Permanent green border and shadows */
-  border: 1px solid #83b83d;
-
-  box-shadow:
-    -6px 0 0 #83b83d,
-    0 6px 0 #83b83d;
+  border-color: var(--problems-accent);
 }
 
-.problem-card.dark .problem-category {
-  background: #b7ff55;
-  color: #171717;
+.problems-page .problem-card.dark .problem-category {
+  background: var(--problems-green);
+  color: var(--problems-dark);
 }
 
-/* WHITE CARD */
+/* ========================================
+   WHITE CARD THEME
+======================================== */
 
-.problem-card.white {
+.problems-page .problem-card.white {
   background: #ffffff;
-  color: #171717;
+  color: var(--problems-dark);
 }
 
-.problem-card.white .problem-category {
-  background: #171717;
+.problems-page .problem-card.white .problem-category {
+  background: var(--problems-dark);
   color: #ffffff;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* ========================================
+   PAGE FOOTER
+======================================== */
 
 .problems-footer {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
-  margin-top: 25px;
-  padding-top: 17px;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding-top: 13px;
+
   border-top: 1px solid #d5d5ce;
+
   color: #777;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
 }
 
-/* =====================================
-   TABLET
-===================================== */
+/* ========================================
+   LAPTOP RESPONSIVE
+======================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .problems-page {
-    padding: 35px 4%;
+    padding: 30px 4% 38px;
   }
 
+  .problems-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .problems-grid .problem-card:where(:nth-child(-n + 2)) {
+    grid-column: span 3;
+  }
+
+  .problems-grid .problem-card:where(
+    :nth-child(n + 3):nth-child(-n + 5)
+  ) {
+    grid-column: span 2;
+  }
+
+  .problems-grid .problem-card:where(:nth-child(n + 6)) {
+    grid-column: span 2;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
   .problems-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
-  .problem-card:nth-child(n) {
+  .problems-grid .problem-card {
     grid-column: span 1;
-    min-height: 230px;
+    min-height: 185px;
   }
 
-  .problem-card:nth-child(1),
-  .problem-card:nth-child(2) {
-    min-height: 250px;
+  .problems-grid .problem-card:where(:nth-child(-n + 2)) {
+    min-height: 195px;
   }
 
-  .problem-card-content h2 {
-    font-size: 22px;
+  .problems-page .problem-card-content h2 {
+    font-size: 19px;
   }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
 
 @media (max-width: 600px) {
   .problems-page {
-    padding: 30px 5%;
+    padding: 28px 5% 35px;
   }
 
   .problems-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .problems-heading h1 {
-    font-size: 32px;
+    font-size: clamp(28px, 7vw, 34px);
     letter-spacing: -1.5px;
   }
 
   .problems-heading p {
-    font-size: 13px;
+    margin-top: 10px;
+    font-size: 14px;
   }
 
   .problems-count strong {
-    font-size: 40px;
+    font-size: 32px;
   }
 
   .problems-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
-  .problem-card:nth-child(n) {
+  .problems-grid .problem-card {
     grid-column: span 1;
-    min-height: 210px;
-    padding: 20px;
+    min-height: 190px;
+    padding: 17px;
   }
 
-  .problem-card-content h2 {
-    font-size: 23px;
+  .problems-page .problem-card {
+    box-shadow:
+      -4px 0 0 var(--problem-ledge),
+      0 4px 0 var(--problem-ledge);
   }
 
-  .problem-number {
-    font-size: 85px;
+  .problems-page .problem-card:hover {
+    box-shadow:
+      -5px 0 0 var(--problem-ledge),
+      0 6px 0 var(--problem-ledge);
+  }
+
+  .problems-page .problem-card-content h2 {
+    font-size: 20px;
+  }
+
+  .problems-page .problem-card-content p {
+    font-size: 13px;
+  }
+
+  .problems-page .problem-number {
+    font-size: 72px;
   }
 
   .problems-footer {
     flex-direction: column;
-    font-size: 8px;
+    font-size: 10px;
   }
 }
 
-/* =====================================
+/* ========================================
    SMALL MOBILE
-===================================== */
+======================================== */
 
 @media (max-width: 380px) {
   .problems-heading h1 {
@@ -451,22 +525,40 @@
   }
 
   .problems-count strong {
-    font-size: 32px;
+    font-size: 28px;
   }
 
-  .problem-card-content h2 {
-    font-size: 20px;
+  .problems-page .problem-card-content h2 {
+    font-size: 18px;
   }
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.problems-page a:focus-visible,
+.problems-page button:focus-visible {
+  outline: 2px solid var(--problems-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .problem-card,
-  .problem-card::after,
-  .problem-card-bottom svg {
-    transition: none;
+  .problems-page *,
+  .problems-page *::before,
+  .problems-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .problems-page .problem-card:hover,
+  .problems-page .problem-card:active,
+  .problems-page .problem-card:hover .problem-card-bottom svg {
+    transform: none;
   }
 }

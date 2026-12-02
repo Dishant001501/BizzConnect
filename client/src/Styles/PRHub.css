@@ -1,62 +1,72 @@
-/* Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500&display=swap");
 
-/* =========================================
-   PR HUB - BASE
-========================================= */
+/* ========================================
+   PR HUB PAGE
+======================================== */
 
 .pr-page {
+  --pr-max-width: 1450px;
+  --pr-serif: "Fraunces", Georgia, serif;
+  --pr-mono: "JetBrains Mono", ui-monospace, monospace;
+
   width: 100%;
   min-height: 100vh;
   margin: 0;
-  padding: 55px 5% 35px;
+  padding: 40px 5% 30px;
   background: #f3f3f0;
   color: #171717;
   overflow-x: clip;
+  color-scheme: light;
 }
 
-.pr-page {
-  --pr-serif: "Fraunces", Georgia, serif;
-  --pr-mono: "JetBrains Mono", ui-monospace, monospace;
+.pr-lead,
+.pr-intro,
+.pr-editorial-divider,
+.pr-releases-section,
+.pr-submit-banner,
+.pr-page-bottom {
+  width: 100%;
+  max-width: var(--pr-max-width);
+  margin-inline: auto;
 }
 
 .pr-page--list {
-  padding-top: 40px;
+  padding-top: 30px;
 }
 
-/* =========================================
-   LEAD BANNER + LATEST ON THE WIRE
-========================================= */
+/* ========================================
+   LEAD BANNER
+======================================== */
 
 .pr-lead {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 30px;
   align-items: stretch;
-  padding: 10px 0 55px;
+  padding: 8px 0 40px;
 }
 
 .pr-lead-banner {
   position: relative;
   min-width: 0;
-  min-height: 540px;
+  min-height: 410px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 19px;
   background: #171717;
   color: #fff;
   cursor: pointer;
-  box-shadow: 8px 8px 0 #83b83d;
+  box-shadow: 6px 6px 0 #83b83d;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pr-lead-banner:hover {
   transform: translate(-3px, -3px);
   box-shadow:
-    11px 11px 0 #83b83d,
-    14px 22px 34px rgba(131, 184, 61, 0.35);
+    8px 8px 0 #83b83d,
+    11px 17px 26px rgba(131, 184, 61, 0.35);
 }
 
 .pr-lead-banner:active {
@@ -117,37 +127,37 @@
 .pr-lead-stamp {
   position: absolute;
   z-index: 2;
-  top: 26px;
-  right: 28px;
-  padding: 6px 14px;
+  top: 20px;
+  right: 21px;
+  padding: 5px 10px;
   border: 3px solid #b7ff55;
-  border-radius: 8px;
+  border-radius: 6px;
   color: #b7ff55;
   font-family: var(--pr-mono);
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   transform: rotate(8deg);
 }
 
 .pr-lead-content {
   position: relative;
   z-index: 2;
-  padding: 40px 40px 36px;
+  padding: 30px 30px 27px;
 }
 
 .pr-lead-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
 }
 
 .pr-lead-company {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 13px;
+  padding: 5px 10px;
   border-radius: 30px;
   background: #fff;
   color: #171717;
@@ -172,34 +182,34 @@
 }
 
 .pr-lead-content h1 {
-  max-width: 720px;
-  margin: 18px 0 0;
+  max-width: 550px;
+  margin: 14px 0 0;
   font-family: var(--pr-serif);
-  font-size: clamp(32px, 3.8vw, 52px);
+  font-size: clamp(27px, 3vw, 40px);
   line-height: 1.06;
-  letter-spacing: -1.5px;
+  letter-spacing: -1px;
   font-weight: 700;
 }
 
 .pr-lead-content p {
-  max-width: 560px;
-  margin: 16px 0 0;
+  max-width: 440px;
+  margin: 12px 0 0;
   color: #d3d8cf;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .pr-lead-link {
-  margin-top: 22px;
-  padding: 10px 0;
+  margin-top: 15px;
+  padding: 8px 0;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border: none;
   background: transparent;
   color: #b7ff55;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -212,7 +222,9 @@
   transform: translateX(5px);
 }
 
-/* Latest on the wire */
+/* ========================================
+   LATEST ON THE WIRE
+======================================== */
 
 .pr-wire {
   min-width: 0;
@@ -224,15 +236,15 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 15px;
-  padding-bottom: 14px;
+  gap: 12px;
+  padding-bottom: 11px;
   border-bottom: 1px solid #171717;
 }
 
 .pr-wire-heading h2 {
   margin: 0;
   font-family: var(--pr-serif);
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: clamp(19px, 1.8vw, 23px);
   line-height: 1.1;
   letter-spacing: -0.5px;
   font-weight: 700;
@@ -258,8 +270,8 @@
   content: "";
   position: absolute;
   left: 5px;
-  top: 28px;
-  bottom: 28px;
+  top: 24px;
+  bottom: 24px;
   width: 2px;
   background: #d9ddd3;
 }
@@ -269,8 +281,8 @@
   flex: 1;
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  padding: 16px 0;
+  gap: 14px;
+  padding: 12px 0;
   border-bottom: 1px solid #e3e6de;
 }
 
@@ -298,24 +310,24 @@
 }
 
 .pr-wire-text h3 {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   font-family: var(--pr-serif);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.25;
   letter-spacing: -0.2px;
   font-weight: 600;
 }
 
-/* =========================================
+/* ========================================
    INTRO SECTION
-========================================= */
+======================================== */
 
 .pr-intro {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 55px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
   align-items: stretch;
-  padding: 25px 0 55px;
+  padding: 19px 0 40px;
 }
 
 .pr-intro-heading {
@@ -335,7 +347,7 @@
 }
 
 .pr-eyebrow {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .pr-eyebrow-dot {
@@ -348,9 +360,9 @@
 
 .pr-intro-heading h1 {
   margin: 0;
-  font-size: clamp(48px, 6.2vw, 88px);
+  font-size: clamp(38px, 4.8vw, 66px);
   line-height: 0.96;
-  letter-spacing: -5px;
+  letter-spacing: -3.5px;
   font-weight: 800;
 }
 
@@ -360,10 +372,10 @@
 }
 
 .pr-intro-heading > p {
-  max-width: 440px;
-  margin-top: 28px;
+  max-width: 400px;
+  margin-top: 21px;
   color: #686868;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
@@ -371,9 +383,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 38px;
+  padding-top: 28px;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -385,26 +397,26 @@
   background: #83b83d;
 }
 
-/* =========================================
+/* ========================================
    LATEST ANNOUNCEMENTS
-========================================= */
+======================================== */
 
 .pr-latest-panel {
   min-width: 0;
-  padding: 28px;
+  padding: 21px;
   display: flex;
   flex-direction: column;
   background: #171717;
   color: #fff;
-  border-radius: 18px;
+  border-radius: 14px;
 }
 
 .pr-latest-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 15px;
-  padding-bottom: 22px;
+  gap: 12px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #393939;
 }
 
@@ -414,8 +426,8 @@
 }
 
 .pr-latest-heading h2 {
-  margin-top: 9px;
-  font-size: clamp(21px, 2.1vw, 29px);
+  margin-top: 7px;
+  font-size: clamp(19px, 1.8vw, 23px);
   line-height: 1.15;
   letter-spacing: -1px;
 }
@@ -455,8 +467,8 @@
 .pr-latest-item {
   display: grid;
   grid-template-columns: 15px minmax(0, 1fr) 20px;
-  gap: 12px;
-  padding: 15px 0;
+  gap: 9px;
+  padding: 12px 0;
   border-bottom: 1px solid #303030;
 }
 
@@ -479,7 +491,7 @@
 .pr-latest-connector {
   position: absolute;
   top: 15px;
-  bottom: -25px;
+  bottom: -19px;
   width: 1px;
   background: #505050;
 }
@@ -538,7 +550,7 @@
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
-  padding-top: 17px;
+  padding-top: 13px;
   color: #999;
   font-size: 8px;
   font-weight: 800;
@@ -549,14 +561,14 @@
   color: #b7ff55;
 }
 
-/* =========================================
-   EDITORIAL DIVIDER
-========================================= */
+/* ========================================
+   EDITORIAL TICKER
+======================================== */
 
 .pr-editorial-divider {
   overflow: hidden;
-  padding: 16px 0;
-  margin-bottom: 55px;
+  padding: 12px 0;
+  margin-bottom: 40px;
   border-top: 1px solid #d9d9d2;
   border-bottom: 1px solid #d9d9d2;
   color: #777;
@@ -602,8 +614,8 @@
 .pr-ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 56px;
-  padding-right: 56px;
+  gap: 42px;
+  padding-right: 42px;
   white-space: nowrap;
 }
 
@@ -620,42 +632,37 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pr-ticker-track {
-    animation: none;
-  }
-}
-
-/* =========================================
-   RELEASES HEADING
-========================================= */
+/* ========================================
+   PRESS RELEASES HEADING
+======================================== */
 
 .pr-releases-section {
-  padding-bottom: 60px;
+  padding-bottom: 44px;
 }
 
 .pr-releases-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 25px;
-  margin-bottom: 30px;
+  gap: 19px;
+  margin-bottom: 22px;
 }
 
 .pr-releases-heading .pr-section-eyebrow {
   color: #78a936;
-  margin-bottom: 13px;
+  margin-bottom: 10px;
 }
 
 .pr-releases-heading h2 {
-  font-size: clamp(34px, 4vw, 54px);
+  font-size: clamp(27px, 3.1vw, 41px);
   line-height: 1.05;
-  letter-spacing: -2.5px;
+  letter-spacing: -1.8px;
   font-weight: 800;
 }
 
@@ -664,7 +671,7 @@
 }
 
 .pr-releases-heading p {
-  margin-top: 12px;
+  margin-top: 9px;
   color: #777;
   font-size: 13px;
   line-height: 1.7;
@@ -678,7 +685,7 @@
 }
 
 .pr-release-count strong {
-  font-size: 43px;
+  font-size: 33px;
   line-height: 1;
   letter-spacing: -2px;
 }
@@ -691,24 +698,24 @@
   letter-spacing: 1.5px;
 }
 
-/* =========================================
+/* ========================================
    SEARCH AND FILTERS
-========================================= */
+======================================== */
 
 .pr-filter-area {
-  margin-bottom: 28px;
+  margin-bottom: 21px;
 }
 
 .pr-search-box {
   width: 100%;
-  min-height: 54px;
+  min-height: 40px;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 0 18px;
+  gap: 10px;
+  padding: 0 13px;
   background: #fff;
   border: 1px solid #deded9;
-  border-radius: 9px;
+  border-radius: 7px;
   color: #83b83d;
   transition: border-color 0.25s ease;
 }
@@ -736,19 +743,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 18px;
-  margin-top: 18px;
+  gap: 13px;
+  margin-top: 13px;
 }
 
 .pr-category-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .pr-category-btn {
-  padding: 9px 14px;
+  padding: 7px 11px;
   border: 1px solid #d9d9d2;
   border-radius: 30px;
   background: transparent;
@@ -797,32 +804,25 @@
   color: #171717;
 }
 
-/* ========================================
-   CATEGORY FILTER BUTTONS
-======================================== */
+/* SCOPED CATEGORY BUTTONS */
 
-.category-filter,
-.category-btn,
-.category-pill {
+.pr-page .category-filter,
+.pr-page .category-btn,
+.pr-page .category-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  padding: 12px 20px;
-  min-height: 44px;
-
+  padding: 7px 12px;
+  min-height: 32px;
   background: #f3f3f0;
-  color: #333333;
-
+  color: #333;
   border: 1px solid #d8d8d2;
   border-radius: 50px;
-
   font-family: inherit;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.1px;
-
   white-space: nowrap;
   cursor: pointer;
 
@@ -833,81 +833,59 @@
     transform 0.25s ease;
 }
 
-/* Hover effect */
-
-.category-filter:hover,
-.category-btn:hover,
-.category-pill:hover {
+.pr-page .category-filter:hover,
+.pr-page .category-btn:hover,
+.pr-page .category-pill:hover {
   background: #e8e8e2;
   color: #171717;
   border-color: #bdbdb5;
   transform: translateY(-2px);
 }
 
-/* Active category */
-
-.category-filter.active,
-.category-btn.active,
-.category-pill.active,
-.category-filter[aria-pressed="true"],
-.category-btn[aria-pressed="true"],
-.category-pill[aria-pressed="true"] {
+.pr-page .category-filter.active,
+.pr-page .category-btn.active,
+.pr-page .category-pill.active,
+.pr-page .category-filter[aria-pressed="true"],
+.pr-page .category-btn[aria-pressed="true"],
+.pr-page .category-pill[aria-pressed="true"] {
   background: #b7ff55;
   color: #171717;
   border-color: #b7ff55;
   font-weight: 700;
 }
 
-/* Keyboard accessibility */
-
-.category-filter:focus-visible,
-.category-btn:focus-visible,
-.category-pill:focus-visible {
+.pr-page .category-filter:focus-visible,
+.pr-page .category-btn:focus-visible,
+.pr-page .category-pill:focus-visible {
   outline: 3px solid #83b83d;
   outline-offset: 3px;
 }
 
-/* Category button container */
-
-.category-filters,
-.category-buttons,
-.category-list {
+.pr-page .category-filters,
+.pr-page .category-buttons,
+.pr-page .category-list {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 7px;
 }
 
-/* Responsive */
-
-@media (max-width: 600px) {
-  .category-filter,
-  .category-btn,
-  .category-pill {
-    padding: 10px 16px;
-    min-height: 40px;
-    font-size: 13px;
-  }
-
-  .category-filters,
-  .category-buttons,
-  .category-list {
-    gap: 8px;
-  }
-}
-
-/* =========================================
-   PRESS RELEASE CARDS - BENTO LAYOUT
-========================================= */
+/* ========================================
+   PRESS RELEASE BENTO GRID
+======================================== */
 
 .pr-card-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense;
-  gap: 22px;
+  gap: 16px;
   width: 100%;
   padding-bottom: 10px;
 }
+
+/* ========================================
+   PRESS RELEASE CARD
+======================================== */
 
 .pr-card {
   position: relative;
@@ -916,25 +894,26 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #e1e1db;
-  border-radius: 26px;
+  border-radius: 19px;
   background: #fff;
   color: #171717;
 
-  /* LEFT AND BOTTOM BLACK LEDGE */
   box-shadow:
-    -6px 0 0 #171717,
-    0 6px 0 #171717;
+    -5px 0 0 #171717,
+    0 5px 0 #171717;
 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .pr-card:hover {
   transform: translateY(-4px);
 
   box-shadow:
-    -8px 0 0 #171717,
-    0 10px 0 #171717,
-    0 20px 34px rgba(131, 184, 61, 0.35);
+    -6px 0 0 #171717,
+    0 8px 0 #171717,
+    0 15px 26px rgba(131, 184, 61, 0.35);
 }
 
 .pr-card:active {
@@ -945,6 +924,8 @@
     0 2px 0 #171717;
 }
 
+/* GRADIENT HOVER EFFECT */
+
 .pr-card::after {
   content: "";
   position: absolute;
@@ -953,12 +934,14 @@
   right: 0;
   bottom: 0;
   height: 60%;
+
   background: linear-gradient(
     to top,
     rgba(183, 255, 85, 0.6) 0%,
     rgba(183, 255, 85, 0.22) 45%,
     rgba(183, 255, 85, 0) 100%
   );
+
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -976,34 +959,39 @@
   grid-column: 1 / -1;
 }
 
-/* Card image */
+/* ========================================
+   CARD IMAGES
+======================================== */
 
 .pr-card-image {
   position: relative;
   z-index: 1;
-  flex: 0 0 200px;
-  height: 200px;
-  margin: 12px 12px 0;
+  flex: 0 0 150px;
+  height: 150px;
+  margin: 9px 9px 0;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 13px;
   background: #deded9;
 }
 
 .pr-card--wide .pr-card-image {
-  flex-basis: 250px;
-  height: 250px;
+  flex-basis: 190px;
+  height: 190px;
 }
 
 .pr-card--full .pr-card-image {
-  flex-basis: 300px;
-  height: 300px;
+  flex-basis: 225px;
+  height: 225px;
 }
 
 .pr-card-image::after {
   content: "";
   position: absolute;
   inset: 50% 0 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.45)
+  );
   pointer-events: none;
 }
 
@@ -1020,21 +1008,27 @@
   transform: scale(1.05);
 }
 
+/* COMPANY LABEL */
+
 .pr-card-company {
   position: absolute;
   z-index: 1;
-  left: 12px;
-  bottom: 12px;
-  max-width: calc(100% - 24px);
+  left: 9px;
+  bottom: 9px;
+  max-width: calc(100% - 18px);
+
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
+
+  padding: 5px 9px;
   border-radius: 30px;
   background: #fff;
   color: #171717;
+
   font-size: 11px;
   font-weight: 700;
+
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1049,24 +1043,29 @@
   background: #83b83d;
 }
 
-/* Card content */
+/* ========================================
+   CARD CONTENT
+======================================== */
 
 .pr-card-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+
   position: relative;
   z-index: 1;
+
   min-width: 0;
-  padding: 16px 18px 18px;
+  padding: 12px 14px 14px;
 }
 
 .pr-card-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+
   color: #777;
   font-size: 9px;
   font-weight: 800;
@@ -1081,7 +1080,7 @@
 
 .pr-card-content h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.28;
   letter-spacing: -0.5px;
   font-weight: 800;
@@ -1089,24 +1088,28 @@
 
 .pr-card--wide .pr-card-content h3,
 .pr-card--full .pr-card-content h3 {
-  font-size: 26px;
+  font-size: 21px;
   line-height: 1.15;
   letter-spacing: -1px;
 }
 
 .pr-card-link {
   margin-top: auto;
-  padding: 8px 0 0;
+  padding: 6px 0 0;
+
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: 6px;
+
   border: none;
   background: transparent;
   color: #4f7a14;
+
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
+
   cursor: pointer;
 }
 
@@ -1118,20 +1121,22 @@
   transform: translateX(4px);
 }
 
-/* =========================================
+/* ========================================
    EMPTY STATE
-========================================= */
+======================================== */
 
 .pr-empty-state {
-  min-height: 270px;
+  min-height: 205px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
+
   background: #fff;
   border: 1px solid #deded9;
-  border-radius: 15px;
+  border-radius: 12px;
   text-align: center;
 }
 
@@ -1140,7 +1145,7 @@
 }
 
 .pr-empty-state h3 {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .pr-empty-state p {
@@ -1150,7 +1155,7 @@
 
 .pr-empty-state button {
   margin-top: 8px;
-  padding: 11px 16px;
+  padding: 9px 13px;
   border: none;
   border-radius: 6px;
   background: #b7ff55;
@@ -1161,39 +1166,44 @@
   cursor: pointer;
 }
 
-/* =========================================
+/* ========================================
    PAGINATION
-========================================= */
+======================================== */
 
 .pr-pagination {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 22px;
-  margin-top: 45px;
+  gap: 15px;
+  margin-top: 33px;
 }
 
 .pr-page-numbers {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pr-page-numbers button,
 .pr-page-arrow {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 12px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border: 1px solid #d8d8d1;
   border-radius: 5px;
+
   background: transparent;
   color: #171717;
+
   font-family: inherit;
   font-size: 11px;
   font-weight: 800;
+
   cursor: pointer;
   transition: 0.25s ease;
 }
@@ -1230,7 +1240,7 @@
 }
 
 .pr-pagination-summary {
-  margin: 38px 0 0;
+  margin: 28px 0 0;
   text-align: center;
   color: #888;
   font-size: 9px;
@@ -1239,37 +1249,44 @@
 }
 
 .pr-pagination-summary + .pr-pagination {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
-/* =========================================
-   SUBMIT BANNER
-========================================= */
+/* ========================================
+   SUBMIT PRESS RELEASE BANNER
+======================================== */
 
 .pr-submit-banner {
   position: relative;
-  min-height: 245px;
+  min-height: 185px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 19px;
+
   overflow: hidden;
-  padding: 42px 5%;
-  border-radius: 18px;
+  padding: 31px 5%;
+
+  border-radius: 14px;
   background: #171717;
   color: #fff;
-  box-shadow: 8px 8px 0 #83b83d;
+
+  box-shadow: 6px 6px 0 #83b83d;
 }
 
 .pr-submit-decoration {
   position: absolute;
   right: 25%;
-  top: -90px;
+  top: -65px;
+
   color: rgba(183, 255, 85, 0.055);
-  font-size: 270px;
+
+  font-size: 205px;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -20px;
+  letter-spacing: -15px;
+
   pointer-events: none;
 }
 
@@ -1286,10 +1303,10 @@
 }
 
 .pr-submit-content h2 {
-  margin-top: 15px;
-  font-size: clamp(30px, 4vw, 49px);
+  margin-top: 11px;
+  font-size: clamp(25px, 3.1vw, 37px);
   line-height: 1.04;
-  letter-spacing: -2px;
+  letter-spacing: -1.5px;
   font-weight: 800;
 }
 
@@ -1301,20 +1318,25 @@
 .pr-submit-button {
   position: relative;
   z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 13px;
   flex-shrink: 0;
-  padding: 16px 20px;
+
+  padding: 12px 15px;
+
   border: none;
   border-radius: 6px;
   background: #b7ff55;
   color: #171717;
+
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.8px;
+
   cursor: pointer;
   transition: 0.3s ease;
 }
@@ -1324,24 +1346,26 @@
   transform: translateY(-4px);
 }
 
-/* =========================================
-   BOTTOM LINE
-========================================= */
+/* ========================================
+   PAGE BOTTOM
+======================================== */
 
 .pr-page-bottom {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  padding-top: 22px;
+
+  padding-top: 16px;
+
   color: #888;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.2px;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
 
 @media (max-width: 900px) {
   .pr-page {
@@ -1354,7 +1378,7 @@
   }
 
   .pr-intro-heading h1 {
-    font-size: clamp(44px, 6vw, 68px);
+    font-size: clamp(38px, 5.5vw, 56px);
     letter-spacing: -3.5px;
   }
 
@@ -1368,7 +1392,7 @@
   }
 
   .pr-lead-banner {
-    min-height: 480px;
+    min-height: 400px;
   }
 
   .pr-card-grid {
@@ -1376,24 +1400,24 @@
   }
 
   .pr-card-image {
-    flex-basis: 180px;
-    height: 180px;
+    flex-basis: 155px;
+    height: 155px;
   }
 
   .pr-card--wide .pr-card-image {
-    flex-basis: 230px;
-    height: 230px;
+    flex-basis: 195px;
+    height: 195px;
   }
 
   .pr-card--full .pr-card-image {
-    flex-basis: 260px;
-    height: 260px;
+    flex-basis: 225px;
+    height: 225px;
   }
 }
 
-/* =========================================
+/* ========================================
    SMALL TABLET
-========================================= */
+======================================== */
 
 @media (max-width: 800px) {
   .pr-intro {
@@ -1402,7 +1426,7 @@
   }
 
   .pr-intro-heading h1 {
-    font-size: clamp(52px, 9vw, 78px);
+    font-size: clamp(40px, 8vw, 60px);
   }
 
   .pr-intro-bottom {
@@ -1423,9 +1447,9 @@
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
 
 @media (max-width: 600px) {
   .pr-page {
@@ -1444,7 +1468,7 @@
   }
 
   .pr-intro-heading h1 {
-    font-size: clamp(42px, 11vw, 62px);
+    font-size: clamp(38px, 10vw, 52px);
     letter-spacing: -2.8px;
   }
 
@@ -1472,7 +1496,7 @@
   }
 
   .pr-lead-banner {
-    min-height: 420px;
+    min-height: 365px;
     border-radius: 18px;
     box-shadow: 5px 5px 0 #83b83d;
   }
@@ -1572,13 +1596,27 @@
     font-size: 10px;
   }
 
+  .pr-page .category-filter,
+  .pr-page .category-btn,
+  .pr-page .category-pill {
+    padding: 8px 12px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .pr-page .category-filters,
+  .pr-page .category-buttons,
+  .pr-page .category-list {
+    gap: 8px;
+  }
+
   .pr-card-grid {
     gap: 16px 12px;
   }
 
-  /* LEFT AND BOTTOM LEDGES ON MOBILE */
   .pr-card {
     border-radius: 18px;
+
     box-shadow:
       -4px 0 0 #171717,
       0 4px 0 #171717;
@@ -1593,9 +1631,6 @@
   .pr-card-image {
     margin: 8px 8px 0;
     border-radius: 12px;
-  }
-
-  .pr-card-image {
     flex-basis: 130px;
     height: 130px;
   }
@@ -1627,7 +1662,7 @@
   }
 
   .pr-submit-banner {
-    min-height: 270px;
+    min-height: 220px;
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;
@@ -1638,7 +1673,7 @@
   }
 
   .pr-submit-content h2 {
-    font-size: 35px;
+    font-size: 30px;
   }
 
   .pr-submit-button {
@@ -1674,13 +1709,13 @@
   }
 }
 
-/* =========================================
-   VERY SMALL MOBILE
-========================================= */
+/* ========================================
+   SMALL MOBILE
+======================================== */
 
 @media (max-width: 380px) {
   .pr-intro-heading h1 {
-    font-size: 40px;
+    font-size: 36px;
   }
 
   .pr-latest-meta {
@@ -1726,5 +1761,40 @@
   .pr-card--wide .pr-card-content h3,
   .pr-card--full .pr-card-content h3 {
     font-size: 19px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.pr-page a:focus-visible,
+.pr-page button:focus-visible,
+.pr-page select:focus-visible {
+  outline: 2px solid #83b83d;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-page *,
+  .pr-page *::before,
+  .pr-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pr-lead-banner:hover,
+  .pr-lead-banner:active,
+  .pr-lead-banner:hover .pr-lead-image,
+  .pr-card:hover,
+  .pr-card:active,
+  .pr-card:hover .pr-card-image img,
+  .pr-card:hover .pr-card-link svg,
+  .pr-latest-item:hover .pr-latest-arrow,
+  .pr-lead-link:hover svg,
+  .pr-submit-button:hover,
+  .pr-page :is(.category-filter, .category-btn, .category-pill):hover {
+    transform: none;
   }
 }

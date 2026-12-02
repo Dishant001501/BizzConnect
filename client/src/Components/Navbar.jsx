@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 import {
   Rocket,
   ArrowUpRight,
@@ -10,14 +12,28 @@ import {
   NavLink,
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import { useAuth } from "../Context/AuthContext.jsx";
-
 import "../Styles/Navbar.css";
 
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "Explore", path: "/explore" },
+  { name: "Top Startups", path: "/top-startups" },
+  { name: "PR Hub", path: "/pr-hub" },
+  { name: "Problems", path: "/problems" },
+];
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const navbarRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   const {
     user,
@@ -27,102 +43,235 @@ function Navbar() {
     logout,
   } = useAuth();
 
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "Explore", path: "/explore" },
-    { name: "TopStartups", path: "/top-startups" },
-    { name: "PR Hub", path: "/pr-hub" },
-    { name: "Problems", path: "/problems" },
-  ];
+  // Close menu whenever the route changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
-  // LOGOUT
+  // Close menu when clicking outside or pressing Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        navbarRef.current &&
+        !navbarRef.current.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+    };
+  }, [menuOpen]);
+
+  // Reset mobile menu when switching to desktop
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(min-width: 1001px)"
+    );
+
+    const handleResize = (event) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    mediaQuery.addEventListener(
+      "change",
+      handleResize
+    );
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        handleResize
+      );
+    };
+  }, []);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   const handleLogout = () => {
     logout();
+    closeMenu();
     navigate("/", { replace: true });
   };
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navbarRef}>
 
       {/* LOGO */}
-      <div className="navbar-logo">
-        <Rocket size={25} />
+
+      <Link
+        to="/"
+        className="navbar-logo"
+        onClick={closeMenu}
+      >
+        <Rocket size={20} />
         <span>BHARAT STARTUP</span>
-      </div>
+      </Link>
 
-      {/* NAVIGATION LINKS */}
-      <nav className="navbar-menu">
-        {navLinks.map((link) => (
-          <NavLink
-            to={link.path}
-            key={link.name}
-            end={link.path === "/"}
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            <span className="nav-link-text">
-              <span>{link.name}</span>
-              <span>{link.name}</span>
-            </span>
-          </NavLink>
-        ))}
-      </nav>
+      {/* MOBILE HAMBURGER BUTTON */}
 
-      {/* NAVBAR ACTIONS */}
-      <div className="navbar-actions">
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className={`navbar-toggle ${
+          menuOpen ? "active" : ""
+        }`}
+        onClick={() => setMenuOpen((previous) => !previous)}
+        aria-label={
+          menuOpen
+            ? "Close navigation menu"
+            : "Open navigation menu"
+        }
+        aria-expanded={menuOpen}
+        aria-controls="navbar-content"
+      >
+        <span className="hamburger-line"></span>
+        <span className="hamburger-line"></span>
+        <span className="hamburger-line"></span>
+      </button>
+
+      {/* NAVIGATION CONTENT */}
+
+      <div
+        id="navbar-content"
+        className={`navbar-content ${
+          menuOpen ? "is-open" : ""
+        }`}
+      >
+
+        {/* NAVIGATION LINKS */}
+
+        <nav
+          className="navbar-menu"
+          aria-label="Main navigation"
+        >
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.path === "/"}
+              className={({ isActive }) =>
+                `nav-link ${
+                  isActive ||
+                  (
+                    link.path === "/" &&
+                    location.pathname === "/home"
+                  )
+                    ? "active"
+                    : ""
+                }`
+              }
+              onClick={closeMenu}
+            >
+              <span className="nav-link-text">
+                <span>{link.name}</span>
+
+                <span aria-hidden="true">
+                  {link.name}
+                </span>
+              </span>
+
+              <ArrowUpRight
+                size={15}
+                className="mobile-nav-arrow"
+                aria-hidden="true"
+              />
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* AUTHENTICATION ACTIONS */}
 
         {!loading && (
-          <>
+          <div className="navbar-actions">
+
             {/* GUEST USER */}
-            {!isAuthenticated && (
+
+            {!isAuthenticated ? (
               <>
                 <Link
                   to="/register"
                   className="business-btn"
+                  onClick={closeMenu}
                 >
                   List Your Business
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={14} />
                 </Link>
 
                 <Link
                   to="/login"
                   className="signin-btn"
+                  onClick={closeMenu}
                 >
                   Sign In
                 </Link>
               </>
-            )}
-
-            {/* LOGGED-IN USER */}
-            {isAuthenticated && (
+            ) : (
               <>
-                {/* BUSINESS OWNER ONLY */}
+
+                {/* BUSINESS OWNER ACTION */}
+
                 {isBusinessOwner && (
                   <button
                     type="button"
                     className="business-btn"
                     disabled
-                    title="Business registration coming soon"
                   >
                     List Your Business
-                    <ArrowUpRight size={17} />
+                    <ArrowUpRight size={14} />
                   </button>
                 )}
 
-                {/* USER INFORMATION */}
+                {/* LOGGED-IN USER */}
+
                 <div className="navbar-user">
 
                   <div className="navbar-user-icon">
                     {isBusinessOwner ? (
-                      <Building2 size={20} />
+                      <Building2 size={17} />
                     ) : (
-                      <User size={20} />
+                      <User size={17} />
                     )}
                   </div>
 
                   <div className="navbar-user-info">
-                    <span className="navbar-user-name">
+
+                    <span
+                      className="navbar-user-name"
+                      title={user?.name}
+                    >
                       {user?.name}
                     </span>
 
@@ -131,23 +280,30 @@ function Navbar() {
                         ? "Business Owner"
                         : "Normal User"}
                     </span>
-                  </div>
 
+                  </div>
                 </div>
 
-                {/* LOGOUT BUTTON */}
+                {/* LOGOUT */}
+
                 <button
                   type="button"
                   className="navbar-logout-btn"
                   onClick={handleLogout}
-                  title="Logout"
                   aria-label="Logout"
+                  title="Logout"
                 >
-                  <LogOut size={20} />
+                  <LogOut size={17} />
+
+                  <span className="mobile-logout-text">
+                    Logout
+                  </span>
                 </button>
+
               </>
             )}
-          </>
+
+          </div>
         )}
 
       </div>

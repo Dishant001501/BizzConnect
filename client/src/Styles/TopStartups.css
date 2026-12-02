@@ -1,28 +1,33 @@
+/* ========================================
+   TOP STARTUPS PAGE
+======================================== */
 
 .topstartups-page {
+  --ts-max-width: 1450px;
+  --ts-green: #b7ff55;
+  --ts-accent: #83b83d;
+  --ts-dark: #171717;
+
   width: 100%;
   min-height: 100vh;
-  padding: 35px clamp(4%, 6vw, 100px) 70px;
+  padding: 28px 5% 48px;
   background: #f3f3f0;
-  color: #171717;
-  box-sizing: border-box;
+  color: var(--ts-dark);
+  color-scheme: light;
+  overflow-x: clip;
 }
 
-.topstartups-page *,
-.topstartups-page *::before,
-.topstartups-page *::after {
-  box-sizing: border-box;
-}
+/* COMMON CONTAINERS */
 
-.topstartups-page a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.topstartups-page button,
-.topstartups-page input,
-.topstartups-page select {
-  font: inherit;
+.topstartups-toolbar,
+.topstartups-heading,
+.topstartups-grid,
+.topstartups-pagination,
+.topstartups-empty,
+.topstartups-results-count {
+  width: 100%;
+  max-width: var(--ts-max-width);
+  margin-inline: auto;
 }
 
 /* ========================================
@@ -31,30 +36,49 @@
 
 .topstartups-toolbar {
   display: grid;
-  grid-template-columns: 2fr 1.15fr 1.05fr auto;
-  gap: 12px;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1.15fr)
+    minmax(0, 1.05fr)
+    auto;
+
   align-items: center;
-  padding: 15px;
+  gap: 9px;
+  padding: 11px;
+  margin-bottom: 45px;
+
   background: #fff;
   border: 1px solid #deded9;
-  border-radius: 14px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.035);
-  margin-bottom: 65px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035);
 }
+
+/* SEARCH AND SELECT */
 
 .topstartups-search,
 .topstartups-select {
-  height: 46px;
+  min-width: 0;
+  height: 35px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 0 13px;
-  border: 1px solid #deded9;
-  border-radius: 9px;
+  gap: 7px;
+  padding: 0 10px;
+
   background: #fff;
   color: #555;
-  min-width: 0;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #deded9;
+  border-radius: 6px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.topstartups-search svg,
+.topstartups-select svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 .topstartups-search input,
@@ -64,9 +88,13 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #171717;
+  color: var(--ts-dark);
   font-size: 12px;
   font-family: inherit;
+}
+
+.topstartups-search input::placeholder {
+  color: #999;
 }
 
 .topstartups-select select {
@@ -75,90 +103,136 @@
 
 .topstartups-search:focus-within,
 .topstartups-select:focus-within {
-  border-color: #83b83d;
+  border-color: var(--ts-accent);
   box-shadow: 0 0 0 3px rgba(183, 255, 85, 0.17);
 }
 
+/* SEARCH BUTTON */
+
 .topstartups-search-btn {
-  height: 46px;
-  padding: 0 20px;
+  height: 35px;
+  padding: 0 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border: 1px solid #171717;
-  border-radius: 9px;
-  background: #171717;
-  color: #b7ff55;
+  gap: 6px;
+
+  background: var(--ts-dark);
+  color: var(--ts-green);
+  border: 1px solid var(--ts-dark);
+  border-radius: 6px;
+
   font-size: 12px;
   font-weight: 750;
+  white-space: nowrap;
   cursor: pointer;
-  transition: 0.25s ease;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.topstartups-search-btn svg {
+  width: 15px;
+  height: 15px;
 }
 
 .topstartups-search-btn:hover {
-  background: #b7ff55;
-  color: #171717;
-  border-color: #b7ff55;
+  background: var(--ts-green);
+  color: var(--ts-dark);
+  border-color: var(--ts-green);
   transform: translateY(-2px);
 }
 
 /* ========================================
-   HEADING
+   PAGE HEADING
 ======================================== */
 
 .topstartups-heading {
   display: flex;
-  justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
-  margin-bottom: 28px;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 .topstartups-eyebrow {
   display: inline-block;
-  margin-bottom: 10px;
-  color: #83b83d;
+  margin-bottom: 8px;
+  color: var(--ts-accent);
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
 }
 
 .topstartups-heading h1 {
   margin: 0;
-  font-size: clamp(23px, 3vw, 34px);
+  font-size: clamp(22px, 2.5vw, 28px);
   font-weight: 850;
-  letter-spacing: -1.2px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.topstartups-heading h1 span {
+  color: var(--ts-accent);
 }
 
 .topstartups-heading p {
-  margin: 9px 0 0;
+  margin: 7px 0 0;
   color: #777;
   font-size: 13px;
+  line-height: 1.7;
 }
+
+/* ========================================
+   SORTING
+======================================== */
 
 .topstartups-sort {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   white-space: nowrap;
 }
 
 .topstartups-sort label {
-  font-size: 12px;
   color: #777;
+  font-size: 12px;
 }
 
 .topstartups-sort select {
-  min-width: 125px;
-  padding: 10px 12px;
-  border: 1px solid #deded9;
-  border-radius: 9px;
-  outline: none;
+  min-width: 110px;
+  min-height: 34px;
+  padding: 7px 10px;
+
   background: #fff;
-  color: #171717;
+  color: var(--ts-dark);
+  border: 1px solid #deded9;
+  border-radius: 6px;
+  outline: none;
+
   font-size: 12px;
   cursor: pointer;
+}
+
+.topstartups-sort select:focus {
+  border-color: var(--ts-accent);
+  box-shadow: 0 0 0 3px rgba(183, 255, 85, 0.17);
+}
+
+/* DROPDOWN READABILITY */
+
+.topstartups-select select,
+.topstartups-sort select {
+  color-scheme: light;
+}
+
+.topstartups-select select option,
+.topstartups-sort select option {
+  background: #fff;
+  color: #171717;
 }
 
 /* ========================================
@@ -168,61 +242,62 @@
 .topstartups-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
   align-items: start;
+  gap: 15px;
 }
 
 /* ========================================
    STARTUP CARDS
-   Supports the current JSX class names
 ======================================== */
 
-.topstartups-grid .startup-card,
-.topstartups-grid .topstartup-card {
+.topstartups-grid :is(.startup-card, .topstartup-card) {
   position: relative;
+  width: 100%;
   min-width: 0;
   min-height: 0;
+  height: auto;
+
   display: flex;
   flex-direction: column;
+  padding: 15px;
   overflow: hidden;
-  padding: 22px;
-  border: 1px solid #e1e1db;
-  border-radius: 22px;
+
   background: #fff;
-  color: #171717;
+  color: var(--ts-dark);
+  border: 1px solid #e1e1db;
+  border-radius: 15px;
 
   box-shadow:
-    -6px 0 0 #171717,
-    0 6px 0 #171717;
+    -5px 0 0 #171717,
+    0 5px 0 #171717;
 
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.topstartups-grid .startup-card:hover,
-.topstartups-grid .topstartup-card:hover {
+.topstartups-grid :is(.startup-card, .topstartup-card):hover {
   transform: translateY(-4px);
 
   box-shadow:
-    -8px 0 0 #171717,
-    0 10px 0 #171717,
-    0 20px 34px rgba(131, 184, 61, 0.35);
+    -6px 0 0 #171717,
+    0 8px 0 #171717,
+    0 15px 26px rgba(131, 184, 61, 0.35);
 }
 
-.topstartups-grid .startup-card:active,
-.topstartups-grid .topstartup-card:active {
-  transform: translate(3px, 3px);
+.topstartups-grid :is(.startup-card, .topstartup-card):active {
+  transform: translate(2px, 2px);
 
   box-shadow:
     -3px 0 0 #171717,
     0 2px 0 #171717;
 }
 
-/* LIME HOVER GRADIENT */
+/* ========================================
+   CARD GRADIENT HOVER
+======================================== */
 
-.topstartups-grid .startup-card::after,
-.topstartups-grid .topstartup-card::after {
+.topstartups-grid :is(.startup-card, .topstartup-card)::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -239,19 +314,15 @@
   );
 
   opacity: 0;
-  transition: opacity 0.35s ease;
   pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 
-.topstartups-grid .startup-card:hover::after,
-.topstartups-grid .topstartup-card:hover::after {
+.topstartups-grid :is(.startup-card, .topstartup-card):hover::after {
   opacity: 1;
 }
 
-/* Keep content above gradient */
-
-.topstartups-grid .startup-card > *,
-.topstartups-grid .topstartup-card > * {
+.topstartups-grid :is(.startup-card, .topstartup-card) > * {
   position: relative;
   z-index: 1;
 }
@@ -260,44 +331,50 @@
    CARD TOP
 ======================================== */
 
-.topstartups-grid .startup-card-top,
-.topstartups-grid .topstartup-card-top {
+.topstartups-grid :is(.startup-card-top, .topstartup-card-top) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 17px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.topstartups-grid .startup-initials,
-.topstartups-grid .topstartup-initials {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
+/* STARTUP LOGO */
+
+.topstartups-grid :is(.startup-initials, .topstartup-initials) {
+  width: 33px;
+  height: 33px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #e5e5df;
-  border-radius: 9px;
+  flex-shrink: 0;
+
   background: #f3f3f0;
-  color: #171717;
+  color: var(--ts-dark);
+  border: 1px solid #e5e5df;
+  border-radius: 7px;
+
   font-size: 12px;
   font-weight: 850;
 }
 
-.topstartups-grid .startup-location,
-.topstartups-grid .topstartup-location {
+/* LOCATION */
+
+.topstartups-grid :is(.startup-location, .topstartup-location) {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #888;
-  font-size: 10px;
+  min-width: 0;
+
+  color: #777;
+  font-size: 11px;
   font-weight: 600;
 }
 
-.topstartups-grid .startup-location svg,
-.topstartups-grid .topstartup-location svg {
-  color: #83b83d;
+.topstartups-grid :is(.startup-location, .topstartup-location) svg {
+  width: 13px;
+  height: 13px;
+  color: var(--ts-accent);
   flex-shrink: 0;
 }
 
@@ -305,145 +382,164 @@
    CARD INFORMATION
 ======================================== */
 
-.topstartups-grid .startup-info,
-.topstartups-grid .topstartup-info {
+.topstartups-grid :is(.startup-info, .topstartup-info) {
   flex: 1;
+  min-width: 0;
 }
 
-.topstartups-grid .startup-category,
-.topstartups-grid .topstartup-category {
+/* CATEGORY */
+
+.topstartups-grid :is(.startup-category, .topstartup-category) {
   display: inline-block;
   width: fit-content;
   margin-top: 2px;
-  margin-bottom: 8px;
-  padding: 6px 9px;
-  border-radius: 5px;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+
   background: #edfadf;
   color: #638e2c;
-  font-size: 9px;
+  border-radius: 4px;
+
+  font-size: 10px;
   font-weight: 750;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  letter-spacing: 0.7px;
 }
 
-.topstartups-grid .startup-info h3,
-.topstartups-grid .topstartup-info h3,
-.topstartups-grid .startup-card > h3 {
-  margin: 5px 0 9px;
-  font-size: 19px;
+/* STARTUP TITLE */
+
+.topstartups-grid :is(.startup-info, .topstartup-info) h3,
+.topstartups-grid :is(.startup-card, .topstartup-card) > h3 {
+  margin: 4px 0 7px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
 }
 
-.topstartups-grid .startup-info p,
-.topstartups-grid .topstartup-info p,
-.topstartups-grid .startup-card > p {
-  min-height: 48px;
+/* STARTUP DESCRIPTION */
+
+.topstartups-grid :is(.startup-info, .topstartup-info) p,
+.topstartups-grid :is(.startup-card, .topstartup-card) > p {
+  min-height: 41px;
   margin: 0;
+
   color: #777;
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
 
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 /* ========================================
    CARD FOOTER
 ======================================== */
 
-.topstartups-grid .startup-card-bottom,
-.topstartups-grid .topstartup-card-bottom {
+.topstartups-grid :is(
+  .startup-card-bottom,
+  .topstartup-card-bottom
+) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 
+  margin-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid #eeeeea;
-  padding-top: 15px;
-  margin-top: 22px;
 }
 
-/* SOCIAL ICONS */
+/* ========================================
+   SOCIAL ICONS
+======================================== */
 
-.topstartups-grid .startup-socials,
-.topstartups-grid .topstartup-socials {
+.topstartups-grid :is(.startup-socials, .topstartup-socials) {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
-.topstartups-grid .startup-socials a,
-.topstartups-grid .topstartup-socials a {
-  width: 29px;
-  height: 29px;
+.topstartups-grid :is(.startup-socials, .topstartup-socials) a {
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #e5e5e0;
-  border-radius: 6px;
   background: #fff;
   color: #777;
+  border: 1px solid #e5e5e0;
+  border-radius: 5px;
 
-  transition: 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
-.topstartups-grid .startup-socials a:hover,
-.topstartups-grid .topstartup-socials a:hover {
-  background: #b7ff55;
-  color: #171717;
-  border-color: #b7ff55;
+.topstartups-grid :is(.startup-socials, .topstartup-socials) a svg {
+  width: 13px;
+  height: 13px;
+}
+
+.topstartups-grid :is(.startup-socials, .topstartup-socials) a:hover {
+  background: var(--ts-green);
+  color: var(--ts-dark);
+  border-color: var(--ts-green);
 }
 
 /* ========================================
    VIEW PROFILE BUTTON
-   EXACT SAME STYLE AS EXPLORE CARDS
 ======================================== */
 
-.topstartups-grid .startup-profile-btn,
-.topstartups-grid .topstartup-profile-btn {
-  display: flex;
+.topstartups-grid :is(.startup-profile-btn, .topstartup-profile-btn) {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
+  padding: 7px 10px;
 
-  padding: 10px 14px;
-
-  background: #b7ff55;
+  background: var(--ts-green);
+  color: var(--ts-dark);
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
 
-  color: #171717 !important;
-
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
-
   text-decoration: none;
 
-  transition: 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
-.topstartups-grid .startup-profile-btn:hover,
-.topstartups-grid .topstartup-profile-btn:hover {
-  background: #83b83d;
-  color: #171717 !important;
+.topstartups-grid :is(
+  .startup-profile-btn,
+  .topstartup-profile-btn
+):hover {
+  background: var(--ts-accent);
   transform: translateY(-2px);
 }
 
-.topstartups-grid .startup-profile-btn:active,
-.topstartups-grid .topstartup-profile-btn:active {
+.topstartups-grid :is(
+  .startup-profile-btn,
+  .topstartup-profile-btn
+):active {
   transform: translateY(0);
 }
 
-.topstartups-grid .startup-profile-btn svg,
-.topstartups-grid .topstartup-profile-btn svg {
-  width: 15px;
-  height: 15px;
+.topstartups-grid :is(.startup-profile-btn, .topstartup-profile-btn) svg {
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
 }
 
@@ -455,36 +551,48 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  margin: 45px 0 15px;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-block: 30px 10px;
 }
 
-.topstartup-page-arrow,
-.topstartup-page-number {
-  width: 40px;
-  height: 40px;
+.topstartups-page :is(.topstartup-page-arrow, .topstartup-page-number) {
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #deded9;
-  border-radius: 9px;
-
   background: #fff;
-  color: #171717;
+  color: var(--ts-dark);
+  border: 1px solid #deded9;
+  border-radius: 7px;
 
   font-size: 12px;
   font-weight: 750;
   cursor: pointer;
 
-  transition: 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.topstartup-page-arrow svg {
+  width: 15px;
+  height: 15px;
 }
 
 .topstartup-page-arrow:hover:not(:disabled),
 .topstartup-page-number:hover,
 .topstartup-page-number.active {
-  background: #b7ff55;
-  border-color: #b7ff55;
+  background: var(--ts-green);
+  border-color: var(--ts-green);
+  color: var(--ts-dark);
+}
+
+.topstartup-page-number.active {
+  box-shadow: 0 3px 9px rgba(131, 184, 61, 0.2);
 }
 
 .topstartup-page-arrow:disabled {
@@ -497,10 +605,10 @@
 ======================================== */
 
 .topstartups-results-count {
+  margin-top: 10px;
   text-align: center;
   color: #888;
   font-size: 11px;
-  margin-top: 15px;
 }
 
 /* ========================================
@@ -508,19 +616,20 @@
 ======================================== */
 
 .topstartups-empty {
-  padding: 65px 20px;
+  padding: 44px 16px;
   text-align: center;
-  border: 1px dashed #ccc;
-  border-radius: 18px;
   background: #fff;
+  border: 1px dashed #ccc;
+  border-radius: 12px;
 }
 
 .topstartups-empty > svg {
-  color: #83b83d;
+  color: var(--ts-accent);
 }
 
 .topstartups-empty h3 {
-  margin: 15px 0 7px;
+  margin: 10px 0 6px;
+  font-size: 18px;
 }
 
 .topstartups-empty p {
@@ -530,79 +639,108 @@
 
 .topstartups-empty button {
   margin-top: 10px;
-  padding: 11px 18px;
+  padding: 9px 14px;
+
+  background: var(--ts-green);
+  color: var(--ts-dark);
   border: none;
-  border-radius: 9px;
-  background: #b7ff55;
-  color: #171717;
+  border-radius: 6px;
+
+  font-size: 12px;
   font-weight: 750;
   cursor: pointer;
-  transition: 0.25s ease;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .topstartups-empty button:hover {
-  background: #171717;
-  color: #b7ff55;
+  background: var(--ts-dark);
+  color: var(--ts-green);
 }
 
 /* ========================================
-   DROPDOWN READABILITY
+   KEYBOARD ACCESSIBILITY
 ======================================== */
 
-.topstartups-select select,
-.topstartups-sort select {
-  color-scheme: light !important;
-  background-color: #fff !important;
-  color: #171717 !important;
-}
-
-.topstartups-select select option,
-.topstartups-sort select option {
-  background-color: #fff !important;
-  color: #171717 !important;
-  padding: 12px;
-}
-
-.topstartups-select select option:checked,
-.topstartups-sort select option:checked {
-  background-color: #b7ff55 !important;
-  color: #171717 !important;
-}
-
-.topstartups-select select:focus,
-.topstartups-sort select:focus {
-  outline: none;
-  border-color: #83b83d;
-  box-shadow: 0 0 0 3px rgba(183, 255, 85, 0.17);
+.topstartups-page a:focus-visible,
+.topstartups-page button:focus-visible {
+  outline: 2px solid var(--ts-accent);
+  outline-offset: 3px;
 }
 
 /* ========================================
-   RESPONSIVE
+   LAPTOP RESPONSIVE
 ======================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
+  .topstartups-page {
+    padding: 28px 4% 42px;
+  }
+
   .topstartups-toolbar {
-    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 38px;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 950px) {
+  .topstartups-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .topstartups-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .topstartups-search,
+  .topstartups-select,
+  .topstartups-search-btn {
+    height: 38px;
   }
 }
 
-@media (max-width: 650px) {
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
   .topstartups-page {
-    padding: 25px 5% 50px;
+    padding: 25px 5% 38px;
   }
 
   .topstartups-toolbar {
     grid-template-columns: 1fr;
-    margin-bottom: 45px;
+    margin-bottom: 30px;
+    padding: 10px;
+  }
+
+  .topstartups-search,
+  .topstartups-select,
+  .topstartups-search-btn {
+    height: 40px;
   }
 
   .topstartups-heading {
     align-items: flex-start;
     flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .topstartups-heading h1 {
+    font-size: 26px;
+  }
+
+  .topstartups-heading p {
+    font-size: 14px;
   }
 
   .topstartups-sort {
@@ -610,36 +748,69 @@
     justify-content: space-between;
   }
 
-  .topstartups-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+  .topstartups-sort select {
+    min-height: 36px;
   }
 
-  .topstartups-grid .startup-card,
-  .topstartups-grid .topstartup-card {
-    padding: 19px;
-    border-radius: 18px;
+  .topstartups-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .topstartups-grid :is(.startup-card, .topstartup-card) {
+    padding: 17px;
+
     box-shadow:
       -4px 0 0 #171717,
       0 4px 0 #171717;
   }
 
-  .topstartups-grid .startup-card:hover,
-  .topstartups-grid .topstartup-card:hover {
+  .topstartups-grid :is(.startup-card, .topstartup-card):hover {
     box-shadow:
       -5px 0 0 #171717,
-      0 7px 0 #171717,
-      0 15px 25px rgba(131, 184, 61, 0.25);
+      0 6px 0 #171717;
+  }
+
+  .topstartups-grid :is(.startup-info, .topstartup-info) p,
+  .topstartups-grid :is(.startup-card, .topstartup-card) > p {
+    font-size: 13px;
+    min-height: 45px;
   }
 
   .topstartups-pagination {
-    gap: 5px;
+    gap: 6px;
+    margin-top: 26px;
   }
 
-  .topstartup-page-arrow,
-  .topstartup-page-number {
-    width: 35px;
-    height: 35px;
+  .topstartups-page :is(
+    .topstartup-page-arrow,
+    .topstartup-page-number
+  ) {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .topstartups-heading h1 {
+    font-size: 24px;
+  }
+
+  .topstartups-grid :is(.startup-card, .topstartup-card) {
+    padding: 15px;
+  }
+
+  .topstartups-grid :is(
+    .startup-card-bottom,
+    .topstartup-card-bottom
+  ) {
+    gap: 6px;
+  }
+
+  .topstartups-grid :is(.startup-socials, .topstartup-socials) {
+    gap: 4px;
   }
 }
 
@@ -648,16 +819,21 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .topstartups-grid .startup-card,
-  .topstartups-grid .topstartup-card,
-  .topstartups-grid .startup-card::after,
-  .topstartups-grid .topstartup-card::after,
-  .topstartups-grid .startup-profile-btn,
-  .topstartups-grid .topstartup-profile-btn,
-  .topstartups-grid .startup-socials a,
-  .topstartups-grid .topstartup-socials a,
-  .topstartup-page-number,
-  .topstartup-page-arrow {
-    transition: none;
+  .topstartups-page *,
+  .topstartups-page *::before,
+  .topstartups-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .topstartups-grid :is(.startup-card, .topstartup-card):hover,
+  .topstartups-grid :is(.startup-card, .topstartup-card):active,
+  .topstartups-grid :is(
+    .startup-profile-btn,
+    .topstartup-profile-btn
+  ):hover,
+  .topstartups-search-btn:hover {
+    transform: none;
   }
 }
