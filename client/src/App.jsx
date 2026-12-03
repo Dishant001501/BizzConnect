@@ -14,17 +14,26 @@ import StartupProfile from "./Pages/StartupProfile.jsx";
 import PRHub from "./Pages/PRHub.jsx";
 import Problems from "./Pages/Problems.jsx";
 
+// BUSINESS PAGES
+import ListYourBusiness from "./Pages/ListYourBusiness.jsx";
+
 // AUTHENTICATION PAGES
 import Login from "./Pages/Login.jsx";
 import Register from "./Pages/Register.jsx";
+
+// PASSWORD RECOVERY PAGES
+import ForgotPassword from "./Pages/ForgotPassword.jsx";
+import ResetPassword from "./Pages/ResetPassword.jsx";
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+
         <Navbar />
 
         <Routes>
+
           {/* HOME */}
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
@@ -45,15 +54,48 @@ function App() {
           />
 
           {/* PR HUB */}
-          <Route path="/pr-hub" element={<PRHub />} />
+          <Route
+            path="/pr-hub"
+            element={<PRHub />}
+          />
 
           {/* PROBLEMS */}
-          <Route path="/problems" element={<Problems />} />
+          <Route
+            path="/problems"
+            element={<Problems />}
+          />
+
+          {/* LIST YOUR BUSINESS */}
+          <Route
+            path="/list-your-business"
+            element={<ListYourBusiness />}
+          />
 
           {/* AUTHENTICATION */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route
+            path="/login"
+            element={<Login />}
+          />
+
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+
+          {/* FORGOT PASSWORD */}
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
+
+          {/* RESET PASSWORD */}
+          <Route
+            path="/reset-password"
+            element={<ResetPassword />}
+          />
+
         </Routes>
+
       </AuthProvider>
     </BrowserRouter>
   );

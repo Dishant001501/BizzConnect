@@ -686,3 +686,53 @@
     animation: none;
   }
 }
+/* =========================================
+   FORGOT PASSWORD LINK
+========================================= */
+
+.forgot-password-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid #e2e2dc;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.forgot-password-wrapper span {
+  color: #73736e;
+}
+
+.forgot-password-wrapper a {
+  color: #527d22;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.forgot-password-wrapper a:hover {
+  color: #171717;
+  text-decoration: underline;
+}
+
+.forgot-password-wrapper a:focus-visible {
+  outline: 2px solid #83b83d;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 480px) {
+  .forgot-password-wrapper {
+    font-size: 12px;
+    gap: 5px;
+  }
+}

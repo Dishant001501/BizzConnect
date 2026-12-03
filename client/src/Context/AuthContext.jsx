@@ -9,6 +9,8 @@ import {
   loginUser,
   registerUser,
   getCurrentUser,
+  googleLogin,
+  linkGoogleAccount,
 } from "../Services/authService";
 
 const AuthContext = createContext(null);
@@ -41,6 +43,7 @@ export function AuthProvider({ children }) {
         if (!cancelled) {
           setUser(response.user);
         }
+
       } catch (error) {
         if (!cancelled) {
           sessionStorage.removeItem("bizzconnectToken");
@@ -48,6 +51,7 @@ export function AuthProvider({ children }) {
           setToken(null);
           setUser(null);
         }
+
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -63,21 +67,17 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   // ==========================================
-  // REGISTER
+  // SAVE AUTHENTICATION SESSION
   // ==========================================
 
-  const register = async (userData) => {
-    const response = await registerUser(userData);
-
-    return response;
-  };
-
-  // ==========================================
-  // LOGIN
-  // ==========================================
-
-  const login = async (credentials) => {
-    const response = await loginUser(credentials);
+  const saveAuthSession = (response) => {
+    if (
+      typeof response?.token !== "string" ||
+      !response.token ||
+      !response.user
+    ) {
+      throw new Error("Invalid authentication response");
+    }
 
     sessionStorage.setItem(
       "bizzconnectToken",
@@ -86,8 +86,77 @@ export function AuthProvider({ children }) {
 
     setToken(response.token);
     setUser(response.user);
+    setLoading(false);
 
     return response;
+  };
+
+  // ==========================================
+  // REGISTER WITH AUTOMATIC LOGIN
+  // ==========================================
+
+  const register = async (userData) => {
+    const response = await registerUser(userData);
+
+    // Automatically save session after registration
+    return saveAuthSession(response);
+  };
+
+  // ==========================================
+  // NORMAL EMAIL & PASSWORD LOGIN
+  // ==========================================
+
+  const login = async (credentials) => {
+    const response = await loginUser(credentials);
+
+    return saveAuthSession(response);
+  };
+
+  // ==========================================
+  // GOOGLE LOGIN & REGISTRATION
+  // ==========================================
+
+  const loginWithGoogle = async ({
+    credential,
+    role,
+    businessName,
+    businessType,
+  }) => {
+    const response = await googleLogin({
+      credential,
+      role,
+      businessName,
+      businessType,
+    });
+
+    // New Google user needs account type selection
+    if (response.requiresRoleSelection) {
+      return response;
+    }
+
+    // Existing account needs secure account linking
+    if (response.requiresAccountLinking) {
+      return response;
+    }
+
+    // Save session after successful Google authentication
+    return saveAuthSession(response);
+  };
+
+  // ==========================================
+  // CONNECT EXISTING ACCOUNT WITH GOOGLE
+  // ==========================================
+
+  const connectGoogleAccount = async ({
+    credential,
+    password,
+  }) => {
+    const response = await linkGoogleAccount({
+      credential,
+      password,
+    });
+
+    return saveAuthSession(response);
   };
 
   // ==========================================
@@ -99,6 +168,7 @@ export function AuthProvider({ children }) {
 
     setToken(null);
     setUser(null);
+    setLoading(false);
   };
 
   // ==========================================
@@ -118,6 +188,8 @@ export function AuthProvider({ children }) {
 
     register,
     login,
+    loginWithGoogle,
+    connectGoogleAccount,
     logout,
   };
 
@@ -128,7 +200,9 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Custom Authentication Hook
+// ==========================================
+// CUSTOM AUTHENTICATION HOOK
+// ==========================================
 
 export function useAuth() {
   const context = useContext(AuthContext);

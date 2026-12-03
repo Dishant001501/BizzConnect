@@ -1,9 +1,18 @@
-import { Navigate, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
+
 import { Rocket } from "lucide-react";
 
+// COMPONENTS
 import AuthForm from "../Components/AuthForm";
+import GoogleAuth from "../Components/GoogleAuth";
+
+// AUTH CONTEXT
 import { useAuth } from "../Context/AuthContext";
 
+// CSS
 import "../Styles/Auth.css";
 
 function Register() {
@@ -11,36 +20,52 @@ function Register() {
 
   const { register, isAuthenticated } = useAuth();
 
-  // Register user
+  // ==========================================
+  // REGISTER WITH AUTOMATIC LOGIN
+  // ==========================================
+
   const handleRegister = async (formData) => {
+
+    // Register and automatically authenticate user
     await register(formData);
 
-    // Redirect to login after successful registration
-    navigate("/login", {
+    // Redirect directly to Home page
+    navigate("/", {
       replace: true,
-      state: {
-        message: "Account created successfully. Please sign in.",
-      },
     });
   };
 
-  // Redirect already logged-in users
+  // ==========================================
+  // REDIRECT ALREADY LOGGED-IN USERS
+  // ==========================================
+
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
   }
 
   return (
     <main className="auth-page">
+
       <div className="auth-container">
 
-        {/* Branding */}
+        {/* =====================================
+            BRANDING
+        ===================================== */}
+
         <div className="auth-brand">
+
           <Rocket size={28} />
+
           <span>BHARAT STARTUP</span>
+
         </div>
 
-        {/* Heading */}
+        {/* =====================================
+            HEADING
+        ===================================== */}
+
         <div className="auth-heading">
+
           <span className="auth-eyebrow">
             JOIN OUR ECOSYSTEM
           </span>
@@ -51,15 +76,26 @@ function Register() {
             Connect with innovative businesses and become
             a part of India's startup ecosystem.
           </p>
+
         </div>
 
-        {/* Registration Form */}
+        {/* =====================================
+            NORMAL REGISTRATION FORM
+        ===================================== */}
+
         <AuthForm
           mode="register"
           onSubmit={handleRegister}
         />
 
+        {/* =====================================
+            GOOGLE AUTHENTICATION
+        ===================================== */}
+
+        <GoogleAuth />
+
       </div>
+
     </main>
   );
 }

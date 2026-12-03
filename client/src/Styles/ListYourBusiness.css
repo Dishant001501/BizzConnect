@@ -1,0 +1,1276 @@
+/* ========================================
+   LIST YOUR BUSINESS - PAGE
+======================================== */
+
+.list-business-page {
+  --business-bg: #f3f3f0;
+  --business-white: #ffffff;
+  --business-dark: #171717;
+  --business-green: #b7ff55;
+  --business-green-dark: #83b83d;
+  --business-muted: #777772;
+  --business-border: #e4e4df;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--business-bg);
+  color: var(--business-dark);
+  padding: 42px 5% 90px;
+  color-scheme: light;
+  box-sizing: border-box;
+}
+
+.list-business-page *,
+.list-business-page *::before,
+.list-business-page *::after {
+  box-sizing: border-box;
+}
+
+.list-business-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   BACK NAVIGATION
+======================================== */
+
+.business-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #666660;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 35px;
+  transition: color 0.25s ease;
+}
+
+.business-back-link svg {
+  transition: transform 0.25s ease;
+}
+
+.business-back-link:hover {
+  color: #171717;
+}
+
+.business-back-link:hover svg {
+  transform: translateX(-4px);
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.list-business-header {
+  max-width: 800px;
+  margin-bottom: 45px;
+  animation: businessFadeUp 0.65s ease both;
+}
+
+.business-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.business-eyebrow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #83b83d;
+  box-shadow: 0 0 0 5px rgba(131, 184, 61, 0.15);
+}
+
+.list-business-header h1 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -4px;
+  margin: 0 0 20px;
+  color: #171717;
+}
+
+.list-business-header h1 span {
+  color: #72796a;
+}
+
+.list-business-header > p {
+  max-width: 570px;
+  color: #6b6b65;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   MAIN PAGE LAYOUT
+======================================== */
+
+.business-listing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 28px;
+}
+
+.business-listing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ========================================
+   FORM SECTIONS
+======================================== */
+
+.business-form-section {
+  width: 100%;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--business-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  animation: businessFadeUp 0.6s ease both;
+}
+
+.business-form-section:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.business-form-section:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.business-form-section:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.business-form-section:focus-within {
+  border-color: #bdcba9;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.045);
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.business-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.business-section-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff8e3;
+  color: #4c7025;
+  border-radius: 13px;
+}
+
+.business-section-heading h2 {
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+  color: #171717;
+}
+
+.business-section-heading p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #85857e;
+  margin: 0;
+}
+
+.business-optional-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  background: #f3f3ef;
+  border: 1px solid #e8e8e2;
+  color: #73736e;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.business-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+
+.business-form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.business-full-width {
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   LABELS
+======================================== */
+
+.business-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #282828;
+}
+
+.business-required {
+  color: #d34d4d;
+}
+
+/* ========================================
+   INPUTS AND TEXTAREA
+======================================== */
+
+.business-form-group input,
+.business-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
+
+  background: #fafaf8;
+  border: 1px solid #e2e2dd;
+  border-radius: 11px;
+  outline: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.business-form-group input {
+  min-height: 49px;
+}
+
+.business-form-group input::placeholder,
+.business-form-group textarea::placeholder {
+  color: #a1a19a;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.business-form-group input:focus,
+.business-form-group textarea:focus {
+  background: #ffffff;
+  border-color: #92be5c;
+  box-shadow: 0 0 0 4px rgba(131, 184, 61, 0.1);
+}
+
+.business-form-group textarea {
+  min-height: 110px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+/* ========================================
+   READ-ONLY INPUTS
+======================================== */
+
+.business-form-group input.business-readonly-input {
+  background: #f1f1ee;
+  color: #71716a;
+  border-color: #e7e7e1;
+  cursor: default;
+}
+
+.business-form-group input.business-readonly-input:focus {
+  border-color: #b7c3aa;
+  box-shadow: none;
+}
+
+/* ========================================
+   INPUTS WITH ICONS
+======================================== */
+
+.business-input-wrapper {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.business-input-wrapper > svg {
+  position: absolute;
+  left: 15px;
+  flex-shrink: 0;
+  color: #8c8c85;
+  pointer-events: none;
+  z-index: 1;
+  transition: color 0.25s ease;
+}
+
+.business-input-wrapper input {
+  padding-left: 45px;
+}
+
+.business-input-wrapper:focus-within > svg {
+  color: #67962e;
+}
+
+/* ========================================
+   FIELD HINTS AND VALIDATION
+======================================== */
+
+.business-field-hint {
+  color: #85857e;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.business-field-error {
+  color: #c34343;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.business-description-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.business-character-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #85857e;
+}
+
+.business-count-limit {
+  color: #d34d4d;
+}
+
+/* ========================================
+   LOGO PREVIEW
+======================================== */
+
+.business-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 23px;
+  margin-bottom: 25px;
+
+  background: #f7f7f3;
+  border: 1px dashed #d8d8d0;
+  border-radius: 15px;
+}
+
+.business-logo-preview {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b7ff55;
+  border: 1px solid #b0e963;
+  border-radius: 19px;
+  overflow: hidden;
+
+  transition: transform 0.3s ease;
+}
+
+.business-logo-preview:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
+
+.business-logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.business-logo-initials {
+  color: #171717;
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.business-logo-info {
+  min-width: 0;
+}
+
+.business-logo-info h3 {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.business-logo-info p {
+  color: #777770;
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+.business-remove-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin-top: 12px;
+  border: none;
+  background: transparent;
+  color: #c44848;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.business-remove-logo:hover {
+  color: #962323;
+}
+
+/* ========================================
+   PHONE INPUT
+======================================== */
+
+.business-phone-wrapper input {
+  padding-left: 91px;
+}
+
+.business-country-code {
+  position: absolute;
+  left: 43px;
+  padding-right: 11px;
+  border-right: 1px solid #d8d8d1;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: #454545;
+  pointer-events: none;
+}
+
+/* ========================================
+   PRIVACY NOTICE
+======================================== */
+
+.business-privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding: 17px;
+
+  border: 1px solid #dfebcf;
+  background: #f3f8eb;
+  border-radius: 12px;
+}
+
+.business-privacy-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #e4efda;
+  color: #53752e;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.business-privacy-notice h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #36511d;
+  margin: 0 0 5px;
+}
+
+.business-privacy-notice p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #647653;
+  margin: 0;
+}
+
+/* ========================================
+   RIGHT SIDEBAR
+======================================== */
+
+.business-listing-sidebar {
+  position: sticky;
+  top: 100px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+
+  animation: businessFadeUp 0.7s ease both;
+}
+
+/* ========================================
+   DARK SIDEBAR CARD
+======================================== */
+
+.business-sidebar-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #171717;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 29px;
+}
+
+.business-sidebar-card::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  top: -120px;
+  right: -100px;
+
+  background: rgba(183, 255, 85, 0.09);
+  border-radius: 50%;
+  filter: blur(45px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.business-sidebar-icon {
+  width: 59px;
+  height: 59px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b7ff55;
+  color: #171717;
+  border-radius: 15px;
+  margin-bottom: 27px;
+}
+
+.business-sidebar-eyebrow {
+  display: block;
+  color: #b7ff55;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 14px;
+}
+
+.business-sidebar-card h2 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+  margin: 0 0 17px;
+  color: #ffffff;
+}
+
+.business-sidebar-card h2 span {
+  color: #b7ff55;
+}
+
+.business-sidebar-card > p {
+  color: #a5a5a0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   SIDEBAR BENEFITS
+======================================== */
+
+.business-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 29px 0;
+}
+
+.business-benefit {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #e9e9e6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.business-benefit svg {
+  flex-shrink: 0;
+  color: #b7ff55;
+}
+
+.business-sidebar-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #3c3c38;
+  padding-top: 21px;
+  color: #b7ff55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   SIDEBAR PRIVACY CARD
+======================================== */
+
+.business-sidebar-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  background: #ffffff;
+  border: 1px solid #e2e2dc;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.business-sidebar-note > svg {
+  flex-shrink: 0;
+  color: #729f3d;
+}
+
+.business-sidebar-note h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.business-sidebar-note p {
+  font-size: 12px;
+  color: #777772;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ========================================
+   ERROR ALERT
+======================================== */
+
+.business-error-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 16px 19px;
+  background: #fff1f1;
+  border: 1px solid #f1c6c6;
+  border-radius: 12px;
+
+  color: #ad3737;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.business-error-alert svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SUBMIT SECTION
+======================================== */
+
+.business-submit-section {
+  background: #ffffff;
+  border: 1px solid #e4e4df;
+  border-radius: 18px;
+  padding: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.business-submit-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 290px;
+}
+
+.business-submit-info > svg {
+  flex-shrink: 0;
+  color: #729f3d;
+}
+
+.business-submit-info p {
+  color: #85857e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   PRIMARY BUTTONS
+======================================== */
+
+.business-submit-button,
+.business-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  min-height: 52px;
+  padding: 15px 25px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+
+  background: #b7ff55;
+  color: #171717;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.business-submit-button {
+  flex-shrink: 0;
+}
+
+.business-submit-button:not(:disabled):hover,
+.business-primary-button:hover {
+  background: #171717;
+  color: #b7ff55;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.business-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.business-submit-button:focus-visible,
+.business-primary-button:focus-visible,
+.business-secondary-link:focus-visible,
+.business-remove-logo:focus-visible,
+.business-back-link:focus-visible {
+  outline: 2px solid #67962e;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   LOADING / SUCCESS / ERROR STATES
+======================================== */
+
+.business-state-card {
+  width: 100%;
+  max-width: 600px;
+  min-height: 350px;
+
+  margin: 65px auto;
+  padding: 48px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+
+  text-align: center;
+
+  background: #ffffff;
+  border: 1px solid #e2e2dc;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.045);
+
+  animation: businessFadeUp 0.5s ease both;
+}
+
+.business-state-card h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  color: #171717;
+}
+
+.business-state-card > p {
+  max-width: 430px;
+  color: #777772;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.business-state-icon {
+  width: 85px;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff8e3;
+  color: #67962e;
+  border-radius: 22px;
+  margin-bottom: 5px;
+}
+
+.business-success-icon {
+  width: 95px;
+  height: 95px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b7ff55;
+  color: #171717;
+  border-radius: 50%;
+
+  animation: businessSuccessPop 0.5s ease both;
+}
+
+.business-success-label {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  color: #67962e;
+}
+
+.business-secondary-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #686862;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.business-secondary-link:hover {
+  color: #171717;
+}
+
+/* ========================================
+   CREATED BUSINESS PREVIEW
+======================================== */
+
+.business-created-preview {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin: 7px 0;
+  padding: 18px;
+
+  background: #f5f5f1;
+  border: 1px solid #e5e5df;
+  border-radius: 15px;
+
+  text-align: left;
+}
+
+.business-created-preview > div:last-child {
+  min-width: 0;
+}
+
+.business-created-initials {
+  width: 59px;
+  height: 59px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b7ff55;
+  border-radius: 13px;
+  color: #171717;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.business-created-preview h3 {
+  color: #171717;
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.business-created-preview p {
+  font-size: 12px;
+  color: #777772;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.business-spinner {
+  flex-shrink: 0;
+  animation: businessSpin 0.85s linear infinite;
+}
+
+.business-state-card > .business-spinner {
+  color: #83b83d;
+}
+
+@keyframes businessSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes businessFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes businessSuccessPop {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   LARGE TABLETS
+======================================== */
+
+@media (max-width: 1200px) {
+  .business-listing-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+
+  .business-form-section {
+    padding: 24px;
+  }
+
+  .business-sidebar-card {
+    padding: 25px;
+  }
+
+  .business-sidebar-card h2 {
+    font-size: 29px;
+  }
+
+  .business-submit-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-submit-info {
+    max-width: none;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+  .list-business-page {
+    padding: 35px 4% 65px;
+  }
+
+  .business-listing-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .business-listing-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .business-submit-section {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .list-business-header h1 {
+    letter-spacing: -3px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .list-business-page {
+    padding: 25px 4% 45px;
+  }
+
+  .business-back-link {
+    margin-bottom: 25px;
+    font-size: 12px;
+  }
+
+  .list-business-header {
+    margin-bottom: 29px;
+  }
+
+  .business-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    margin-bottom: 16px;
+  }
+
+  .list-business-header h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+  }
+
+  .list-business-header > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .business-listing-form {
+    gap: 14px;
+  }
+
+  .business-form-section {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .business-section-heading {
+    gap: 11px;
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+  }
+
+  .business-section-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+  }
+
+  .business-section-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .business-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .business-section-heading p {
+    font-size: 11px;
+  }
+
+  .business-optional-badge {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  .business-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+
+  .business-form-group label {
+    font-size: 12px;
+  }
+
+  .business-form-group input,
+  .business-form-group textarea {
+    font-size: 16px;
+  }
+
+  .business-form-group input {
+    min-height: 48px;
+  }
+
+  .business-description-footer {
+    align-items: flex-start;
+  }
+
+  .business-logo-container {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .business-logo-preview {
+    width: 75px;
+    height: 75px;
+    border-radius: 13px;
+  }
+
+  .business-logo-initials {
+    font-size: 27px;
+  }
+
+  .business-logo-info h3 {
+    font-size: 15px;
+  }
+
+  .business-logo-info p {
+    font-size: 11px;
+  }
+
+  .business-privacy-notice {
+    padding: 13px;
+  }
+
+  .business-submit-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 17px;
+    gap: 16px;
+  }
+
+  .business-submit-button {
+    width: 100%;
+  }
+
+  .business-listing-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .business-sidebar-card,
+  .business-sidebar-note {
+    width: 100%;
+  }
+
+  .business-sidebar-card {
+    padding: 25px;
+    border-radius: 17px;
+  }
+
+  .business-sidebar-card h2 {
+    font-size: 30px;
+  }
+
+  .business-state-card {
+    margin: 25px auto;
+    min-height: 330px;
+    padding: 35px 20px;
+    border-radius: 18px;
+  }
+
+  .business-state-card > p {
+    font-size: 13px;
+  }
+
+  .business-state-card .business-primary-button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .business-form-section {
+    padding: 14px;
+  }
+
+  .business-section-heading {
+    flex-wrap: wrap;
+  }
+
+  .business-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .business-logo-container {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .business-logo-preview {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .list-business-page *,
+  .list-business-page *::before,
+  .list-business-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

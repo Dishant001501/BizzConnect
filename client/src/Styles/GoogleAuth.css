@@ -1,0 +1,665 @@
+/* =========================================
+   GOOGLE AUTH SECTION
+========================================= */
+
+.google-auth-section {
+  width: 100%;
+  margin-top: 25px;
+  color: #171717;
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+.google-auth-section *,
+.google-auth-section *::before,
+.google-auth-section *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.google-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.google-auth-divider::before,
+.google-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #deded8;
+}
+
+.google-auth-divider span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #85857d;
+  white-space: nowrap;
+}
+
+/* =========================================
+   GOOGLE LOGIN BUTTON
+========================================= */
+
+.google-auth-button-wrapper {
+  width: 100%;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.google-auth-loading {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #f8f8f6;
+  border: 1px solid #e2e2dc;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: #666661;
+}
+
+/* =========================================
+   GOOGLE PROFILE
+========================================= */
+
+.google-auth-profile {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 15px;
+  margin-bottom: 23px;
+
+  background: #f3f6ed;
+  border: 1px solid #e0e8d5;
+  border-radius: 13px;
+
+  animation: googleFadeUp 0.4s ease both;
+}
+
+.google-profile-avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b7ff55;
+  color: #171717;
+
+  border-radius: 50%;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.google-profile-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.google-profile-details strong {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.google-profile-details span {
+  font-size: 12px;
+  color: #73736e;
+  overflow-wrap: anywhere;
+}
+
+.google-auth-profile > svg {
+  flex-shrink: 0;
+  color: #527d22;
+}
+
+/* =========================================
+   GOOGLE AUTH FORM
+========================================= */
+
+.google-auth-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  animation: googleFadeUp 0.4s ease both;
+}
+
+.google-auth-heading h2 {
+  margin: 0 0 8px;
+
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+
+  color: #171717;
+}
+
+.google-auth-heading p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+  color: #73736e;
+}
+
+/* =========================================
+   ACCOUNT ROLE SELECTION
+========================================= */
+
+.google-role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.google-role-card {
+  width: 100%;
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 18px 15px;
+
+  background: #f8f8f6;
+  color: #171717;
+
+  border: 1px solid #deded8;
+  border-radius: 13px;
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.google-role-card svg {
+  color: #73736e;
+  flex-shrink: 0;
+
+  transition: color 0.25s ease;
+}
+
+.google-role-card strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.google-role-card span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #73736e;
+}
+
+.google-role-card:not(:disabled):hover {
+  border-color: #83b83d;
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.google-role-card.active {
+  background: #efffda;
+  border-color: #83b83d;
+
+  box-shadow: 0 0 0 2px rgba(131, 184, 61, 0.15);
+}
+
+.google-role-card.active svg {
+  color: #527d22;
+}
+
+.google-role-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* =========================================
+   BUSINESS OWNER FIELDS
+========================================= */
+
+.google-business-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+
+  animation: googleFadeUp 0.35s ease both;
+}
+
+.google-form-group {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.google-form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.google-form-group input,
+.google-form-group select {
+  width: 100%;
+  min-height: 49px;
+
+  padding: 12px 14px;
+
+  background: #f8f8f6;
+  color: #171717;
+
+  border: 1px solid #deded8;
+  border-radius: 9px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.google-form-group input::placeholder {
+  color: #92928b;
+}
+
+.google-form-group input:focus,
+.google-form-group select:focus {
+  background: #ffffff;
+  border-color: #83b83d;
+
+  box-shadow: 0 0 0 4px rgba(131, 184, 61, 0.12);
+}
+
+.google-form-group input:disabled,
+.google-form-group select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   PASSWORD INPUT WRAPPER
+========================================= */
+
+.google-password-wrapper {
+  width: 100%;
+  min-height: 51px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 13px;
+
+  background: #f8f8f6;
+  border: 1px solid #deded8;
+  border-radius: 9px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.google-password-wrapper:focus-within {
+  border-color: #83b83d;
+  background: #ffffff;
+
+  box-shadow: 0 0 0 4px rgba(131, 184, 61, 0.12);
+}
+
+.google-password-wrapper > svg {
+  flex-shrink: 0;
+  color: #85857d;
+}
+
+.google-password-wrapper input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.google-password-wrapper input:focus {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.google-password-toggle {
+  width: 30px;
+  height: 34px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: transparent;
+  color: #73736e;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.google-password-toggle:hover {
+  background: #eaeae5;
+  color: #171717;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.google-auth-primary-btn {
+  width: 100%;
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 18px;
+
+  background: #b7ff55;
+  color: #171717;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.google-auth-primary-btn:not(:disabled):hover {
+  background: #171717;
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.google-auth-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SECURITY MESSAGE
+========================================= */
+
+.google-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px;
+
+  background: #f3f6ed;
+  border: 1px solid #e0e8d5;
+  border-radius: 10px;
+}
+
+.google-security-note svg {
+  flex-shrink: 0;
+  color: #527d22;
+}
+
+.google-security-note p {
+  margin: 0;
+
+  color: #626b54;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.google-auth-error {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin-top: 15px;
+  padding: 13px;
+
+  background: #fff1f1;
+  color: #bd3030;
+
+  border: 1px solid #f3cece;
+  border-radius: 9px;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  animation: googleFadeUp 0.25s ease both;
+}
+
+.google-auth-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.google-auth-error span {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.google-auth-back-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 18px;
+  padding: 10px;
+
+  background: transparent;
+  color: #73736e;
+
+  border: none;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+.google-auth-back-btn:not(:disabled):hover {
+  color: #527d22;
+  text-decoration: underline;
+}
+
+.google-auth-back-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.google-auth-section button:focus-visible {
+  outline: 2px solid #527d22;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.google-auth-spinner {
+  animation: googleSpin 0.8s linear infinite;
+}
+
+@keyframes googleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes googleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .google-auth-section {
+    margin-top: 20px;
+  }
+
+  .google-auth-divider {
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .google-auth-divider span {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .google-auth-heading h2 {
+    font-size: 22px;
+  }
+
+  .google-role-options {
+    gap: 10px;
+  }
+
+  .google-role-card {
+    min-height: 140px;
+    padding: 15px 12px;
+  }
+
+  .google-role-card strong {
+    font-size: 13px;
+  }
+
+  .google-role-card span {
+    font-size: 11px;
+  }
+
+  .google-form-group input,
+  .google-form-group select {
+    font-size: 16px;
+  }
+
+  .google-auth-profile {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .google-profile-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 350px) {
+  .google-role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .google-role-card {
+    min-height: auto;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .google-auth-section *,
+  .google-auth-section *::before,
+  .google-auth-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -43,12 +43,18 @@ function Navbar() {
     logout,
   } = useAuth();
 
-  // Close menu whenever the route changes
+  // ========================================
+  // CLOSE MENU ON ROUTE CHANGE
+  // ========================================
+
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  // Close menu when clicking outside or pressing Escape
+  // ========================================
+  // CLOSE MENU ON OUTSIDE CLICK OR ESCAPE
+  // ========================================
+
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -91,7 +97,10 @@ function Navbar() {
     };
   }, [menuOpen]);
 
-  // Reset mobile menu when switching to desktop
+  // ========================================
+  // RESET MOBILE MENU ON DESKTOP
+  // ========================================
+
   useEffect(() => {
     const mediaQuery = window.matchMedia(
       "(min-width: 1001px)"
@@ -119,6 +128,10 @@ function Navbar() {
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
+  // ========================================
+  // LOGOUT
+  // ========================================
 
   const handleLogout = () => {
     logout();
@@ -148,7 +161,9 @@ function Navbar() {
         className={`navbar-toggle ${
           menuOpen ? "active" : ""
         }`}
-        onClick={() => setMenuOpen((previous) => !previous)}
+        onClick={() =>
+          setMenuOpen((previous) => !previous)
+        }
         aria-label={
           menuOpen
             ? "Close navigation menu"
@@ -196,11 +211,13 @@ function Navbar() {
               onClick={closeMenu}
             >
               <span className="nav-link-text">
+
                 <span>{link.name}</span>
 
                 <span aria-hidden="true">
                   {link.name}
                 </span>
+
               </span>
 
               <ArrowUpRight
@@ -217,41 +234,33 @@ function Navbar() {
         {!loading && (
           <div className="navbar-actions">
 
-            {/* GUEST USER */}
-
             {!isAuthenticated ? (
-              <>
-                <Link
-                  to="/register"
-                  className="business-btn"
-                  onClick={closeMenu}
-                >
-                  List Your Business
-                  <ArrowUpRight size={14} />
-                </Link>
 
-                <Link
-                  to="/login"
-                  className="signin-btn"
-                  onClick={closeMenu}
-                >
-                  Sign In
-                </Link>
-              </>
+              /* GUEST USER */
+
+              <Link
+                to="/login"
+                className="signin-btn"
+                onClick={closeMenu}
+              >
+                Sign In
+              </Link>
+
             ) : (
               <>
 
-                {/* BUSINESS OWNER ACTION */}
+                {/* LIST YOUR BUSINESS
+                    ONLY FOR BUSINESS OWNERS */}
 
                 {isBusinessOwner && (
-                  <button
-                    type="button"
+                  <Link
+                    to="/list-your-business"
                     className="business-btn"
-                    disabled
+                    onClick={closeMenu}
                   >
                     List Your Business
                     <ArrowUpRight size={14} />
-                  </button>
+                  </Link>
                 )}
 
                 {/* LOGGED-IN USER */}
@@ -259,11 +268,13 @@ function Navbar() {
                 <div className="navbar-user">
 
                   <div className="navbar-user-icon">
+
                     {isBusinessOwner ? (
                       <Building2 size={17} />
                     ) : (
                       <User size={17} />
                     )}
+
                   </div>
 
                   <div className="navbar-user-info">
@@ -282,9 +293,10 @@ function Navbar() {
                     </span>
 
                   </div>
+
                 </div>
 
-                {/* LOGOUT */}
+                {/* LOGOUT BUTTON */}
 
                 <button
                   type="button"
@@ -298,6 +310,7 @@ function Navbar() {
                   <span className="mobile-logout-text">
                     Logout
                   </span>
+
                 </button>
 
               </>
