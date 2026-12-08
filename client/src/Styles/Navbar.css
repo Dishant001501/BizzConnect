@@ -36,35 +36,53 @@
 }
 
 /* ==========================================
-   LOGO
+   BIZZCONNECT BRAND LOGO
 ========================================== */
 
 .navbar-logo {
   display: flex;
   align-items: center;
+  justify-content: center;
+
+  width: 180px;
+  height: 46px;
+
   flex-shrink: 0;
-  gap: 8px;
-
-  color: var(--nav-dark);
-
-  font-size: 17px;
-  font-weight: 700;
 
   text-decoration: none;
-  white-space: nowrap;
+
+  overflow: hidden;
+
+  cursor: pointer;
 }
 
-.navbar-logo svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+.navbar-logo-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  /* Blend white image background
+     with the navbar background */
+
+  mix-blend-mode: multiply;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover .navbar-logo-image {
+  transform: scale(1.02);
 }
 
 /* ==========================================
    NAVBAR CONTENT
 ========================================== */
-
-/* Preserve existing desktop layout */
 
 .navbar-content {
   display: contents;
@@ -357,9 +375,15 @@
 ========================================== */
 
 @media (max-width: 1100px) {
+
   .navbar {
     gap: 12px;
     padding: 0 3%;
+  }
+
+  .navbar-logo {
+    width: 168px;
+    height: 44px;
   }
 
   .navbar-actions {
@@ -392,7 +416,8 @@
   }
 
   .navbar-logo {
-    font-size: 16px;
+    width: 175px;
+    height: 42px;
   }
 
   /* ========================================
@@ -801,13 +826,8 @@
   }
 
   .navbar-logo {
-    font-size: 14px;
-    gap: 7px;
-  }
-
-  .navbar-logo svg {
-    width: 19px;
-    height: 19px;
+    width: 165px;
+    height: 40px;
   }
 
   .navbar-toggle {
@@ -854,13 +874,8 @@
   }
 
   .navbar-logo {
-    font-size: 12px;
-    gap: 5px;
-  }
-
-  .navbar-logo svg {
-    width: 17px;
-    height: 17px;
+    width: 150px;
+    height: 38px;
   }
 
   .navbar-content {
@@ -889,7 +904,8 @@
 
   .nav-link:hover .nav-link-text,
   .nav-link:hover .mobile-nav-arrow,
-  .business-btn:hover:not(:disabled) {
+  .business-btn:hover:not(:disabled),
+  .navbar-logo:hover .navbar-logo-image {
     transform: none;
   }
 }

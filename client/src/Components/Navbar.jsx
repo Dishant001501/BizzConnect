@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import {
-  Rocket,
   ArrowUpRight,
   LogOut,
   User,
@@ -142,25 +141,29 @@ function Navbar() {
   return (
     <header className="navbar" ref={navbarRef}>
 
-      {/* LOGO */}
+      {/* BIZZCONNECT BRAND LOGO */}
 
-      <Link
-        to="/"
-        className="navbar-logo"
-        onClick={closeMenu}
-      >
-        <Rocket size={20} />
-        <span>BHARAT STARTUP</span>
-      </Link>
+      {/* BIZZCONNECT BRAND LOGO */}
+
+      <div className="navbar-logo">
+        <img
+          src="/bizzconnect-logo.webp"
+          alt="Bizzconnect"
+          className="navbar-logo-image"
+          width={1600}
+          height={800}
+          loading="eager"
+          draggable={false}
+        />
+      </div>
 
       {/* MOBILE HAMBURGER BUTTON */}
 
       <button
         ref={menuButtonRef}
         type="button"
-        className={`navbar-toggle ${
-          menuOpen ? "active" : ""
-        }`}
+        className={`navbar-toggle ${menuOpen ? "active" : ""
+          }`}
         onClick={() =>
           setMenuOpen((previous) => !previous)
         }
@@ -181,9 +184,8 @@ function Navbar() {
 
       <div
         id="navbar-content"
-        className={`navbar-content ${
-          menuOpen ? "is-open" : ""
-        }`}
+        className={`navbar-content ${menuOpen ? "is-open" : ""
+          }`}
       >
 
         {/* NAVIGATION LINKS */}
@@ -198,14 +200,13 @@ function Navbar() {
               to={link.path}
               end={link.path === "/"}
               className={({ isActive }) =>
-                `nav-link ${
-                  isActive ||
+                `nav-link ${isActive ||
                   (
                     link.path === "/" &&
                     location.pathname === "/home"
                   )
-                    ? "active"
-                    : ""
+                  ? "active"
+                  : ""
                 }`
               }
               onClick={closeMenu}

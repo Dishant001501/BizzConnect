@@ -6,6 +6,7 @@
   --problems-green: #b7ff55;
   --problems-accent: #83b83d;
   --problems-dark: #171717;
+  --problems-border: #e1e1db;
 
   width: 100%;
   min-height: 100vh;
@@ -16,6 +17,12 @@
 
   color-scheme: light;
   overflow-x: clip;
+}
+
+.problems-page *,
+.problems-page *::before,
+.problems-page *::after {
+  box-sizing: border-box;
 }
 
 .problems-container {
@@ -64,25 +71,52 @@
 }
 
 /* ========================================
-   PROBLEMS BENTO GRID
+   OPPORTUNITIES COUNT
+======================================== */
+
+.problems-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.problems-count strong {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.problems-count span {
+  margin-top: 5px;
+
+  color: #777;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* ========================================
+   TOP 10 PROBLEMS BENTO GRID
 ======================================== */
 
 .problems-grid {
   display: grid;
   grid-template-columns: repeat(30, minmax(0, 1fr));
-
   gap: 16px;
   width: 100%;
 }
 
-/* FIRST ROW — TWO LARGE CARDS */
+/* FIRST ROW */
 
 .problems-grid .problem-card:where(:nth-child(-n + 2)) {
   grid-column: span 15;
   min-height: 180px;
 }
 
-/* SECOND ROW — THREE MEDIUM CARDS */
+/* SECOND ROW */
 
 .problems-grid .problem-card:where(
   :nth-child(n + 3):nth-child(-n + 5)
@@ -91,7 +125,7 @@
   min-height: 165px;
 }
 
-/* THIRD ROW — FIVE SMALL CARDS */
+/* THIRD ROW */
 
 .problems-grid .problem-card:where(:nth-child(n + 6)) {
   grid-column: span 6;
@@ -99,7 +133,7 @@
 }
 
 /* ========================================
-   PROBLEM CARD
+   TOP PROBLEM CARD
 ======================================== */
 
 .problems-page .problem-card {
@@ -114,7 +148,6 @@
   justify-content: space-between;
 
   overflow: hidden;
-
   padding: 16px;
 
   border: 1px solid #e1e1db;
@@ -163,7 +196,7 @@
 }
 
 /* ========================================
-   CARD HOVER AND ACTIVE EFFECT
+   TOP CARD HOVER
 ======================================== */
 
 .problems-page .problem-card:hover {
@@ -184,7 +217,7 @@
 }
 
 /* ========================================
-   BACKGROUND NUMBER
+   BACKGROUND CARD NUMBER
 ======================================== */
 
 .problems-page .problem-number {
@@ -200,8 +233,6 @@
   opacity: 0.09;
   pointer-events: none;
 }
-
-/* KEEP CONTENT ABOVE GRADIENT */
 
 .problems-page :is(
   .problem-card-top,
@@ -223,19 +254,12 @@
   gap: 7px;
 }
 
-.problems-page .problem-card-top svg {
-  max-width: 24px;
-  max-height: 24px;
-  flex-shrink: 0;
-}
-
 .problems-page .problem-category {
   display: inline-block;
   width: fit-content;
   max-width: 100%;
 
   padding: 5px 7px;
-
   border-radius: 4px;
 
   font-size: 10px;
@@ -316,11 +340,11 @@
   height: 16px;
 
   flex-shrink: 0;
-
   transition: transform 0.25s ease;
 }
 
-.problems-page .problem-card:hover .problem-card-bottom svg {
+.problems-page .problem-card:hover
+.problem-card-bottom svg {
   transform: translate(3px, -3px);
 }
 
@@ -373,6 +397,838 @@
 }
 
 /* ========================================
+   GREEN CARD THEME
+======================================== */
+
+.problems-page .problem-card.green {
+  background: #dcebc9;
+  color: var(--problems-dark);
+}
+
+.problems-page .problem-card.green .problem-category {
+  background: var(--problems-dark);
+  color: #ffffff;
+}
+
+/* ========================================
+   ALL PROBLEMS SECTION
+======================================== */
+
+.all-problems-section {
+  width: 100%;
+  margin-top: 50px;
+}
+
+/* ========================================
+   ALL PROBLEMS HEADING
+======================================== */
+
+.problems-page .all-problems {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 18px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--problems-border);
+  border-radius: 10px;
+}
+
+.problems-page .all-problems h2 {
+  margin: 0;
+
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -1.3px;
+}
+
+/* ========================================
+   SUBMIT PROBLEM BUTTON
+======================================== */
+
+.problems-page .submit-problem-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  width: auto;
+  padding: 11px 16px;
+  margin: 0;
+
+  background: var(--problems-green);
+  color: var(--problems-dark);
+
+  border: 1px solid var(--problems-green);
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.problems-page .submit-problem-btn:hover {
+  background: var(--problems-dark);
+  color: var(--problems-green);
+  border-color: var(--problems-dark);
+
+  transform: translateY(-2px);
+}
+
+.problems-page .submit-problem-btn:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   TWO COLUMN DIRECTORY LAYOUT
+======================================== */
+
+.all-problems-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  width: 100%;
+}
+
+/* ========================================
+   LEFT SIDE FILTER CARD
+======================================== */
+
+.problems-page .filter-category {
+  position: sticky;
+  top: 100px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--problems-border);
+  border-radius: 10px;
+}
+
+/* ========================================
+   FILTER HEADING
+======================================== */
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding-bottom: 14px;
+  margin-bottom: 7px;
+
+  border-bottom: 1px solid #eeeeea;
+}
+
+.filter-heading h4 {
+  margin: 0;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.problems-page .clear-filters {
+  width: auto;
+  padding: 0;
+
+  background: transparent;
+  color: #638c30;
+  border: none;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.clear-filters:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   FILTER OPTIONS
+======================================== */
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ========================================
+   INDIVIDUAL CATEGORY ROW
+======================================== */
+
+.problems-page .filter-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  padding: 10px 5px;
+  margin: 0;
+
+  border-radius: 5px;
+
+  color: #6b6b6b;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.problems-page .filter-item:hover {
+  background: #f4f7ef;
+  color: var(--problems-dark);
+}
+
+.problems-page .filter-item.selected {
+  background: #eff8e4;
+  color: var(--problems-dark);
+}
+
+/* ========================================
+   CHECKBOX
+======================================== */
+
+.problems-page .filter-item input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+
+  margin: 0;
+  padding: 0;
+
+  flex-shrink: 0;
+
+  accent-color: #83b83d;
+  cursor: pointer;
+}
+
+/* ========================================
+   CATEGORY NAME AND COUNT
+======================================== */
+
+.filter-label {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.filter-count {
+  margin-left: auto;
+
+  color: #858585;
+
+  font-size: 11px;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+/* ========================================
+   RIGHT SIDE PROBLEMS LIST
+======================================== */
+
+.problems-page .list-problem {
+  width: 100%;
+  min-width: 0;
+}
+
+.problem-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ========================================
+   CLICKABLE PROBLEM LIST CARD
+======================================== */
+
+.problems-page .problem-list-card {
+  width: 100%;
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--problems-border);
+  border-radius: 9px;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.problems-page .problem-list-card:hover {
+  border-color: #a5bd87;
+
+  background: #fcfdfb;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.045);
+
+  transform: translateY(-1px);
+}
+
+/* EXPANDED CARD */
+
+.problems-page .problem-list-card.expanded {
+  border-color: var(--problems-accent);
+
+  box-shadow: 0 4px 16px rgba(131, 184, 61, 0.1);
+
+  transform: none;
+}
+
+.problems-page .problem-list-card:focus-within {
+  border-color: var(--problems-accent);
+}
+
+/* ========================================
+   MAIN PROBLEM ROW
+======================================== */
+
+.problem-list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 84px;
+  padding: 15px 17px;
+}
+
+/* ========================================
+   PROBLEM NUMBER
+======================================== */
+
+.list-problem-number {
+  min-width: 24px;
+  flex-shrink: 0;
+
+  color: #608e28;
+
+  font-size: 12px;
+  font-family: monospace;
+  font-weight: 800;
+}
+
+/* ========================================
+   TITLE AND META DATA
+======================================== */
+
+.list-problem-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-problem-content h3 {
+  margin: 0;
+
+  color: #171717;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+
+  overflow-wrap: anywhere;
+}
+
+.problem-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 7px;
+
+  color: #858585;
+
+  font-size: 10px;
+  font-family: monospace;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+
+  text-transform: uppercase;
+}
+
+.problem-meta .list-category {
+  color: #65705c;
+  font-weight: 700;
+}
+
+.meta-dot {
+  color: #aaaaaa;
+}
+
+/* ========================================
+   CARD ACTION BUTTONS
+======================================== */
+
+.problem-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+/* ========================================
+   LIKE BUTTON
+======================================== */
+
+.problems-page .problem-like-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 87px;
+  min-height: 34px;
+  padding: 7px 9px;
+
+  background: #ffffff;
+  color: #333333;
+
+  border: 1px solid #deded8;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.problem-like-btn svg {
+  color: #a1a1a1;
+  flex-shrink: 0;
+}
+
+.problems-page .problem-like-btn:hover {
+  background: #eff8e4;
+  border-color: var(--problems-accent);
+}
+
+.problems-page .problem-like-btn:active {
+  transform: scale(0.95);
+}
+
+.problems-page .problem-like-btn.liked {
+  background: var(--problems-green);
+  border-color: var(--problems-green);
+  color: #171717;
+}
+
+.problem-like-btn.liked svg {
+  color: #171717;
+}
+
+/* ========================================
+   EXPAND / COLLAPSE BUTTON
+======================================== */
+
+.problems-page .problem-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: #ffffff;
+  color: #6b6b6b;
+
+  border: 1px solid #e5e5df;
+  border-radius: 50%;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.problems-page .problem-expand-btn:hover,
+.problems-page .problem-list-card.expanded .problem-expand-btn {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.problems-page .problem-expand-btn:active {
+  transform: scale(0.9);
+}
+
+/* ========================================
+   SMOOTH EXPAND / COLLAPSE ANIMATION
+======================================== */
+
+.problem-expand-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease,
+    visibility 0s linear 0.35s;
+}
+
+.problem-expand-wrapper.is-open {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease,
+    visibility 0s;
+}
+
+.problem-expand-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ========================================
+   EXPANDED PROBLEM DESCRIPTION
+======================================== */
+
+.problem-expanded-content {
+  padding: 18px 20px 20px 55px;
+
+  background: #fafbf8;
+
+  border-top: 1px solid #e7e9e2;
+
+  cursor: pointer;
+}
+
+.problem-expanded-content span {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #638c30;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.problem-expanded-content p {
+  margin: 0;
+
+  color: #626262;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  user-select: text;
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.problems-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.pagination-info {
+  color: #808080;
+
+  font-size: 11px;
+  font-family: monospace;
+  letter-spacing: 0.7px;
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.problems-page .pagination-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  width: auto;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+
+  background: #ffffff;
+  color: #333333;
+
+  border: 1px solid var(--problems-border);
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.problems-page .pagination-buttons button:hover:not(:disabled) {
+  background: #eff8e4;
+  border-color: var(--problems-accent);
+}
+
+.problems-page .pagination-buttons button.active {
+  background: var(--problems-green);
+  border-color: var(--problems-green);
+  color: #171717;
+}
+
+.problems-page .pagination-buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   EMPTY PROBLEMS STATE
+======================================== */
+
+.no-problems {
+  padding: 50px 20px;
+
+  background: #ffffff;
+  border: 1px dashed #cccccc;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.no-problems h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.no-problems p {
+  color: #777777;
+  font-size: 13px;
+}
+
+.problems-page .no-problems button {
+  width: auto;
+  margin-top: 15px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: var(--problems-green);
+  color: #171717;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   SUBMIT PROBLEM FORM
+======================================== */
+
+.submit-problem-form {
+  width: 100%;
+
+  padding: 25px;
+  margin-bottom: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--problems-border);
+  border-radius: 12px;
+
+  animation: problemFormEnter 0.3s ease both;
+}
+
+@keyframes problemFormEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.submit-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.submit-form-heading h2 {
+  margin: 0;
+
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.submit-form-heading p {
+  margin-top: 6px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #777777;
+}
+
+.problems-page .close-submit-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+  padding: 0;
+
+  background: #f4f4f1;
+
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.problem-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.problem-form-field label {
+  color: #333333;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.problems-page .problem-form-field input,
+.problems-page .problem-form-field select,
+.problems-page .problem-form-field textarea {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  background: #fafaf8;
+  color: #171717;
+
+  border: 1px solid #deded8;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.problems-page .problem-form-field input:focus,
+.problems-page .problem-form-field select:focus,
+.problems-page .problem-form-field textarea:focus {
+  border-color: var(--problems-accent);
+
+  box-shadow: 0 0 0 3px rgba(131, 184, 61, 0.12);
+}
+
+.problem-form-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.problem-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.problem-form-error {
+  margin-bottom: 15px;
+
+  color: #c0392b;
+  font-size: 13px;
+}
+
+/* ========================================
    PAGE FOOTER
 ======================================== */
 
@@ -381,12 +1237,13 @@
   justify-content: space-between;
   gap: 12px;
 
-  margin-top: 20px;
+  margin-top: 40px;
   padding-top: 13px;
 
   border-top: 1px solid #d5d5ce;
 
-  color: #777;
+  color: #777777;
+
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -419,6 +1276,24 @@
   .problems-grid .problem-card:where(:nth-child(n + 6)) {
     grid-column: span 2;
   }
+
+  .all-problems-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .problem-list-row {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .problem-list-actions {
+    gap: 8px;
+  }
+
+  .list-problem-content h3 {
+    font-size: 13px;
+  }
 }
 
 /* ========================================
@@ -443,6 +1318,58 @@
   .problems-page .problem-card-content h2 {
     font-size: 19px;
   }
+
+  .all-problems-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .problems-page .filter-category {
+    padding: 16px 10px;
+  }
+
+  .filter-label {
+    font-size: 11px;
+  }
+
+  .problem-list-actions {
+    gap: 6px;
+  }
+
+  .problems-page .problem-like-btn {
+    width: 66px;
+  }
+
+  .problems-page .problem-expand-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 750px) {
+  .all-problems-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .problems-page .filter-category {
+    position: static;
+    padding: 18px;
+  }
+
+  .filter-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+
+  .filter-label {
+    font-size: 12px;
+  }
 }
 
 /* ========================================
@@ -466,8 +1393,8 @@
   }
 
   .problems-heading p {
-    margin-top: 10px;
     font-size: 14px;
+    margin-top: 10px;
   }
 
   .problems-count strong {
@@ -491,12 +1418,6 @@
       0 4px 0 var(--problem-ledge);
   }
 
-  .problems-page .problem-card:hover {
-    box-shadow:
-      -5px 0 0 var(--problem-ledge),
-      0 6px 0 var(--problem-ledge);
-  }
-
   .problems-page .problem-card-content h2 {
     font-size: 20px;
   }
@@ -507,6 +1428,76 @@
 
   .problems-page .problem-number {
     font-size: 72px;
+  }
+
+  .all-problems-section {
+    margin-top: 35px;
+  }
+
+  .problems-page .all-problems {
+    padding: 15px 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .problems-page .all-problems h2 {
+    font-size: 23px;
+  }
+
+  .problems-page .submit-problem-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .problem-list-row {
+    display: grid;
+    grid-template-columns: 23px minmax(0, 1fr);
+    align-items: start;
+
+    gap: 10px;
+    padding: 15px 12px;
+  }
+
+  .list-problem-number {
+    padding-top: 3px;
+  }
+
+  .list-problem-content h3 {
+    font-size: 14px;
+  }
+
+  .problem-list-actions {
+    grid-column: 2;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 3px;
+  }
+
+  .problems-page .problem-like-btn {
+    width: 75px;
+  }
+
+  .problem-expanded-content {
+    padding: 15px 20px;
+  }
+
+  .problems-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .problem-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .submit-problem-form {
+    padding: 18px;
+  }
+
+  .submit-form-heading h2 {
+    font-size: 21px;
   }
 
   .problems-footer {
@@ -531,6 +1522,14 @@
   .problems-page .problem-card-content h2 {
     font-size: 18px;
   }
+
+  .filter-options {
+    grid-template-columns: 1fr;
+  }
+
+  .problems-page .all-problems h2 {
+    font-size: 21px;
+  }
 }
 
 /* ========================================
@@ -538,7 +1537,8 @@
 ======================================== */
 
 .problems-page a:focus-visible,
-.problems-page button:focus-visible {
+.problems-page button:focus-visible,
+.problems-page input:focus-visible {
   outline: 2px solid var(--problems-accent);
   outline-offset: 3px;
 }
@@ -558,7 +1558,9 @@
 
   .problems-page .problem-card:hover,
   .problems-page .problem-card:active,
-  .problems-page .problem-card:hover .problem-card-bottom svg {
+  .problems-page .problem-card:hover
+  .problem-card-bottom svg,
+  .problems-page .problem-list-card:hover {
     transform: none;
   }
 }

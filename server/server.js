@@ -16,12 +16,14 @@ const connectDB = require("./config/db");
 const User = require("./models/User");
 const Business = require("./models/Business");
 
+
 // ==========================================
 // ROUTES
 // ==========================================
 
 const authRoutes = require("./routes/authRoutes");
 const businessRoutes = require("./routes/businessRoutes");
+const problemRoutes = require("./routes/problemRoutes");
 
 // ==========================================
 // EXPRESS APPLICATION
@@ -178,6 +180,13 @@ app.use("/api/auth", authRoutes);
 // ==========================================
 
 app.use("/api/businesses", businessRoutes);
+
+
+// ==========================================
+// PROBLEM ROUTES
+// ==========================================
+
+app.use("/api/problems", problemRoutes);
 
 // ==========================================
 // API NOT FOUND

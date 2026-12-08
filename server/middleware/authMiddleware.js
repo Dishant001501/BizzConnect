@@ -79,7 +79,10 @@ const protect = async (req, res, next) => {
     }
 
     // Attach authenticated user
-    req.user = user;
+    req.user = {
+      id: user._id,
+      role: user.role,
+    };
 
     next();
 
