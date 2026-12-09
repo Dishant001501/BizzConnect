@@ -21,6 +21,7 @@ import {
   getMyLikedProblems,
   likeProblem,
   unlikeProblem,
+  createProblem,
 } from "../Services/problemService";
 
 // ========================================
@@ -77,9 +78,7 @@ const PROBLEMS_PER_PAGE = 8;
 function TopProblemCard({ problem }) {
   return (
     <article className={`problem-card ${problem.theme}`}>
-
       <div className="problem-card-top">
-
         <span className="problem-category">
           {problem.category}
         </span>
@@ -87,11 +86,9 @@ function TopProblemCard({ problem }) {
         <span className="problem-number">
           {problem.number}
         </span>
-
       </div>
 
       <div className="problem-card-content">
-
         <span className="problem-index">
           #{problem.number} / STARTUP OPPORTUNITY
         </span>
@@ -99,17 +96,13 @@ function TopProblemCard({ problem }) {
         <h2>{problem.title}</h2>
 
         <p>{problem.description}</p>
-
       </div>
 
       <div className="problem-card-bottom">
-
         <span>EXPLORE THE OPPORTUNITY</span>
 
         <ArrowUpRight size={20} />
-
       </div>
-
     </article>
   );
 }
@@ -129,9 +122,7 @@ function ProblemFilters({
 }) {
   return (
     <aside className="filter-category">
-
       <div className="filter-heading">
-
         <h4>FILTER BY CATEGORY</h4>
 
         {selectedCategories.length > 0 && (
@@ -143,13 +134,10 @@ function ProblemFilters({
             Clear
           </button>
         )}
-
       </div>
 
       <div className="filter-options">
-
         {categories.map((category, index) => {
-
           const count = categoryCounts[category] ?? 0;
 
           return (
@@ -162,7 +150,6 @@ function ProblemFilters({
               key={category}
               htmlFor={`problem-category-${index}`}
             >
-
               <input
                 type="checkbox"
                 id={`problem-category-${index}`}
@@ -175,17 +162,13 @@ function ProblemFilters({
               </span>
 
               <span className="filter-count">
-
                 {countsLoading || countsError
                   ? "[--]"
                   : `[${String(count).padStart(2, "0")}]`}
-
               </span>
-
             </label>
           );
         })}
-
       </div>
 
       {countsError && (
@@ -193,7 +176,6 @@ function ProblemFilters({
           className="problem-form-error"
           role="alert"
         >
-
           <p>Unable to load category counts.</p>
 
           <button
@@ -203,10 +185,8 @@ function ProblemFilters({
           >
             Retry
           </button>
-
         </div>
       )}
-
     </aside>
   );
 }
@@ -226,13 +206,11 @@ function ProblemListCard({
   likePending = false,
   isAuthenticated = false,
 }) {
-
   const descriptionId = `description-${problem.id}`;
 
   // Avoid collapsing while selecting text
 
   const handleCardClick = () => {
-
     const selection = window.getSelection();
 
     if (selection && selection.toString().trim()) {
@@ -249,19 +227,15 @@ function ProblemListCard({
       }`}
       onClick={handleCardClick}
     >
-
       <div className="problem-list-row">
-
         <span className="list-problem-number">
           {String(index).padStart(2, "0")}
         </span>
 
         <div className="list-problem-content">
-
           <h3>{problem.title}</h3>
 
           <div className="problem-meta">
-
             <span className="list-category">
               {problem.category}
             </span>
@@ -271,13 +245,10 @@ function ProblemListCard({
             <span>
               {problem.region || "Not Specified"}
             </span>
-
           </div>
-
         </div>
 
         <div className="problem-list-actions">
-
           {/* LIKE / UNLIKE BUTTON */}
 
           <button
@@ -307,7 +278,6 @@ function ProblemListCard({
                       : "Like problem"
             }
           >
-
             <Heart
               size={15}
               fill={liked ? "currentColor" : "none"}
@@ -316,7 +286,6 @@ function ProblemListCard({
             <span>
               {problem.likesCount ?? 0}
             </span>
-
           </button>
 
           {/* EXPAND BUTTON */}
@@ -336,17 +305,13 @@ function ProblemListCard({
             aria-expanded={expanded}
             aria-controls={descriptionId}
           >
-
             {expanded ? (
               <Minus size={17} />
             ) : (
               <Plus size={17} />
             )}
-
           </button>
-
         </div>
-
       </div>
 
       {/* EXPANDABLE DESCRIPTION */}
@@ -358,21 +323,14 @@ function ProblemListCard({
         }`}
         aria-hidden={!expanded}
       >
-
         <div className="problem-expand-inner">
-
           <div className="problem-expanded-content">
-
             <span>ABOUT THIS PROBLEM</span>
 
             <p>{problem.description}</p>
-
           </div>
-
         </div>
-
       </div>
-
     </article>
   );
 }
@@ -387,7 +345,6 @@ function ProblemsPagination({
   onPageChange,
   loading,
 }) {
-
   const firstPage = Math.max(
     1,
     Math.min(currentPage - 2, totalPages - 4)
@@ -411,31 +368,23 @@ function ProblemsPagination({
 
   return (
     <div className="problems-pagination">
-
       <span className="pagination-info">
-
         PAGE {String(currentPage).padStart(2, "0")} OF{" "}
         {String(totalPages).padStart(2, "0")}
-
       </span>
 
       <div className="pagination-buttons">
-
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1 || loading}
           aria-label="Previous page"
         >
-
           <ChevronLeft size={14} />
-
           PREV
-
         </button>
 
         {pageNumbers.map((page) => (
-
           <button
             type="button"
             key={page}
@@ -446,49 +395,47 @@ function ProblemsPagination({
               currentPage === page ? "page" : undefined
             }
           >
-
             {String(page).padStart(2, "0")}
-
           </button>
-
         ))}
 
         <button
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
-          disabled={
-            currentPage >= totalPages || loading
-          }
+          disabled={currentPage >= totalPages || loading}
           aria-label="Next page"
         >
-
           NEXT
 
           <ChevronRight size={14} />
-
         </button>
-
       </div>
-
     </div>
   );
 }
 
 // ========================================
 // SUBMIT PROBLEM FORM COMPONENT
-// SUBMISSION API INTEGRATION PENDING
 // ========================================
 
 function SubmitProblemForm({
   onSubmit,
   onClose,
-  submitDisabled = false,
+  submitting = false,
+  authLoading = false,
+  canSubmit = false,
+  submissionError = "",
 }) {
-
   const [error, setError] = useState("");
 
-  const handleSubmit = (event) => {
+  const submitDisabled =
+    submitting || authLoading || !canSubmit;
 
+  // ========================================
+  // FORM VALIDATION
+  // ========================================
+
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     if (submitDisabled) return;
@@ -506,7 +453,6 @@ function SubmitProblemForm({
     const region = formData.get("region").trim();
 
     if (!title || !description || !category) {
-
       setError(
         "Please enter a title, category and description."
       );
@@ -526,37 +472,31 @@ function SubmitProblemForm({
 
   return (
     <div className="submit-problem-form">
-
       <div className="submit-form-heading">
-
         <div>
-
           <h2>Submit a Problem</h2>
 
           <p>
             Share a real-world challenge that needs an
             innovative solution.
           </p>
-
         </div>
 
         <button
           type="button"
           className="close-submit-form"
           onClick={onClose}
+          disabled={submitting}
           aria-label="Close form"
         >
-
           <X size={21} />
-
         </button>
-
       </div>
 
       <form onSubmit={handleSubmit}>
+        {/* PROBLEM TITLE */}
 
         <div className="problem-form-field">
-
           <label htmlFor="new-problem-title">
             Problem Title
           </label>
@@ -567,15 +507,15 @@ function SubmitProblemForm({
             name="title"
             placeholder="Enter your problem title"
             maxLength={180}
+            disabled={submitting}
             required
           />
-
         </div>
 
         <div className="problem-form-grid">
+          {/* CATEGORY */}
 
           <div className="problem-form-field">
-
             <label htmlFor="new-problem-category">
               Category
             </label>
@@ -585,29 +525,26 @@ function SubmitProblemForm({
               name="category"
               required
               defaultValue=""
+              disabled={submitting}
             >
-
               <option value="" disabled>
                 Select Category
               </option>
 
               {categories.map((category) => (
-
                 <option
                   key={category}
                   value={category}
                 >
                   {category}
                 </option>
-
               ))}
-
             </select>
-
           </div>
 
-          <div className="problem-form-field">
+          {/* REGION */}
 
+          <div className="problem-form-field">
             <label htmlFor="new-problem-region">
               Region
             </label>
@@ -618,14 +555,14 @@ function SubmitProblemForm({
               id="new-problem-region"
               placeholder="Ahmedabad, India"
               maxLength={100}
+              disabled={submitting}
             />
-
           </div>
-
         </div>
 
-        <div className="problem-form-field">
+        {/* DESCRIPTION */}
 
+        <div className="problem-form-field">
           <label htmlFor="new-problem-description">
             Problem Description
           </label>
@@ -636,45 +573,66 @@ function SubmitProblemForm({
             placeholder="Describe the problem in detail..."
             rows={5}
             maxLength={2000}
+            disabled={submitting}
             required
           />
-
         </div>
 
-        {error && (
+        {/* VALIDATION ERROR */}
 
+        {error && (
           <p
             className="problem-form-error"
             role="alert"
           >
             {error}
           </p>
-
         )}
 
-        {submitDisabled && (
+        {/* BACKEND SUBMISSION ERROR */}
 
-          <p className="problem-form-error">
-            Problem submission will be available after
-            submission API integration.
+        {submissionError && (
+          <p
+            className="problem-form-error"
+            role="alert"
+          >
+            {submissionError}
           </p>
-
         )}
+
+        {/* AUTHENTICATION STATUS */}
+
+        {authLoading ? (
+          <p
+            className="pagination-info"
+            role="status"
+          >
+            Checking your login session...
+          </p>
+        ) : !canSubmit && (
+          <p
+            className="problem-form-error"
+            role="status"
+          >
+            Please sign in to submit a problem.
+          </p>
+        )}
+
+        {/* SUBMIT BUTTON */}
 
         <button
           type="submit"
           className="submit-problem-btn"
           disabled={submitDisabled}
+          aria-busy={submitting}
         >
-
-          Submit Problem
+          {submitting
+            ? "Submitting..."
+            : "Submit Problem"}
 
           <ArrowUpRight size={17} />
-
         </button>
-
       </form>
-
     </div>
   );
 }
@@ -688,7 +646,6 @@ function ProblemsContent({
   authLoading,
   isAuthenticated,
 }) {
-
   // ========================================
   // TOP 10 BACKEND STATES
   // ========================================
@@ -756,13 +713,12 @@ function ProblemsContent({
   const [pendingLikeId, setPendingLikeId] =
     useState(null);
 
-  // Prevent duplicate or simultaneous
-  // like/unlike API requests
+  // Prevent duplicate like/unlike requests
 
   const likeLock = useRef(false);
 
   // Prevent old API responses from updating
-  // a component after logout or account change
+  // an unmounted component
 
   const mountedRef = useRef(false);
 
@@ -787,19 +743,32 @@ function ProblemsContent({
     useState(false);
 
   // ========================================
+  // SUBMISSION STATES
+  // ========================================
+
+  const [submitting, setSubmitting] =
+    useState(false);
+
+  const [submissionError, setSubmissionError] =
+    useState("");
+
+  const [submissionSuccess, setSubmissionSuccess] =
+    useState("");
+
+  // Prevent duplicate submission requests
+
+  const submitLock = useRef(false);
+
+  // ========================================
   // COMPONENT LIFECYCLE
   // ========================================
 
   useEffect(() => {
-
     mountedRef.current = true;
 
     return () => {
-
       mountedRef.current = false;
-
     };
-
   }, []);
 
   // ========================================
@@ -807,13 +776,10 @@ function ProblemsContent({
   // ========================================
 
   useEffect(() => {
-
     let active = true;
 
     const fetchTopProblems = async () => {
-
       try {
-
         setTopLoading(true);
 
         setTopError("");
@@ -822,7 +788,6 @@ function ProblemsContent({
 
         const formattedProblems = data.problems.map(
           (problem, index) => ({
-
             id: problem._id,
 
             category:
@@ -840,46 +805,30 @@ function ProblemsContent({
             likesCount: problem.likesCount ?? 0,
 
             theme: topProblemThemes[index] || "white",
-
           })
         );
 
         if (active) {
-
           setTopProblems(formattedProblems);
-
         }
-
       } catch (error) {
-
         if (active) {
-
           setTopError(
             error.message || "Failed to fetch top problems"
           );
-
         }
-
       } finally {
-
         if (active) {
-
           setTopLoading(false);
-
         }
-
       }
-
     };
 
     fetchTopProblems();
 
     return () => {
-
       active = false;
-
     };
-
   }, [topRetry]);
 
   // ========================================
@@ -887,13 +836,10 @@ function ProblemsContent({
   // ========================================
 
   useEffect(() => {
-
     let active = true;
 
     const fetchAllProblems = async () => {
-
       try {
-
         setListLoading(true);
 
         setListError("");
@@ -906,7 +852,6 @@ function ProblemsContent({
 
         const formattedProblems = data.problems.map(
           (problem) => ({
-
             id: problem._id,
 
             title: problem.title,
@@ -921,7 +866,6 @@ function ProblemsContent({
             likesCount: problem.likesCount ?? 0,
 
             createdAt: problem.createdAt,
-
           })
         );
 
@@ -933,7 +877,6 @@ function ProblemsContent({
         );
 
         if (currentPage > lastAvailablePage) {
-
           setAllProblems([]);
 
           setTotalPages(data.totalPages);
@@ -946,39 +889,26 @@ function ProblemsContent({
         setAllProblems(formattedProblems);
 
         setTotalPages(data.totalPages);
-
       } catch (error) {
-
         if (active) {
-
           setListError(
             error.message || "Failed to fetch problems"
           );
 
           setAllProblems([]);
-
         }
-
       } finally {
-
         if (active) {
-
           setListLoading(false);
-
         }
-
       }
-
     };
 
     fetchAllProblems();
 
     return () => {
-
       active = false;
-
     };
-
   }, [
     currentPage,
     selectedCategories,
@@ -990,13 +920,10 @@ function ProblemsContent({
   // ========================================
 
   useEffect(() => {
-
     let active = true;
 
     const fetchCategoryCounts = async () => {
-
       try {
-
         setCountsLoading(true);
 
         setCountsError("");
@@ -1004,48 +931,29 @@ function ProblemsContent({
         const data = await getCategoryCounts();
 
         if (active) {
+          setCategoryCounts(data.categoryCounts);
 
-          setCategoryCounts(
-            data.categoryCounts
-          );
-
-          setTotalProblems(
-            data.totalProblems
-          );
-
+          setTotalProblems(data.totalProblems);
         }
-
       } catch (error) {
-
         if (active) {
-
           setCountsError(
             error.message ||
               "Failed to fetch category counts"
           );
-
         }
-
       } finally {
-
         if (active) {
-
           setCountsLoading(false);
-
         }
-
       }
-
     };
 
     fetchCategoryCounts();
 
     return () => {
-
       active = false;
-
     };
-
   }, [countsRetry]);
 
   // ========================================
@@ -1053,20 +961,15 @@ function ProblemsContent({
   // ========================================
 
   useEffect(() => {
-
     let active = true;
-
-    // Wait until authentication verification
-    // has been completed.
 
     if (authLoading) {
       return;
     }
 
-    // Guests do not need personalized likes.
+    // Guests do not need personalized likes
 
     if (!isAuthenticated || !token) {
-
       setLikedProblems({});
 
       setLikesLoading(false);
@@ -1077,70 +980,43 @@ function ProblemsContent({
     }
 
     const fetchMyLikedProblems = async () => {
-
       try {
-
         setLikesLoading(true);
 
         setLikesError("");
 
         const data = await getMyLikedProblems(token);
 
-        // Convert liked problem IDs into an object.
-        //
-        // Example:
-        // {
-        //   "problemId1": true,
-        //   "problemId2": true
-        // }
-
         const formattedLikes = {};
 
         data.likedProblemIds.forEach((problemId) => {
-
           formattedLikes[problemId] = true;
-
         });
 
         if (active) {
-
           setLikedProblems(formattedLikes);
-
         }
-
       } catch (error) {
-
         if (active) {
-
           setLikedProblems({});
 
           setLikesError(
             error.message ||
               "Failed to load your liked problems"
           );
-
         }
-
       } finally {
-
         if (active) {
-
           setLikesLoading(false);
-
         }
-
       }
-
     };
 
     fetchMyLikedProblems();
 
     return () => {
-
       active = false;
-
     };
-
   }, [
     token,
     authLoading,
@@ -1153,17 +1029,12 @@ function ProblemsContent({
   // ========================================
 
   const handleCategoryChange = (category) => {
-
     setSelectedCategories((previous) =>
-
       previous.includes(category)
-
         ? previous.filter(
             (item) => item !== category
           )
-
         : [...previous, category]
-
     );
 
     setListLoading(true);
@@ -1171,7 +1042,6 @@ function ProblemsContent({
     setCurrentPage(1);
 
     setExpandedProblem(null);
-
   };
 
   // ========================================
@@ -1179,7 +1049,6 @@ function ProblemsContent({
   // ========================================
 
   const handleClearFilters = () => {
-
     setListLoading(true);
 
     setSelectedCategories([]);
@@ -1187,7 +1056,6 @@ function ProblemsContent({
     setCurrentPage(1);
 
     setExpandedProblem(null);
-
   };
 
   // ========================================
@@ -1198,7 +1066,6 @@ function ProblemsContent({
     (currentPage - 1) * PROBLEMS_PER_PAGE;
 
   const handlePageChange = (page) => {
-
     if (
       page < 1 ||
       page > totalPages ||
@@ -1213,7 +1080,6 @@ function ProblemsContent({
     setCurrentPage(page);
 
     setExpandedProblem(null);
-
   };
 
   // ========================================
@@ -1221,15 +1087,11 @@ function ProblemsContent({
   // ========================================
 
   const handleExpand = (problemId) => {
-
     setExpandedProblem((previous) =>
-
       previous === problemId
         ? null
         : problemId
-
     );
-
   };
 
   // ========================================
@@ -1237,7 +1099,6 @@ function ProblemsContent({
   // ========================================
 
   const handleRetryLikes = () => {
-
     if (likeLock.current) return;
 
     setLikesLoading(true);
@@ -1247,7 +1108,6 @@ function ProblemsContent({
     setLikesRetry(
       (previous) => previous + 1
     );
-
   };
 
   // ========================================
@@ -1255,19 +1115,15 @@ function ProblemsContent({
   // ========================================
 
   const handleLike = async (problemId) => {
-
     setLikeActionError("");
-
-    // Wait until login verification completes.
 
     if (authLoading) {
       return;
     }
 
-    // Guest user cannot like problems.
+    // Guest users cannot like problems
 
     if (!isAuthenticated || !token) {
-
       setLikeActionError(
         "Please sign in to like a problem."
       );
@@ -1275,18 +1131,13 @@ function ProblemsContent({
       return;
     }
 
-    // Do not allow mutations until the
-    // user's existing likes have been loaded.
-
     if (likesLoading || likesError) {
-
       return;
     }
 
-    // Prevent duplicate API requests.
+    // Prevent duplicate requests
 
     if (likeLock.current) {
-
       return;
     }
 
@@ -1295,107 +1146,71 @@ function ProblemsContent({
     setPendingLikeId(problemId);
 
     try {
-
-      // Check whether the current user
-      // has already liked this problem.
-
       const alreadyLiked = Boolean(
         likedProblems[problemId]
       );
 
       let data;
 
-      // ====================================
-      // UNLIKE EXISTING LIKED PROBLEM
-      // ====================================
+      // UNLIKE EXISTING PROBLEM
 
       if (alreadyLiked) {
-
         data = await unlikeProblem(
           problemId,
           token
         );
-
       } else {
-
-        // ==================================
         // LIKE NEW PROBLEM
-        // ==================================
 
         data = await likeProblem(
           problemId,
           token
         );
-
       }
-
-      // Ignore responses belonging to
-      // an old authentication session.
 
       if (!mountedRef.current) return;
 
-      // ====================================
       // UPDATE PERSONALIZED HEART STATUS
-      // ====================================
 
       setLikedProblems((previous) => {
-
         const updatedLikes = {
           ...previous,
         };
 
         if (data.isLiked) {
-
           updatedLikes[problemId] = true;
-
         } else {
-
           delete updatedLikes[problemId];
-
         }
 
         return updatedLikes;
-
       });
 
-      // ====================================
       // UPDATE ACTUAL LIKES COUNT
-      // ====================================
 
       setAllProblems((previous) =>
-
         previous.map((problem) =>
-
           problem.id === problemId
-
             ? {
                 ...problem,
                 likesCount: data.likesCount,
               }
-
             : problem
-
         )
-
       );
 
-      // ====================================
       // REFRESH TOP 10 RANKING
-      // ====================================
 
       setTopRetry(
         (previous) => previous + 1
       );
 
-      // Refresh the current page to keep
-      // backend and frontend data synchronized.
+      // REFRESH ALL PROBLEMS
 
       setListRetry(
         (previous) => previous + 1
       );
-
     } catch (error) {
-
       if (!mountedRef.current) return;
 
       setLikeActionError(
@@ -1403,9 +1218,7 @@ function ProblemsContent({
           "Unable to update like. Please try again."
       );
 
-      // Re-fetch authoritative backend data
-      // in case the request reached the server
-      // but the response failed.
+      // Synchronize with backend after a failed response
 
       setLikesLoading(true);
 
@@ -1420,31 +1233,150 @@ function ProblemsContent({
       setTopRetry(
         (previous) => previous + 1
       );
-
     } finally {
-
       likeLock.current = false;
 
       if (mountedRef.current) {
-
         setPendingLikeId(null);
-
       }
-
     }
-
   };
 
   // ========================================
-  // SUBMIT PROBLEM
-  // API INTEGRATION PENDING
+  // TOGGLE SUBMIT PROBLEM FORM
   // ========================================
 
-  const handleSubmitProblem = () => {
+  const handleToggleSubmitForm = () => {
+    if (submitLock.current) return;
 
-    // Create Problem API will be
-    // integrated in the next phase.
+    setSubmissionError("");
 
+    setSubmissionSuccess("");
+
+    setShowSubmitForm(
+      (previous) => !previous
+    );
+  };
+
+  // ========================================
+  // CLOSE SUBMIT PROBLEM FORM
+  // ========================================
+
+  const handleCloseSubmitForm = () => {
+    if (submitLock.current) return;
+
+    setSubmissionError("");
+
+    setShowSubmitForm(false);
+  };
+
+  // ========================================
+  // SUBMIT PROBLEM API INTEGRATION
+  // ========================================
+
+  const handleSubmitProblem = async (problemData) => {
+    // Prevent duplicate API requests
+
+    if (submitLock.current || authLoading) {
+      return;
+    }
+
+    // Authentication validation
+
+    if (!isAuthenticated || !token) {
+      setSubmissionError(
+        "Please sign in to submit a problem."
+      );
+
+      return;
+    }
+
+    // Lock submission
+
+    submitLock.current = true;
+
+    setSubmitting(true);
+
+    setSubmissionError("");
+
+    setSubmissionSuccess("");
+
+    try {
+      // Send problem data to backend
+
+      await createProblem(
+        problemData,
+        token
+      );
+
+      // Ignore response after component unmount
+
+      if (!mountedRef.current) return;
+
+      // Close form after successful submission
+
+      setShowSubmitForm(false);
+
+      // Display success message
+
+      setSubmissionSuccess(
+        "Problem submitted successfully!"
+      );
+
+      // Reset filters and pagination
+
+      handleClearFilters();
+
+      // Refresh Top 10 Problems
+
+      setTopRetry(
+        (previous) => previous + 1
+      );
+
+      // Refresh All Problems
+
+      setListRetry(
+        (previous) => previous + 1
+      );
+
+      // Refresh Category Counts
+
+      setCountsRetry(
+        (previous) => previous + 1
+      );
+    } catch (error) {
+      if (!mountedRef.current) return;
+
+      // Display backend error
+
+      setSubmissionError(
+        error.message ||
+          "Unable to submit problem. Please try again."
+      );
+
+      // Refresh data without automatically
+      // resubmitting the problem
+
+      setTopRetry(
+        (previous) => previous + 1
+      );
+
+      setListRetry(
+        (previous) => previous + 1
+      );
+
+      setCountsRetry(
+        (previous) => previous + 1
+      );
+    } finally {
+      // Unlock submission
+
+      submitLock.current = false;
+
+      if (mountedRef.current) {
+        setSubmitting(false);
+      }
+    }
   };
 
   // ========================================
@@ -1453,7 +1385,6 @@ function ProblemsContent({
 
   return (
     <main className="problems-page">
-
       <section className="problems-container">
 
         {/* ========================================
@@ -1461,9 +1392,7 @@ function ProblemsContent({
         ======================================== */}
 
         <div className="problems-heading">
-
           <div>
-
             <h1>
               TOP 10 <span>PROBLEMS</span>
             </h1>
@@ -1473,23 +1402,17 @@ function ProblemsContent({
               solutions. Discover problems and find
               opportunities to build something meaningful.
             </p>
-
           </div>
 
           <div className="problems-count">
-
             <strong>
-
               {topLoading || topError
                 ? "--"
                 : topProblems.length}
-
             </strong>
 
             <span>OPPORTUNITIES</span>
-
           </div>
-
         </div>
 
         {/* ========================================
@@ -1497,27 +1420,21 @@ function ProblemsContent({
         ======================================== */}
 
         {topLoading ? (
-
           <div
             className="no-problems"
             role="status"
           >
-
             <h3>Loading top problems...</h3>
 
             <p>
               Please wait while we fetch opportunities.
             </p>
-
           </div>
-
         ) : topError ? (
-
           <div
             className="no-problems"
             role="alert"
           >
-
             <h3>Unable to load top problems.</h3>
 
             <p>{topError}</p>
@@ -1532,36 +1449,24 @@ function ProblemsContent({
             >
               Retry
             </button>
-
           </div>
-
         ) : topProblems.length === 0 ? (
-
           <div className="no-problems">
-
             <h3>No problems available yet.</h3>
 
             <p>
               New opportunities will appear here.
             </p>
-
           </div>
-
         ) : (
-
           <div className="problems-grid">
-
             {topProblems.map((problem) => (
-
               <TopProblemCard
                 key={problem.id}
                 problem={problem}
               />
-
             ))}
-
           </div>
-
         )}
 
         {/* ========================================
@@ -1569,22 +1474,16 @@ function ProblemsContent({
         ======================================== */}
 
         <section className="all-problems-section">
-
           <div className="all-problems">
-
             <h2>ALL PROBLEMS</h2>
 
             <button
               type="button"
               className="submit-problem-btn"
-              onClick={() =>
-                setShowSubmitForm(
-                  (previous) => !previous
-                )
-              }
+              onClick={handleToggleSubmitForm}
+              disabled={submitting}
               aria-expanded={showSubmitForm}
             >
-
               {showSubmitForm ? (
                 <X size={16} />
               ) : (
@@ -1594,23 +1493,37 @@ function ProblemsContent({
               {showSubmitForm
                 ? "Close Form"
                 : "Submit a Problem"}
-
             </button>
-
           </div>
+
+          {/* SUBMISSION SUCCESS MESSAGE */}
+
+          {submissionSuccess && (
+            <p
+              role="status"
+              className="pagination-info"
+              style={{
+                color: "#527d23",
+                marginBottom: 16,
+              }}
+            >
+              {submissionSuccess}
+            </p>
+          )}
 
           {/* SUBMIT PROBLEM FORM */}
 
           {showSubmitForm && (
-
             <SubmitProblemForm
               onSubmit={handleSubmitProblem}
-              onClose={() =>
-                setShowSubmitForm(false)
+              onClose={handleCloseSubmitForm}
+              submitting={submitting}
+              authLoading={authLoading}
+              canSubmit={
+                isAuthenticated && Boolean(token)
               }
-              submitDisabled={true}
+              submissionError={submissionError}
             />
-
           )}
 
           {/* TWO COLUMN LAYOUT */}
@@ -1640,25 +1553,21 @@ function ProblemsContent({
               {/* PERSONALIZED LIKES LOADING */}
 
               {isAuthenticated && likesLoading && (
-
                 <p
                   className="pagination-info"
                   role="status"
                 >
                   Loading your liked problems...
                 </p>
-
               )}
 
               {/* PERSONALIZED LIKES ERROR */}
 
               {likesError && (
-
                 <div
                   className="problem-form-error"
                   role="alert"
                 >
-
                   <p>{likesError}</p>
 
                   <button
@@ -1668,20 +1577,16 @@ function ProblemsContent({
                   >
                     Retry
                   </button>
-
                 </div>
-
               )}
 
               {/* LIKE / UNLIKE ERROR */}
 
               {likeActionError && (
-
                 <div
                   className="problem-form-error"
                   role="alert"
                 >
-
                   <p>{likeActionError}</p>
 
                   <button
@@ -1693,37 +1598,28 @@ function ProblemsContent({
                   >
                     Dismiss
                   </button>
-
                 </div>
-
               )}
 
               {/* PROBLEMS LIST */}
 
               <div className="problem-list-items">
-
                 {listLoading ? (
-
                   <div
                     className="no-problems"
                     role="status"
                   >
-
                     <h3>Loading problems...</h3>
 
                     <p>
                       Fetching real-world challenges.
                     </p>
-
                   </div>
-
                 ) : listError ? (
-
                   <div
                     className="no-problems"
                     role="alert"
                   >
-
                     <h3>Unable to load problems.</h3>
 
                     <p>{listError}</p>
@@ -1738,15 +1634,10 @@ function ProblemsContent({
                     >
                       Retry
                     </button>
-
                   </div>
-
                 ) : allProblems.length > 0 ? (
-
                   allProblems.map((problem, index) => (
-
                     <ProblemListCard
-
                       key={problem.id}
 
                       problem={problem}
@@ -1782,9 +1673,7 @@ function ProblemsContent({
 
                       likeDisabled={
                         authLoading ||
-
                         pendingLikeId !== null ||
-
                         (
                           isAuthenticated &&
                           (
@@ -1793,42 +1682,28 @@ function ProblemsContent({
                           )
                         )
                       }
-
                     />
-
                   ))
-
                 ) : (
-
                   <div className="no-problems">
-
                     <h3>No problems found.</h3>
 
                     <p>
-
                       {selectedCategories.length > 0
-
                         ? "Try selecting a different category."
-
                         : "New problems will appear here."}
-
                     </p>
 
                     {selectedCategories.length > 0 && (
-
                       <button
                         type="button"
                         onClick={handleClearFilters}
                       >
                         Clear Filters
                       </button>
-
                     )}
-
                   </div>
-
                 )}
-
               </div>
 
               {/* SERVER-SIDE PAGINATION */}
@@ -1836,20 +1711,16 @@ function ProblemsContent({
               {!listLoading &&
                 !listError &&
                 allProblems.length > 0 && (
-
                   <ProblemsPagination
                     currentPage={currentPage}
                     totalPages={totalPages}
                     onPageChange={handlePageChange}
                     loading={listLoading}
                   />
-
                 )}
 
             </div>
-
           </div>
-
         </section>
 
         {/* ========================================
@@ -1857,25 +1728,20 @@ function ProblemsContent({
         ======================================== */}
 
         <div className="problems-footer">
-
           <span>
             BHARAT STARTUP / PROBLEM DIRECTORY
           </span>
 
           <span>
-
             {countsLoading || countsError
               ? "--"
               : totalProblems}
 
             {" "}CHALLENGES. ENDLESS POSSIBILITIES.
-
           </span>
-
         </div>
 
       </section>
-
     </main>
   );
 }
@@ -1886,7 +1752,6 @@ function ProblemsContent({
 // ========================================
 
 function Problems() {
-
   const {
     token,
     loading: authLoading,
@@ -1895,15 +1760,10 @@ function Problems() {
 
   return (
     <ProblemsContent
-
       key={token || "guest"}
-
       token={token}
-
       authLoading={authLoading}
-
       isAuthenticated={isAuthenticated}
-
     />
   );
 }
