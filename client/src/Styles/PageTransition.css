@@ -1,0 +1,217 @@
+/* ==========================================
+   GLOBAL PAGE TRANSITION CONTAINER
+========================================== */
+
+.page-transition-container {
+  --page-animation-duration: 0.8s;
+  --page-animation-distance: 30px;
+  --page-animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   CONTENT FADE UP KEYFRAMES
+========================================== */
+
+@keyframes bizzconnectContentFadeUp {
+  from {
+    opacity: 0;
+    translate: 0 var(--page-animation-distance);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ==========================================
+   COMMON CONTENT ENTRANCE ANIMATION
+========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .page-enter .page-content-enter {
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* ========================================
+     EXPLORE PAGE - CONTENT ONLY
+  ======================================== */
+
+  .page-enter .explore-page :is(
+    .explore-header,
+    .explore-categories,
+    .explore-controls,
+    .featured-content,
+    .featured-stats,
+    .explore-listing-heading,
+    .startup-grid,
+    .explore-pagination
+  ),
+
+  .page-enter .explore-page .explore-cta > div,
+
+  .page-enter .explore-page .explore-cta-btn {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* ========================================
+     PR HUB PAGE - CONTENT ONLY
+  ======================================== */
+
+  .page-enter .pr-page :is(
+    .pr-lead-content,
+    .pr-wire-heading,
+    .pr-wire-list,
+    .pr-intro-heading,
+    .pr-latest-heading,
+    .pr-latest-list,
+    .pr-latest-footer,
+    .pr-releases-heading,
+    .pr-search-box,
+    .pr-filter-tools,
+    .pr-card-grid,
+    .pr-empty-state,
+    .pr-pagination-summary,
+    .pr-pagination,
+    .pr-submit-content,
+    .pr-submit-button,
+    .pr-page-bottom
+  ) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* ========================================
+     TOP STARTUPS PAGE - CONTENT ONLY
+  ======================================== */
+
+  /* Search and filter toolbar inner content */
+
+  .page-enter .topstartups-page :is(
+    .topstartups-search,
+    .topstartups-select,
+    .topstartups-search-btn
+  ) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Page heading, cards and pagination */
+
+  .page-enter .topstartups-page :is(
+    .topstartups-heading,
+    .topstartups-grid,
+    .topstartups-empty,
+    .topstartups-pagination,
+    .topstartups-results-count
+  ) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* ========================================
+     PROBLEMS PAGE - CONTENT ONLY
+  ======================================== */
+
+  /* Top 10 problems heading and counter */
+
+  .page-enter .problems-page .problems-heading {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Top 10 problems bento cards */
+
+  .page-enter .problems-page .problems-grid {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* All problems heading */
+
+  .page-enter .problems-page .all-problems > h2,
+
+  .page-enter .problems-page
+  .all-problems > .submit-problem-btn {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Category filters - inner content only
+     Sticky sidebar container remains stationary */
+
+  .page-enter .problems-page
+  .filter-category .filter-heading,
+
+  .page-enter .problems-page
+  .filter-category .filter-options {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Individual problem cards */
+
+  .page-enter .problems-page
+  .problem-list-items > .problem-list-card {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Empty problems state */
+
+  .page-enter .problems-page
+  .no-problems:not([role]) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+  /* Problems pagination */
+
+  .page-enter .problems-page .problems-pagination {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+  }
+
+}
+
+/* ==========================================
+   TABLET AND MOBILE ANIMATION
+========================================== */
+
+@media (max-width: 768px) {
+
+  .page-transition-container {
+    --page-animation-duration: 0.65s;
+    --page-animation-distance: 20px;
+  }
+
+}

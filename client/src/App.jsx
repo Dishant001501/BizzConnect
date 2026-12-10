@@ -1,100 +1,161 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
+// ==========================================
 // AUTH CONTEXT
+// ==========================================
+
 import { AuthProvider } from "./Context/AuthContext.jsx";
 
+// ==========================================
 // COMPONENTS
-import Navbar from "./Components/Navbar.jsx";
+// ==========================================
 
+import Navbar from "./Components/Navbar.jsx";
+import PageTransition from "./Components/PageTransition.jsx";
+
+// ==========================================
 // EXISTING PAGES
+// ==========================================
+
 import Home from "./Pages/Home.jsx";
 import Explore from "./Pages/Explore.jsx";
 import TopStartups from "./Pages/TopStartups.jsx";
 import StartupProfile from "./Pages/StartupProfile.jsx";
 import PRHub from "./Pages/PRHub.jsx";
+import PublishArticle from "./Pages/PublishArticle.jsx";
 import Problems from "./Pages/Problems.jsx";
 
+// ==========================================
 // BUSINESS PAGES
+// ==========================================
+
 import ListYourBusiness from "./Pages/ListYourBusiness.jsx";
 
+// ==========================================
 // AUTHENTICATION PAGES
+// ==========================================
+
 import Login from "./Pages/Login.jsx";
 import Register from "./Pages/Register.jsx";
 
+// ==========================================
 // PASSWORD RECOVERY PAGES
+// ==========================================
+
 import ForgotPassword from "./Pages/ForgotPassword.jsx";
 import ResetPassword from "./Pages/ResetPassword.jsx";
+
+// ==========================================
+// MAIN APP
+// ==========================================
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
 
+        {/* NAVBAR - OUTSIDE PAGE ANIMATION */}
+
         <Navbar />
 
-        <Routes>
+        {/* GLOBAL PAGE TRANSITION */}
 
-          {/* HOME */}
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
+        <PageTransition>
 
-          {/* EXPLORE */}
-          <Route path="/explore" element={<Explore />} />
+          <Routes>
 
-          {/* TOP STARTUPS */}
-          <Route
-            path="/top-startups"
-            element={<TopStartups />}
-          />
+            {/* HOME */}
 
-          {/* REUSABLE STARTUP PROFILE PAGE */}
-          <Route
-            path="/startup/:source/:id"
-            element={<StartupProfile />}
-          />
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-          {/* PR HUB */}
-          <Route
-            path="/pr-hub"
-            element={<PRHub />}
-          />
+            <Route
+              path="/home"
+              element={<Home />}
+            />
 
-          {/* PROBLEMS */}
-          <Route
-            path="/problems"
-            element={<Problems />}
-          />
+            {/* EXPLORE */}
 
-          {/* LIST YOUR BUSINESS */}
-          <Route
-            path="/list-your-business"
-            element={<ListYourBusiness />}
-          />
+            <Route
+              path="/explore"
+              element={<Explore />}
+            />
 
-          {/* AUTHENTICATION */}
-          <Route
-            path="/login"
-            element={<Login />}
-          />
+            {/* TOP STARTUPS */}
 
-          <Route
-            path="/register"
-            element={<Register />}
-          />
+            <Route
+              path="/top-startups"
+              element={<TopStartups />}
+            />
 
-          {/* FORGOT PASSWORD */}
-          <Route
-            path="/forgot-password"
-            element={<ForgotPassword />}
-          />
+            {/* STARTUP PROFILE */}
 
-          {/* RESET PASSWORD */}
-          <Route
-            path="/reset-password"
-            element={<ResetPassword />}
-          />
+            <Route
+              path="/startup/:source/:id"
+              element={<StartupProfile />}
+            />
 
-        </Routes>
+            {/* PR HUB */}
+
+            <Route
+              path="/pr-hub"
+              element={<PRHub />}
+            />
+
+            <Route
+              path="/pr-hub/publish"
+              element={<PublishArticle />}
+            />
+
+            {/* PROBLEMS */}
+
+            <Route
+              path="/problems"
+              element={<Problems />}
+            />
+
+            {/* LIST YOUR BUSINESS */}
+
+            <Route
+              path="/list-your-business"
+              element={<ListYourBusiness />}
+            />
+
+            {/* AUTHENTICATION */}
+
+            <Route
+              path="/login"
+              element={<Login />}
+            />
+
+            <Route
+              path="/register"
+              element={<Register />}
+            />
+
+            {/* FORGOT PASSWORD */}
+
+            <Route
+              path="/forgot-password"
+              element={<ForgotPassword />}
+            />
+
+            {/* RESET PASSWORD */}
+
+            <Route
+              path="/reset-password"
+              element={<ResetPassword />}
+            />
+
+          </Routes>
+
+        </PageTransition>
 
       </AuthProvider>
     </BrowserRouter>
