@@ -12,6 +12,7 @@ import {
 
 import "../Styles/Problems.css";
 import { useAuth } from "../Context/AuthContext";
+import Footer from "../Components/Footer.jsx";
 
 import {
   getTopProblems,
@@ -1626,7 +1627,6 @@ function ProblemsContent({
 // ========================================
 // MAIN PROBLEMS PAGE
 // ========================================
-
 function Problems() {
   const {
     token,
@@ -1635,12 +1635,16 @@ function Problems() {
   } = useAuth();
 
   return (
-    <ProblemsContent
-      key={token || "guest"}
-      token={token}
-      authLoading={authLoading}
-      isAuthenticated={isAuthenticated}
-    />
+    <>
+      <ProblemsContent
+        key={token || "guest"}
+        token={token}
+        authLoading={authLoading}
+        isAuthenticated={isAuthenticated}
+      />
+
+      <Footer />
+    </>
   );
 }
 

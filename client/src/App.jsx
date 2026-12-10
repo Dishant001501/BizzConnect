@@ -30,6 +30,13 @@ import PublishArticle from "./Pages/PublishArticle.jsx";
 import Problems from "./Pages/Problems.jsx";
 
 // ==========================================
+// ABOUT AND CONTACT PAGES
+// ==========================================
+
+import AboutUs from "./Pages/AboutUs.jsx";
+import ContactUs from "./Pages/ContactUs.jsx";
+
+// ==========================================
 // BUSINESS PAGES
 // ==========================================
 
@@ -118,6 +125,20 @@ function App() {
             <Route
               path="/problems"
               element={<Problems />}
+            />
+
+            {/* ABOUT US */}
+
+            <Route
+              path="/about"
+              element={<AboutUs />}
+            />
+
+            {/* CONTACT US */}
+
+            <Route
+              path="/contact"
+              element={<ContactUs />}
             />
 
             {/* LIST YOUR BUSINESS */}
