@@ -1,4 +1,4 @@
-const sanitizeHtml = require("sanitize-html");
+const sanitizeHtml = require("./sanitizeHtml.bundle.cjs");
 
 // ========================================
 // SANITIZE BLOG CONTENT
