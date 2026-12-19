@@ -1,0 +1,528 @@
+/* ========================================
+   BUSINESS ACTION MODAL
+======================================== */
+
+.bam-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+
+    width: min(620px, calc(100% - 30px));
+    max-height: 90vh;
+
+    background: #ffffff;
+    color: #171717;
+
+    border: 1px solid #e2e4dc;
+    border-radius: 17px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+
+    box-sizing: border-box;
+}
+
+.bam-dialog[open] {
+    animation: bamEnter 0.25s ease;
+}
+
+.bam-dialog::backdrop {
+    background: rgba(15, 20, 12, 0.48);
+    backdrop-filter: blur(5px);
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.bam-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid #eceee7;
+}
+
+.bam-header-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #eaffcf;
+    color: #476b21;
+
+    border-radius: 12px;
+}
+
+.bam-icon-danger {
+    background: #ffeded;
+    color: #c24141;
+}
+
+.bam-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.bam-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+
+    margin: 0 0 5px;
+}
+
+.bam-heading p {
+    font-size: 12px;
+    color: #77776f;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.bam-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #f3f5ef;
+    color: #77776f;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.bam-close:hover {
+    background: #e8ebdf;
+    color: #171717;
+}
+
+/* ========================================
+   MODAL CONTENT
+======================================== */
+
+.bam-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    padding: 24px;
+}
+
+/* ========================================
+   BUSINESS PREVIEW
+======================================== */
+
+.bam-business-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    background: #f7f8f4;
+
+    border: 1px solid #e2e4dc;
+    border-radius: 11px;
+}
+
+.bam-business-preview > div:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.bam-business-avatar {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #eaffcf;
+    color: #476b21;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.bam-business-preview h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.bam-business-preview p {
+    font-size: 12px;
+    color: #77776f;
+    margin: 0;
+}
+
+/* ========================================
+   BUSINESS DETAILS
+======================================== */
+
+.bam-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.bam-detail-item {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eceee7;
+}
+
+.bam-detail-item span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+    color: #85877d;
+}
+
+.bam-detail-item p {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #171717;
+
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.bam-description {
+    padding: 16px;
+    background: #f7f8f4;
+    border-radius: 9px;
+}
+
+.bam-description h4 {
+    font-size: 13px;
+    margin: 0 0 9px;
+}
+
+.bam-description p {
+    font-size: 13px;
+    color: #62675a;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   EDIT FORM
+======================================== */
+
+.bam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.bam-full-width {
+    grid-column: 1 / -1;
+}
+
+.bam-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.bam-field label {
+    color: #171717;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bam-field input,
+.bam-field select,
+.bam-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+
+    background: #f8f9f6;
+    color: #171717;
+
+    border: 1px solid #e0e3d9;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 13px;
+    font-family: inherit;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.bam-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.bam-field input:focus,
+.bam-field select:focus,
+.bam-field textarea:focus {
+    border-color: #83b83d;
+    box-shadow: 0 0 0 3px rgba(131, 184, 61, 0.12);
+}
+
+.bam-field small {
+    font-size: 11px;
+    color: #85877d;
+}
+
+/* ========================================
+   CONFIRMATION MESSAGES
+======================================== */
+
+.bam-message,
+.bam-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    border-radius: 9px;
+}
+
+.bam-message {
+    background: #eff7e7;
+    color: #476b21;
+    border: 1px solid #d8edbf;
+}
+
+.bam-warning {
+    background: #fff0f0;
+    color: #b33d3d;
+    border: 1px solid #f3d3d3;
+}
+
+.bam-message > svg,
+.bam-warning > svg {
+    flex-shrink: 0;
+}
+
+.bam-message p,
+.bam-warning p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.bam-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 19px 24px;
+
+    background: #fafbf8;
+    border-top: 1px solid #eceee7;
+}
+
+.bam-cancel-btn,
+.bam-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 19px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.bam-cancel-btn {
+    background: #ffffff;
+    color: #62675a;
+    border: 1px solid #e2e4dc;
+}
+
+.bam-cancel-btn:hover:not(:disabled) {
+    background: #f0f2eb;
+}
+
+.bam-confirm-btn {
+    background: #b7ff55;
+    color: #171717;
+    border: 1px solid #b7ff55;
+}
+
+.bam-confirm-btn:hover:not(:disabled) {
+    background: #a4ed43;
+}
+
+.bam-confirm-danger {
+    background: #dc4545;
+    border-color: #dc4545;
+    color: #ffffff;
+}
+
+.bam-confirm-danger:hover:not(:disabled) {
+    background: #c53030;
+    border-color: #c53030;
+}
+
+.bam-dialog button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   PAGE ACTION NOTIFICATIONS
+======================================== */
+
+.business-action-notification {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 16px;
+    margin-bottom: 20px;
+
+    background: #eff7e7;
+    color: #476b21;
+
+    border: 1px solid #d8edbf;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.business-action-notification-error {
+    background: #fff0f0;
+    color: #b33d3d;
+    border-color: #f3d3d3;
+}
+
+.business-action-notification > svg {
+    flex-shrink: 0;
+}
+
+.business-action-notification span {
+    flex: 1;
+}
+
+.business-action-notification button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.bam-spinner {
+    animation: bamSpin 0.8s linear infinite;
+}
+
+@keyframes bamSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bamEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 550px) {
+
+    .bam-header,
+    .bam-content,
+    .bam-footer {
+        padding: 18px;
+    }
+
+    .bam-heading h2 {
+        font-size: 18px;
+    }
+
+    .bam-form-grid,
+    .bam-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bam-footer button {
+        flex: 1;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bam-dialog[open],
+    .bam-spinner {
+        animation: none;
+    }
+
+    .bam-dialog button,
+    .bam-field input,
+    .bam-field select,
+    .bam-field textarea {
+        transition: none;
+    }
+
+}

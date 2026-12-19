@@ -224,12 +224,10 @@
   bottom: 0;
   height: 55%;
 
-  background: linear-gradient(
-    to top,
-    rgba(183, 255, 85, 0.38) 0%,
-    rgba(183, 255, 85, 0.12) 50%,
-    rgba(183, 255, 85, 0) 100%
-  );
+  background: linear-gradient(to top,
+      rgba(183, 255, 85, 0.38) 0%,
+      rgba(183, 255, 85, 0.12) 50%,
+      rgba(183, 255, 85, 0) 100%);
 
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -267,13 +265,11 @@
   inset: 0;
   z-index: 1;
 
-  background: linear-gradient(
-    180deg,
-    rgba(10, 12, 10, 0.25) 0%,
-    rgba(10, 12, 10, 0.35) 30%,
-    rgba(10, 12, 10, 0.92) 78%,
-    rgba(10, 12, 10, 0.97) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(10, 12, 10, 0.25) 0%,
+      rgba(10, 12, 10, 0.35) 30%,
+      rgba(10, 12, 10, 0.92) 78%,
+      rgba(10, 12, 10, 0.97) 100%);
 
   pointer-events: none;
 }
@@ -541,21 +537,17 @@
 .pr-ticker {
   overflow: hidden;
 
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
 
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(90deg,
+      transparent 0,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
 }
 
 .pr-ticker-track {
@@ -565,9 +557,11 @@
   animation: pr-ticker-scroll 50s linear infinite;
 }
 
+
 .pr-editorial-divider:hover .pr-ticker-track {
-  animation-play-state: paused;
+  animation-play-state: running;
 }
+
 
 .pr-ticker-group {
   display: flex;
@@ -882,12 +876,10 @@
   bottom: 0;
   height: 60%;
 
-  background: linear-gradient(
-    to top,
-    rgba(183, 255, 85, 0.6) 0%,
-    rgba(183, 255, 85, 0.22) 45%,
-    rgba(183, 255, 85, 0) 100%
-  );
+  background: linear-gradient(to top,
+      rgba(183, 255, 85, 0.6) 0%,
+      rgba(183, 255, 85, 0.22) 45%,
+      rgba(183, 255, 85, 0) 100%);
 
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -941,10 +933,8 @@
   position: absolute;
   inset: 50% 0 0;
 
-  background: linear-gradient(
-    transparent,
-    rgba(0, 0, 0, 0.45)
-  );
+  background: linear-gradient(transparent,
+      rgba(0, 0, 0, 0.45));
 
   pointer-events: none;
 }
@@ -1111,7 +1101,7 @@
   text-align: center;
 }
 
-.pr-empty-state > svg {
+.pr-empty-state>svg {
   color: #83b83d;
 }
 
@@ -1230,7 +1220,7 @@
   letter-spacing: 1.5px;
 }
 
-.pr-pagination-summary + .pr-pagination {
+.pr-pagination-summary+.pr-pagination {
   margin-top: 12px;
 }
 
@@ -1280,7 +1270,7 @@
   z-index: 1;
 }
 
-.pr-submit-content > span {
+.pr-submit-content>span {
   color: #b7ff55;
 
   font-size: 9px;
@@ -1730,6 +1720,7 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .pr-page *,
   .pr-page *::before,
   .pr-page *::after {
@@ -1751,4 +1742,346 @@
   .pr-release-press-btn:active {
     transform: none;
   }
+}
+
+
+
+/* ========================================
+   PERMANENT EDITORIAL SIDEBAR
+======================================== */
+
+.pr-editorial-sidebar {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   EDITORIAL PURPOSE LIST
+======================================== */
+
+.pr-purpose-list {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* PURPOSE ITEM */
+
+.pr-purpose-item {
+  flex: 1;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid #d9ddd3;
+}
+
+/* PURPOSE ICON */
+
+.pr-purpose-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(131, 184, 61, 0.12);
+  color: #648d32;
+
+  border: 1px solid rgba(131, 184, 61, 0.18);
+  border-radius: 10px;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pr-purpose-item:hover .pr-purpose-icon {
+  background: #b7ff55;
+  color: #171717;
+
+  transform: translateY(-3px);
+}
+
+/* PURPOSE CONTENT */
+
+.pr-purpose-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.pr-purpose-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #648d32;
+
+  font-family: var(--pr-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.pr-purpose-content h3 {
+  margin: 0 0 7px;
+
+  color: #171717;
+
+  font-family: var(--pr-serif);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.pr-purpose-content p {
+  margin: 0;
+
+  color: #666c63;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ========================================
+   EDITORIAL SIGNATURE
+======================================== */
+
+.pr-editorial-signature {
+  position: relative;
+  overflow: hidden;
+
+  margin-top: 15px;
+  padding: 17px 20px;
+
+  background: #171717;
+  color: #ffffff;
+
+  border-radius: 9px;
+}
+
+.pr-editorial-signature::after {
+  content: "";
+
+  position: absolute;
+  top: -45px;
+  right: -35px;
+
+  width: 125px;
+  height: 125px;
+
+  background: rgba(183, 255, 85, 0.08);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.pr-editorial-signature h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 8px;
+
+  color: #b7ff55;
+
+  font-family: var(--pr-serif);
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.pr-editorial-signature span {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  color: #bcbcb5;
+
+  font-family: var(--pr-mono);
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+  .pr-purpose-item {
+    padding: 20px 0;
+  }
+
+  .pr-purpose-content h3 {
+    font-size: 20px;
+  }
+
+  .pr-purpose-content p {
+    font-size: 13px;
+  }
+
+  .pr-editorial-signature {
+    margin-top: 20px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .pr-editorial-sidebar .pr-wire-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pr-editorial-sidebar .pr-wire-heading h2 {
+    font-size: 23px;
+  }
+
+  .pr-editorial-sidebar .pr-wire-heading span {
+    font-size: 9px;
+  }
+
+  .pr-purpose-item {
+    gap: 12px;
+    padding: 17px 0;
+  }
+
+  .pr-purpose-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 8px;
+  }
+
+  .pr-purpose-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pr-purpose-content h3 {
+    font-size: 18px;
+  }
+
+  .pr-purpose-content p {
+    font-size: 12px;
+  }
+
+  .pr-purpose-label {
+    font-size: 8px;
+  }
+
+  .pr-editorial-signature {
+    padding: 18px;
+  }
+
+  .pr-editorial-signature h3 {
+    font-size: 20px;
+  }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pr-purpose-item:hover .pr-purpose-icon {
+    transform: none;
+  }
+
+}
+
+/* ==========================================
+   PR HUB - CONSISTENT WEBSITE TYPOGRAPHY
+========================================== */
+
+.pr-page {
+  --pr-serif: Arial, Helvetica, sans-serif;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   MAIN EDITORIAL HEADINGS
+========================================== */
+
+.pr-page .pr-editorial-heading h2,
+.pr-page .pr-lead-content h1,
+.pr-page .pr-releases-heading h2,
+.pr-page .pr-card-content h3,
+.pr-page .pr-submit-content h2 {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   EDITORIAL SIDEBAR
+========================================== */
+
+.pr-editorial-sidebar {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Beyond the headlines */
+
+.pr-editorial-sidebar .pr-wire-heading h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+/* Editorial item titles */
+
+.pr-editorial-sidebar .pr-purpose-content h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+}
+
+/* Editorial descriptions */
+
+.pr-editorial-sidebar .pr-purpose-content p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   EDITORIAL CATEGORY LABELS
+========================================== */
+
+.pr-editorial-sidebar .pr-wire-heading span,
+.pr-editorial-sidebar .pr-purpose-label,
+.pr-editorial-sidebar .pr-editorial-signature span {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   EDITORIAL SIGNATURE BANNER
+========================================== */
+
+.pr-editorial-sidebar .pr-editorial-signature h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
 }

@@ -1,0 +1,296 @@
+/* ========================================
+   ADMIN HEADER
+======================================== */
+
+.admin-header {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 15px 30px;
+
+    background: #ffffff;
+    color: #171717;
+
+    border-bottom: 1px solid #e2e4dc;
+
+    z-index: 50;
+}
+
+/* ========================================
+   LEFT SECTION
+======================================== */
+
+.admin-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+/* BREADCRUMB */
+
+.admin-header-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.admin-header-breadcrumb > span {
+    color: #92928c;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.admin-header-breadcrumb svg {
+    color: #a0a198;
+
+    flex-shrink: 0;
+}
+
+.admin-header-breadcrumb h2 {
+    margin: 0;
+
+    color: #171717;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.admin-header-menu {
+    display: none;
+
+    width: 39px;
+    height: 39px;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #f3f3f0;
+    color: #171717;
+
+    border: 1px solid #e2e4dc;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.admin-header-menu:hover {
+    background: #b7ff55;
+    border-color: #b7ff55;
+}
+
+.admin-header-menu:focus-visible {
+    outline: 2px solid #83b83d;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RIGHT SECTION
+======================================== */
+
+.admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    flex-shrink: 0;
+}
+
+/* ADMIN STATUS */
+
+.admin-header-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    background: #edf4e4;
+    color: #527b25;
+
+    border: 1px solid #dce8cd;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* DIVIDER */
+
+.admin-header-divider {
+    width: 1px;
+    height: 33px;
+
+    background: #e2e4dc;
+}
+
+/* ========================================
+   ADMIN PROFILE
+======================================== */
+
+.admin-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+/* AVATAR */
+
+.admin-header-avatar {
+    width: 41px;
+    height: 41px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: #171717;
+    color: #b7ff55;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* PROFILE INFORMATION */
+
+.admin-header-profile-info {
+    min-width: 0;
+    max-width: 220px;
+}
+
+.admin-header-profile-info h4 {
+    margin: 0;
+
+    color: #171717;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-header-profile-info p {
+    margin: 4px 0 0;
+
+    color: #85857f;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .admin-header {
+        padding: 15px 22px;
+    }
+
+    .admin-header-right {
+        gap: 15px;
+    }
+
+    .admin-header-status {
+        display: none;
+    }
+
+    .admin-header-divider {
+        display: none;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .admin-header-menu {
+        display: flex;
+    }
+
+    .admin-header {
+        min-height: 68px;
+
+        padding: 13px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-header {
+        padding: 12px 15px;
+
+        gap: 10px;
+    }
+
+    .admin-header-left {
+        gap: 10px;
+    }
+
+    .admin-header-breadcrumb > span,
+    .admin-header-breadcrumb > svg {
+        display: none;
+    }
+
+    .admin-header-profile-info {
+        display: none;
+    }
+
+    .admin-header-avatar {
+        width: 36px;
+        height: 36px;
+
+        font-size: 14px;
+    }
+
+    .admin-header-breadcrumb h2 {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-header-menu {
+        transition: none;
+    }
+}

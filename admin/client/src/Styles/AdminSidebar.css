@@ -1,0 +1,393 @@
+/* ========================================
+   ADMIN SIDEBAR
+======================================== */
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+
+    width: 250px;
+    min-width: 250px;
+
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 18px 20px;
+
+    background: #171717;
+    color: #ffffff;
+
+    border-right: 1px solid #292929;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #444444 transparent;
+
+    z-index: 100;
+}
+
+/* ========================================
+   SIDEBAR BRAND
+======================================== */
+
+.admin-sidebar-brand {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 0 10px 30px;
+
+    border-bottom: 1px solid #303030;
+}
+
+.admin-sidebar-logo {
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-size: 28px;
+    font-weight: 850;
+
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.admin-sidebar-logo span {
+    color: #b7ff55;
+}
+
+.admin-sidebar-brand-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+
+    color: #92928c;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.admin-sidebar-brand-label > span {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: #b7ff55;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px rgba(183, 255, 85, 0.4);
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.admin-sidebar-navigation {
+    flex: 1;
+
+    padding-top: 27px;
+}
+
+.admin-sidebar-heading {
+    margin: 0 0 13px;
+    padding: 0 12px;
+
+    color: #85857f;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.admin-sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+.admin-sidebar-link {
+    position: relative;
+
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 14px;
+
+    color: #b7b7b0;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.admin-sidebar-link svg {
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.admin-sidebar-link:hover {
+    background: #292929;
+    color: #ffffff;
+}
+
+.admin-sidebar-link:hover svg {
+    transform: translateX(2px);
+}
+
+/* ACTIVE NAVIGATION */
+
+.admin-sidebar-link-active,
+.admin-sidebar-link-active:hover {
+    background: #b7ff55;
+    color: #171717;
+
+    font-weight: 750;
+}
+
+.admin-sidebar-link-active::after {
+    content: "";
+
+    position: absolute;
+
+    right: 13px;
+    top: 50%;
+
+    width: 6px;
+    height: 6px;
+
+    background: #171717;
+
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+}
+
+/* ========================================
+   SYSTEM SECTION
+======================================== */
+
+.admin-system-heading {
+    margin-top: 35px;
+}
+
+/* ========================================
+   BOTTOM ACCOUNT SECTION
+======================================== */
+
+.admin-sidebar-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid #303030;
+}
+
+.admin-sidebar-account {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 10px 8px 18px;
+}
+
+/* ADMIN AVATAR */
+
+.admin-sidebar-avatar {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: #b7ff55;
+    color: #171717;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* ADMIN INFORMATION */
+
+.admin-sidebar-account-info {
+    min-width: 0;
+}
+
+.admin-sidebar-account-info h4 {
+    overflow: hidden;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.admin-sidebar-account-info p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 4px;
+
+    color: #92928c;
+
+    font-size: 10px;
+}
+
+.admin-sidebar-account-info p svg {
+    color: #b7ff55;
+}
+
+/* ========================================
+   LOGOUT BUTTON
+======================================== */
+
+.admin-sidebar-logout {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+
+    background: transparent;
+    color: #b7b7b0;
+
+    border: 1px solid #353535;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.admin-sidebar-logout:hover {
+    background: #392323;
+    color: #ff9292;
+
+    border-color: #633333;
+}
+
+/* ========================================
+   KEYBOARD FOCUS
+======================================== */
+
+.admin-sidebar-link:focus-visible,
+.admin-sidebar-logout:focus-visible,
+.admin-sidebar-logo:focus-visible,
+.admin-sidebar-close:focus-visible {
+    outline: 2px solid #b7ff55;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE CLOSE BUTTON
+======================================== */
+
+.admin-sidebar-close {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    background: transparent;
+    color: #ffffff;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+/* ========================================
+   TABLET AND MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .admin-sidebar {
+        position: fixed;
+
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 260px;
+        min-width: 260px;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
+
+        z-index: 1000;
+    }
+
+    .admin-sidebar-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .admin-sidebar-close {
+        display: flex;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-sidebar,
+    .admin-sidebar-link,
+    .admin-sidebar-link svg,
+    .admin-sidebar-logout {
+        transition: none;
+    }
+
+    .admin-sidebar-link:hover svg {
+        transform: none;
+    }
+}

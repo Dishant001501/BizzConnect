@@ -1,0 +1,604 @@
+/* ========================================
+   BLOG EDITOR
+======================================== */
+
+.blog-editor-section {
+    width: 100%;
+    min-width: 0;
+    color: #171717;
+}
+
+/* ========================================
+   EDITOR HEADER
+======================================== */
+
+.blog-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.blog-editor-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin: 0 0 6px;
+}
+
+.blog-editor-header p {
+    font-size: 12px;
+    color: #818477;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.blog-editor-type {
+    padding: 7px 11px;
+    background: #f3f5ef;
+    color: #62675a;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* ========================================
+   COPY PASTE INFORMATION
+======================================== */
+
+.blog-editor-paste-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    background: #f5f8ef;
+    border: 1px solid #e2e9d8;
+    border-radius: 8px;
+    color: #63813f;
+}
+
+.blog-editor-paste-info svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.blog-editor-paste-info p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   EDITOR SHELL
+======================================== */
+
+.blog-editor-shell {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e0e3d9;
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.blog-editor-shell:focus-within {
+    border-color: #83b83d;
+}
+
+.blog-editor-disabled {
+    opacity: 0.7;
+}
+
+/* ========================================
+   TOOLBAR
+======================================== */
+
+.blog-editor-toolbar-fieldset {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.blog-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 11px 13px;
+    background: #f8f9f6;
+    border-bottom: 1px solid #e5e7de;
+    border-radius: 10px 10px 0 0;
+}
+
+.blog-editor-tool {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #50534a;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.blog-editor-tool:hover:not(:disabled) {
+    background: #edf0e7;
+    color: #171717;
+}
+
+.blog-editor-tool-active {
+    background: #b7ff55;
+    border-color: #a7e94e;
+    color: #171717;
+}
+
+.blog-editor-tool-active:hover:not(:disabled) {
+    background: #b7ff55;
+}
+
+.blog-editor-tool:disabled,
+.blog-editor-toolbar-fieldset:disabled button,
+.blog-editor-toolbar-fieldset:disabled select {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.blog-editor-divider {
+    display: block;
+    width: 1px;
+    height: 22px;
+    background: #dfe2d7;
+    margin: 0 4px;
+}
+
+.blog-editor-heading-select {
+    height: 33px;
+    min-width: 120px;
+    padding: 0 10px;
+    border: 1px solid #e0e3d9;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171717;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ========================================
+   TABLE TOOLBAR
+======================================== */
+
+.blog-editor-table-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 15px;
+    background: #f4f6ef;
+    border-bottom: 1px solid #e0e3d9;
+}
+
+.blog-editor-table-tools > span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #62675a;
+    margin-right: 5px;
+}
+
+.blog-editor-table-tools button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 1px solid #e0e3d9;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #171717;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-editor-table-tools button:hover:not(:disabled) {
+    background: #eaffcf;
+}
+
+.blog-editor-table-tools .blog-editor-delete-table {
+    color: #dc2626;
+}
+
+/* ========================================
+   EDITOR CONTENT AREA
+======================================== */
+
+.blog-editor-body {
+    width: 100%;
+    min-width: 0;
+}
+
+.blog-editor-content {
+    min-height: 470px;
+    padding: 30px 35px;
+    color: #252525;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+
+.blog-editor-content:focus {
+    outline: none;
+}
+
+/* ========================================
+   PLACEHOLDER
+======================================== */
+
+.blog-editor-content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    color: #9b9e93;
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   PARAGRAPHS
+======================================== */
+
+.blog-editor-content p {
+    margin: 0 0 16px;
+}
+
+.blog-editor-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+.blog-editor-content h1,
+.blog-editor-content h2,
+.blog-editor-content h3,
+.blog-editor-content h4,
+.blog-editor-content h5,
+.blog-editor-content h6 {
+    color: #171717;
+    line-height: 1.35;
+    font-weight: 750;
+    margin: 25px 0 13px;
+}
+
+.blog-editor-content h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+.blog-editor-content h2 {
+    font-size: 27px;
+    letter-spacing: -0.7px;
+}
+
+.blog-editor-content h3 {
+    font-size: 23px;
+}
+
+.blog-editor-content h4 {
+    font-size: 19px;
+}
+
+.blog-editor-content h5 {
+    font-size: 16px;
+}
+
+.blog-editor-content h6 {
+    font-size: 14px;
+}
+
+.blog-editor-content > :first-child {
+    margin-top: 0;
+}
+
+/* ========================================
+   LISTS
+======================================== */
+
+.blog-editor-content ul,
+.blog-editor-content ol {
+    margin: 15px 0;
+    padding-left: 30px;
+}
+
+.blog-editor-content ul {
+    list-style: disc;
+}
+
+.blog-editor-content ol {
+    list-style: decimal;
+}
+
+.blog-editor-content li {
+    margin: 6px 0;
+}
+
+.blog-editor-content li p {
+    margin: 0;
+}
+
+/* ========================================
+   BLOCKQUOTES
+======================================== */
+
+.blog-editor-content blockquote {
+    padding: 15px 20px;
+    margin: 24px 0;
+    border-left: 4px solid #83b83d;
+    background: #f5f8ef;
+    color: #55594f;
+    font-style: italic;
+}
+
+.blog-editor-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+.blog-editor-content a {
+    color: #527c21;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: text;
+}
+
+/* ========================================
+   ARTICLE IMAGES
+======================================== */
+
+.blog-editor-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+.blog-editor-content img.ProseMirror-selectednode {
+    outline: 3px solid #83b83d;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   CODE
+======================================== */
+
+.blog-editor-content code {
+    padding: 3px 6px;
+    background: #f0f2ec;
+    color: #44483d;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.blog-editor-content pre {
+    padding: 20px;
+    margin: 20px 0;
+    background: #171717;
+    color: #f1f1f1;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.blog-editor-content pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+
+/* ========================================
+   HORIZONTAL DIVIDER
+======================================== */
+
+.blog-editor-content hr {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid #dfe2d7;
+}
+
+/* ========================================
+   ARTICLE TABLES
+======================================== */
+
+.blog-editor-content .tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.blog-editor-content table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 18px 0;
+}
+
+.blog-editor-content th,
+.blog-editor-content td {
+    position: relative;
+    min-width: 70px;
+    padding: 12px;
+    border: 1px solid #dfe2d7;
+    vertical-align: top;
+    text-align: left;
+    font-size: 13px;
+}
+
+.blog-editor-content th {
+    background: #f0f4e8;
+    font-weight: 700;
+}
+
+.blog-editor-content td p,
+.blog-editor-content th p {
+    margin: 0;
+}
+
+.blog-editor-content .selectedCell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(131, 184, 61, 0.16);
+    pointer-events: none;
+}
+
+/* ========================================
+   EDITOR FOOTER
+======================================== */
+
+.blog-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 17px;
+    background: #f8f9f6;
+    border-top: 1px solid #e5e7de;
+    border-radius: 0 0 10px 10px;
+    color: #77776f;
+    font-size: 11px;
+}
+
+.blog-editor-statistics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.blog-editor-stat-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a8ac9e;
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.blog-editor-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #e0e3d9;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #77776f;
+    font-size: 13px;
+}
+
+.blog-editor-spinner {
+    animation: blogEditorSpin 0.8s linear infinite;
+}
+
+@keyframes blogEditorSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .blog-editor-toolbar {
+        gap: 4px;
+        padding: 10px;
+    }
+
+    .blog-editor-content {
+        padding: 23px;
+        min-height: 400px;
+    }
+
+    .blog-editor-content h1 {
+        font-size: 28px;
+    }
+
+    .blog-editor-content h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .blog-editor-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .blog-editor-content {
+        padding: 18px;
+        font-size: 14px;
+        min-height: 350px;
+    }
+
+    .blog-editor-divider {
+        margin: 0 1px;
+    }
+
+    .blog-editor-tool {
+        width: 30px;
+        height: 30px;
+    }
+
+    .blog-editor-statistics {
+        gap: 7px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .blog-editor-spinner {
+        animation: none;
+    }
+
+    .blog-editor-tool,
+    .blog-editor-shell {
+        transition: none;
+    }
+
+}

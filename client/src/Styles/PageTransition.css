@@ -1,3 +1,4 @@
+
 /* ==========================================
    GLOBAL PAGE TRANSITION CONTAINER
 ========================================== */
@@ -28,19 +29,25 @@
 }
 
 /* ==========================================
-   COMMON CONTENT ENTRANCE ANIMATION
+   PAGE CONTENT ANIMATIONS
 ========================================== */
 
 @media (prefers-reduced-motion: no-preference) {
 
+  /* ========================================
+     COMMON CONTENT TRANSITION
+  ======================================== */
+
   .page-enter .page-content-enter {
+
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
   /* ========================================
-     EXPLORE PAGE - CONTENT ONLY
+     EXPLORE PAGE
   ======================================== */
 
   .page-enter .explore-page :is(
@@ -61,13 +68,27 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
   /* ========================================
      PR HUB PAGE - CONTENT ONLY
   ======================================== */
 
+  /* Keep entire page background stable.
+     Override the main container animation. */
+
+  .page-enter .pr-page {
+
+    animation: none;
+
+  }
+
+  /* Animate individual content sections. */
+
   .page-enter .pr-page :is(
+    .pr-editorial-heading,
+    .pr-release-press-btn,
     .pr-lead-content,
     .pr-wire-heading,
     .pr-wire-list,
@@ -79,7 +100,6 @@
     .pr-search-box,
     .pr-filter-tools,
     .pr-card-grid,
-    .pr-empty-state,
     .pr-pagination-summary,
     .pr-pagination,
     .pr-submit-content,
@@ -90,28 +110,139 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
+  }
+
+  /* Keep loading and error states stationary. */
+
+  .page-enter .pr-page .pr-empty-state {
+
+    animation: none;
+
   }
 
   /* ========================================
-     TOP STARTUPS PAGE - CONTENT ONLY
+     READ RELEASE - BLOG DETAILS
   ======================================== */
 
-  /* Search and filter toolbar inner content */
+  /* Do not animate the entire article
+     or main page background. */
 
-  .page-enter .topstartups-page :is(
-    .topstartups-search,
-    .topstartups-select,
-    .topstartups-search-btn
+  .page-enter .bd-page,
+
+  .page-enter .bd-page .bd-container,
+
+  .page-enter .bd-page .bd-article,
+
+  .page-enter .bd-page .bd-split-header,
+
+  .page-enter .bd-page .bd-split-hero {
+
+    animation: none;
+
+  }
+
+  /* Animate article header inner content.
+     Keep the cover image and banner stable. */
+
+  .page-enter .bd-page
+  .bd-split-hero > :not(.bd-hero-media) > * {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+
+  }
+
+  /* Article reading content. */
+
+  .page-enter .bd-page
+  .bd-reading-area > * {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+
+  }
+
+  /* Loading spinner and error state
+     must not receive entrance animation. */
+
+  .page-enter .bd-page .bd-state {
+
+    animation: none;
+
+  }
+
+  /* ========================================
+     STARTUP VIEW PROFILE PAGE
+  ======================================== */
+
+  .page-enter .startup-profile-page :is(
+    .profile-back-link,
+    .profile-header-card,
+    .profile-information-card,
+    .profile-links-section,
+    .profile-similar-section
   ) {
 
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* Page heading, cards and pagination */
+  /* ========================================
+     ABOUT US PAGE
+  ======================================== */
+
+  .page-enter .about-page > :is(
+    .about-hero,
+    .about-mission,
+    .about-work,
+    .about-cta
+  ) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+
+  }
+
+  /* ========================================
+     CONTACT US PAGE
+  ======================================== */
+
+  .page-enter .contact-page > :is(
+    .contact-intro,
+    .contact-content
+  ) {
+
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+
+  }
+
+  /* Prevent duplicate nested animations. */
+
+  .page-enter .contact-page :is(
+    .contact-intro,
+    .contact-content
+  ) .page-content-enter {
+
+    animation: none;
+
+  }
+
+  /* ========================================
+     TOP STARTUPS PAGE
+  ======================================== */
 
   .page-enter .topstartups-page :is(
+    .topstartups-search,
+    .topstartups-select,
+    .topstartups-search-btn,
     .topstartups-heading,
     .topstartups-grid,
     .topstartups-empty,
@@ -122,33 +253,33 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
   /* ========================================
-     PROBLEMS PAGE - CONTENT ONLY
+     PROBLEMS PAGE
   ======================================== */
 
-  /* Top 10 problems heading and counter */
-
-  .page-enter .problems-page .problems-heading {
-
-    animation: bizzconnectContentFadeUp
-      var(--page-animation-duration)
-      var(--page-animation-easing);
-  }
-
-  /* Top 10 problems bento cards */
-
-  .page-enter .problems-page .problems-grid {
+  .page-enter .problems-page
+  .problems-heading {
 
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* All problems heading */
+  .page-enter .problems-page
+  .problems-grid {
 
-  .page-enter .problems-page .all-problems > h2,
+    animation: bizzconnectContentFadeUp
+      var(--page-animation-duration)
+      var(--page-animation-easing);
+
+  }
+
+  .page-enter .problems-page
+  .all-problems > h2,
 
   .page-enter .problems-page
   .all-problems > .submit-problem-btn {
@@ -156,10 +287,10 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* Category filters - inner content only
-     Sticky sidebar container remains stationary */
+  /* Category filter inner content. */
 
   .page-enter .problems-page
   .filter-category .filter-heading,
@@ -170,9 +301,10 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* Individual problem cards */
+  /* Individual problem cards. */
 
   .page-enter .problems-page
   .problem-list-items > .problem-list-card {
@@ -180,9 +312,10 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* Empty problems state */
+  /* Empty problems state. */
 
   .page-enter .problems-page
   .no-problems:not([role]) {
@@ -190,15 +323,18 @@
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
-  /* Problems pagination */
+  /* Problems pagination. */
 
-  .page-enter .problems-page .problems-pagination {
+  .page-enter .problems-page
+  .problems-pagination {
 
     animation: bizzconnectContentFadeUp
       var(--page-animation-duration)
       var(--page-animation-easing);
+
   }
 
 }
@@ -210,8 +346,25 @@
 @media (max-width: 768px) {
 
   .page-transition-container {
+
     --page-animation-duration: 0.65s;
     --page-animation-distance: 20px;
+
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .page-transition-container {
+
+    --page-animation-duration: 0s;
+    --page-animation-distance: 0px;
+
   }
 
 }

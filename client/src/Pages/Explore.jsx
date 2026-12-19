@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -14,8 +14,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import useAutoRefresh from "../Hooks/useAutoRefresh.js";
 import { useAuth } from "../Context/AuthContext.jsx";
-
 import { getAllBusinesses } from "../Services/businessService.js";
 
 import Footer from "../Components/Footer.jsx";
@@ -23,7 +23,7 @@ import Footer from "../Components/Footer.jsx";
 import "../Styles/Explore.css";
 
 // ========================================
-// BUSINESS TYPES
+// CONFIGURATION
 // ========================================
 
 const categories = [
@@ -35,6 +35,7 @@ const categories = [
 ];
 
 const PAGE_SIZE = 9;
+const AUTO_REFRESH_INTERVAL = 5000;
 
 const sortOptions = {
   Trending: "trending",
@@ -59,7 +60,13 @@ function InstagramIcon({ size = 15 }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+      />
 
       <circle cx="12" cy="12" r="4" />
 
@@ -99,7 +106,7 @@ function getSafeUrl(value) {
 }
 
 // ========================================
-// BUSINESS LOGO COMPONENT
+// BUSINESS LOGO
 // ========================================
 
 function StartupLogo({ startup }) {
@@ -111,12 +118,8 @@ function StartupLogo({ startup }) {
     logoUrl && failedLogo !== logoUrl;
 
   return (
-    <div
-      className="startup-initials"
-      style={{
-        overflow: "hidden",
-      }}
-    >
+    <div className="startup-initials">
+
       {showLogo ? (
         <img
           src={logoUrl}
@@ -124,23 +127,17 @@ function StartupLogo({ startup }) {
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailedLogo(logoUrl)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            borderRadius: "inherit",
-            background: "#ffffff",
-          }}
         />
       ) : (
         startup.initials || "B"
       )}
+
     </div>
   );
 }
 
 // ========================================
-// STARTUP CARD COMPONENT
+// STARTUP CARD
 // ========================================
 
 function ExploreStartupCard({
@@ -175,7 +172,7 @@ function ExploreStartupCard({
 
       </div>
 
-      {/* CARD INFORMATION */}
+      {/* BUSINESS INFORMATION */}
 
       <span className="startup-category">
         {startup.businessType}
@@ -215,8 +212,6 @@ function ExploreStartupCard({
 
         </div>
 
-        {/* VIEW BUSINESS PROFILE */}
-
         <Link
           to={`/startup/explore/${startup._id}`}
           className="startup-profile-btn"
@@ -229,7 +224,10 @@ function ExploreStartupCard({
 
       {/* CARD INDEX */}
 
-      <span className="startup-index">
+      <span
+        className="startup-index"
+        aria-hidden="true"
+      >
         {String(
           (currentPage - 1) * PAGE_SIZE + index + 1
         ).padStart(2, "0")}
@@ -250,6 +248,13 @@ function Explore() {
     isBusinessOwner,
   } = useAuth();
 
+  // BUSINESS OWNER VISIBILITY
+
+  const canListBusiness =
+    !authLoading &&
+    isAuthenticated &&
+    isBusinessOwner;
+
   // FILTER STATES
 
   const [activeCategory, setActiveCategory] =
@@ -257,13 +262,16 @@ function Explore() {
 
   const [search, setSearch] = useState("");
 
-  const [sortBy, setSortBy] = useState("Trending");
+  const [sortBy, setSortBy] =
+    useState("Trending");
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] =
+    useState(1);
 
   // API STATES
 
-  const [businesses, setBusinesses] = useState([]);
+  const [businesses, setBusinesses] =
+    useState([]);
 
   const [featuredStartup, setFeaturedStartup] =
     useState(null);
@@ -281,22 +289,35 @@ function Explore() {
   });
 
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
   const [retryCount, setRetryCount] = useState(0);
 
+  // AUTO REFRESH REFERENCES
+
+  const refreshBusinessesRef = useRef(null);
+  const refreshFeaturedRef = useRef(null);
+
   // ========================================
-  // FETCH BUSINESSES FROM BACKEND
+  // FETCH BUSINESSES
   // ========================================
 
   useEffect(() => {
     let cancelled = false;
+    let requestRunning = false;
 
     setLoading(true);
     setError("");
 
-    const fetchBusinesses = async () => {
+    const fetchBusinesses = async (silent = false) => {
+      if (cancelled || requestRunning) return;
+
+      requestRunning = true;
+
+      if (!silent) {
+        setLoading(true);
+        setError("");
+      }
+
       try {
         const response = await getAllBusinesses({
           search: search.trim(),
@@ -309,7 +330,6 @@ function Explore() {
           sort: sortOptions[sortBy] || "trending",
 
           page: currentPage,
-
           limit: PAGE_SIZE,
         });
 
@@ -322,43 +342,53 @@ function Explore() {
           nextPagination.totalPages
         );
 
-        // Handle a page that no longer exists.
         if (currentPage > lastPage) {
           setCurrentPage(lastPage);
           return;
         }
 
         setBusinesses(response.businesses || []);
-
         setPagination(nextPagination);
+        setError("");
 
       } catch (err) {
         if (cancelled) return;
 
-        setBusinesses([]);
+        if (!silent) {
+          setBusinesses([]);
 
-        setError(
-          err.message ||
-            "Unable to load businesses. Please try again."
-        );
+          setError(
+            err.message ||
+              "Unable to load businesses. Please try again."
+          );
+        } else {
+          console.error(
+            "Business auto refresh failed:",
+            err.message
+          );
+        }
 
       } finally {
-        if (!cancelled) {
+        requestRunning = false;
+
+        if (!cancelled && !silent) {
           setLoading(false);
         }
       }
     };
 
-    // Avoid sending a request for every quick keystroke.
+    refreshBusinessesRef.current = () =>
+      fetchBusinesses(true);
 
     const timeoutId = setTimeout(
-      fetchBusinesses,
+      () => fetchBusinesses(false),
       search.trim() ? 300 : 0
     );
 
     return () => {
       cancelled = true;
       clearTimeout(timeoutId);
+      refreshBusinessesRef.current = null;
     };
 
   }, [
@@ -375,8 +405,15 @@ function Explore() {
 
   useEffect(() => {
     let cancelled = false;
+    let requestRunning = false;
 
-    const fetchFeaturedStartup = async () => {
+    const fetchFeaturedStartup = async (
+      silent = false
+    ) => {
+      if (cancelled || requestRunning) return;
+
+      requestRunning = true;
+
       try {
         const response = await getAllBusinesses({
           sort: "trending",
@@ -394,21 +431,50 @@ function Explore() {
           response.pagination.totalBusinesses
         );
 
-      } catch {
-        if (!cancelled) {
+      } catch (err) {
+        if (cancelled) return;
+
+        if (!silent) {
           setFeaturedStartup(null);
           setTotalBusinesses(null);
+        } else {
+          console.error(
+            "Spotlight auto refresh failed:",
+            err.message
+          );
         }
+
+      } finally {
+        requestRunning = false;
       }
     };
+
+    refreshFeaturedRef.current = () =>
+      fetchFeaturedStartup(true);
 
     fetchFeaturedStartup();
 
     return () => {
       cancelled = true;
+      refreshFeaturedRef.current = null;
     };
 
   }, [retryCount]);
+
+  // ========================================
+  // AUTOMATIC BACKGROUND REFRESH
+  // ========================================
+
+  useAutoRefresh(
+    async () => {
+      await Promise.all([
+        refreshBusinessesRef.current?.(),
+        refreshFeaturedRef.current?.(),
+      ]);
+    },
+    AUTO_REFRESH_INTERVAL,
+    !loading
+  );
 
   // ========================================
   // PAGINATION
@@ -458,10 +524,6 @@ function Explore() {
     setCurrentPage(1);
   };
 
-  // ========================================
-  // PAGE CHANGE
-  // ========================================
-
   const handlePageChange = (page) => {
     if (
       loading ||
@@ -477,14 +539,14 @@ function Explore() {
     document
       .querySelector(".explore-toolbar")
       ?.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+          ? "instant"
+          : "smooth",
         block: "start",
       });
   };
-
-  // ========================================
-  // CLEAR FILTERS
-  // ========================================
 
   const clearFilters = () => {
     setSearch("");
@@ -493,18 +555,23 @@ function Explore() {
     setCurrentPage(1);
   };
 
+  // ========================================
+  // MAIN PAGE UI
+  // ========================================
+
   return (
     <>
       <main className="explore-page" id="top">
 
-        {/* PAGE HEADING - FIRST PAGE ONLY */}
+        {/* PAGE HEADER */}
 
         {currentPage === 1 && (
           <section className="explore-header">
 
-            <div>
+            <div className="explore-header-content">
+
               <span className="explore-eyebrow">
-                <span className="explore-dot"></span>
+                <span className="explore-dot" />
                 INDIA'S STARTUP ECOSYSTEM
               </span>
 
@@ -517,24 +584,60 @@ function Explore() {
                 emerging founders and the next
                 generation of Indian businesses.
               </p>
+
             </div>
 
-            <div className="explore-header-stat">
+            {/* HEADER ACTIONS */}
 
-              <strong>
-                {totalBusinesses === null
-                  ? "—"
-                  : String(totalBusinesses).padStart(2, "0")}
-              </strong>
+            <div className="explore-header-actions">
 
-              <span>Listed companies</span>
+              {/* BUSINESS OWNER BUTTON */}
+
+              {canListBusiness && (
+                <Link
+                  to="/list-your-business"
+                  className="explore-business-btn"
+                >
+                  <Building2
+                    size={17}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+
+                  List Your Business
+
+                  <ArrowUpRight
+                    size={17}
+                    strokeWidth={2}
+                    className="explore-business-arrow"
+                    aria-hidden="true"
+                  />
+                </Link>
+              )}
+
+              {/* TOTAL COMPANIES */}
+
+              <div className="explore-header-stat">
+
+                <strong>
+                  {totalBusinesses === null
+                    ? "—"
+                    : String(totalBusinesses).padStart(
+                        2,
+                        "0"
+                      )}
+                </strong>
+
+                <span>Listed companies</span>
+
+              </div>
 
             </div>
 
           </section>
         )}
 
-        {/* FILTER AND SEARCH */}
+        {/* FILTERS AND SEARCH */}
 
         <section className="explore-toolbar">
 
@@ -562,8 +665,6 @@ function Explore() {
 
           <div className="explore-controls">
 
-            {/* SEARCH */}
-
             <div className="explore-search">
 
               <Search size={18} />
@@ -580,8 +681,6 @@ function Explore() {
               />
 
             </div>
-
-            {/* SORT */}
 
             <div className="explore-sort">
 
@@ -613,7 +712,7 @@ function Explore() {
 
         </section>
 
-        {/* FEATURED STARTUP - FIRST PAGE ONLY */}
+        {/* TRENDING SPOTLIGHT */}
 
         {currentPage === 1 &&
           featuredStartup &&
@@ -654,8 +753,6 @@ function Explore() {
 
               <div className="featured-stats">
 
-                {/* ACTUAL VIEWS */}
-
                 <div className="featured-stat-card">
 
                   <TrendingUp size={20} />
@@ -667,8 +764,6 @@ function Explore() {
                   <span>Profile views</span>
 
                 </div>
-
-                {/* BUSINESS LISTING YEAR */}
 
                 <div className="featured-stat-card">
 
@@ -686,8 +781,6 @@ function Explore() {
 
                 </div>
 
-                {/* CITY */}
-
                 <div className="featured-stat-card">
 
                   <MapPin size={20} />
@@ -702,7 +795,10 @@ function Explore() {
 
               </div>
 
-              <div className="featured-decoration">
+              <div
+                className="featured-decoration"
+                aria-hidden="true"
+              >
                 B.
               </div>
 
@@ -731,12 +827,15 @@ function Explore() {
             </div>
 
             <span className="startup-count">
+
               {loading || error
                 ? "—"
                 : String(
                     pagination.totalBusinesses
                   ).padStart(2, "0")}{" "}
+
               COMPANIES
+
             </span>
 
           </div>
@@ -744,12 +843,10 @@ function Explore() {
           {/* LOADING STATE */}
 
           {loading ? (
-
             <div
               className="explore-empty"
               role="status"
             >
-
               <Building2 size={30} />
 
               <h3>Loading businesses...</h3>
@@ -768,7 +865,6 @@ function Explore() {
               className="explore-empty"
               role="alert"
             >
-
               <Building2 size={30} />
 
               <h3>Unable to load businesses</h3>
@@ -790,7 +886,7 @@ function Explore() {
 
           ) : businesses.length > 0 ? (
 
-            /* DYNAMIC BUSINESS CARDS */
+            /* BUSINESS CARDS */
 
             <div className="startup-grid">
 
@@ -828,109 +924,104 @@ function Explore() {
               </button>
 
             </div>
-
           )}
 
-          {/* BACKEND PAGINATION */}
+          {/* PAGINATION */}
 
-          {!loading && !error && totalPages > 1 && (
+          {!loading &&
+            !error &&
+            totalPages > 1 && (
 
-            <nav
-              className="explore-pagination"
-              aria-label="Startup pages"
-            >
-
-              <button
-                type="button"
-                className="pagination-arrow"
-                onClick={() =>
-                  handlePageChange(currentPage - 1)
-                }
-                disabled={!pagination.hasPreviousPage}
-                aria-label="Previous page"
+              <nav
+                className="explore-pagination"
+                aria-label="Startup pages"
               >
-                <ChevronLeft size={17} />
-              </button>
-
-              {visiblePages.map((page) => (
 
                 <button
-                  key={page}
                   type="button"
-                  className={
-                    currentPage === page
-                      ? "pagination-number active"
-                      : "pagination-number"
-                  }
+                  className="pagination-arrow"
                   onClick={() =>
-                    handlePageChange(page)
+                    handlePageChange(currentPage - 1)
                   }
-                  aria-label={`Page ${page}`}
-                  aria-current={
-                    currentPage === page
-                      ? "page"
-                      : undefined
-                  }
+                  disabled={!pagination.hasPreviousPage}
+                  aria-label="Previous page"
                 >
-                  {page}
+                  <ChevronLeft size={17} />
                 </button>
 
-              ))}
+                {visiblePages.map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    className={
+                      currentPage === page
+                        ? "pagination-number active"
+                        : "pagination-number"
+                    }
+                    onClick={() =>
+                      handlePageChange(page)
+                    }
+                    aria-label={`Page ${page}`}
+                    aria-current={
+                      currentPage === page
+                        ? "page"
+                        : undefined
+                    }
+                  >
+                    {page}
+                  </button>
+                ))}
 
-              <button
-                type="button"
-                className="pagination-arrow"
-                onClick={() =>
-                  handlePageChange(currentPage + 1)
-                }
-                disabled={!pagination.hasNextPage}
-                aria-label="Next page"
-              >
-                <ChevronRight size={17} />
-              </button>
+                <button
+                  type="button"
+                  className="pagination-arrow"
+                  onClick={() =>
+                    handlePageChange(currentPage + 1)
+                  }
+                  disabled={!pagination.hasNextPage}
+                  aria-label="Next page"
+                >
+                  <ChevronRight size={17} />
+                </button>
 
-            </nav>
-
-          )}
+              </nav>
+            )}
 
         </section>
 
         {/* BOTTOM CTA - BUSINESS OWNERS ONLY */}
 
-        {!authLoading &&
-          isAuthenticated &&
-          isBusinessOwner && (
+        {canListBusiness && (
 
-            <section className="explore-cta">
+          <section className="explore-cta">
 
-              <div>
+            <div>
 
-                <span>
-                  ARE YOU BUILDING SOMETHING?
-                </span>
+              <span>
+                ARE YOU BUILDING SOMETHING?
+              </span>
 
-                <h2>
-                  Your startup deserves to be discovered.
-                </h2>
+              <h2>
+                Your startup deserves to be discovered.
+              </h2>
 
-              </div>
+            </div>
 
-              <Link
-                to="/list-your-business"
-                className="explore-cta-btn"
-              >
-                List Your Business
-                <ArrowUpRight size={18} />
-              </Link>
+            <Link
+              to="/list-your-business"
+              className="explore-cta-btn"
+            >
+              List Your Business
 
-            </section>
+              <ArrowUpRight size={18} />
+            </Link>
 
-          )}
+          </section>
+        )}
 
       </main>
 
       <Footer />
-
     </>
   );
 }

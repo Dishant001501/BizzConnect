@@ -1,0 +1,551 @@
+
+/* ========================================
+   BIZZCONNECT PR HUB
+   ADAPTIVE BLOG HERO LAYOUT
+======================================== */
+
+/* ========================================
+   HERO CONTAINER
+======================================== */
+
+.bd-page .bd-split-header {
+    width: 100%;
+
+    margin: 0 0 30px;
+}
+
+/* ========================================
+   COMPACT SPLIT HERO
+======================================== */
+
+.bd-page .bd-split-hero {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 60%)
+        minmax(0, 40%);
+
+    align-items: stretch;
+
+    width: 100%;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    background: #171717;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   ADAPTIVE IMAGE CONTAINER
+======================================== */
+
+.bd-page .bd-hero-media {
+    position: relative;
+
+    isolation: isolate;
+
+    align-self: center;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    aspect-ratio: auto;
+
+    background: #171717;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   REMOVE BLURRED BACKGROUND
+======================================== */
+
+.bd-page .bd-header .bd-hero-cover-background {
+    display: none;
+}
+
+/* ========================================
+   REMOVE IMAGE OVERLAY
+======================================== */
+
+.bd-page .bd-hero-image-overlay {
+    display: none;
+}
+
+/* ========================================
+   ORIGINAL COVER IMAGE
+======================================== */
+
+.bd-page .bd-header .bd-hero-cover-image {
+    position: relative;
+
+    inset: auto;
+
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: 100%;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+
+    aspect-ratio: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: none;
+    filter: none;
+}
+
+/* ========================================
+   COVER IMAGE CREDIT
+======================================== */
+
+.bd-page .bd-hero-credit {
+    position: relative;
+
+    inset: auto;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 8px 15px;
+
+    background: #171717;
+    color: #c5c5c5;
+
+    border-radius: 0;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BLACK ARTICLE INFORMATION PANEL
+======================================== */
+
+.bd-page .bd-hero-panel {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: clamp(20px, 2vw, 32px);
+
+    width: 100%;
+
+    height: auto;
+    min-height: 0;
+
+    min-width: 0;
+
+    padding:
+        clamp(28px, 3vw, 48px)
+        clamp(25px, 3vw, 48px);
+
+    background: #171717;
+    color: #ffffff;
+
+    text-align: left;
+}
+
+/* ========================================
+   GREEN ACCENT
+======================================== */
+
+.bd-page .bd-hero-accent {
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 4px;
+
+    margin: 0;
+
+    background: #b7ff55;
+}
+
+/* ========================================
+   ARTICLE TITLE AREA
+======================================== */
+
+.bd-page .bd-hero-title-area {
+    display: block;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   ARTICLE TITLE
+======================================== */
+
+.bd-page .bd-hero-title {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(27px, 3vw, 46px);
+    font-weight: 700;
+
+    line-height: 1.18;
+    letter-spacing: -1.3px;
+
+    text-align: left;
+
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+/* ========================================
+   AUTHOR AND PUBLISHING INFORMATION
+======================================== */
+
+.bd-page .bd-hero-footer {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    width: 100%;
+
+    margin: 0;
+    padding-top: 20px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ========================================
+   AUTHOR DETAILS
+======================================== */
+
+.bd-page .bd-hero-author {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.bd-page .bd-hero-author-avatar {
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: #b7ff55;
+    color: #171717;
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow: hidden;
+}
+
+.bd-page .bd-hero-author-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.bd-page .bd-hero-author-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.bd-page .bd-hero-author-name {
+    color: #b7ff55;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.bd-page .bd-hero-author-role {
+    color: #b9bcb4;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PUBLICATION DATE AND READING TIME
+======================================== */
+
+.bd-page .bd-hero-meta {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    color: #b9bcb4;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.6;
+}
+
+.bd-page .bd-hero-meta-dot {
+    width: 4px;
+    height: 4px;
+
+    flex-shrink: 0;
+
+    background: #b7ff55;
+
+    border-radius: 50%;
+}
+
+/* ========================================
+   LEGACY OR UNAVAILABLE COVER IMAGE
+======================================== */
+
+.bd-page .bd-hero-media:has(.bd-hero-fallback) {
+    align-self: stretch;
+
+    min-height: 280px;
+}
+
+.bd-page .bd-hero-fallback {
+    position: absolute;
+
+    inset: 0;
+}
+
+/* ========================================
+   SMALL DESKTOP RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .bd-page .bd-hero-panel {
+        gap: 20px;
+
+        padding: 28px;
+    }
+
+    .bd-page .bd-hero-title {
+        font-size: clamp(25px, 3.3vw, 38px);
+
+        letter-spacing: -0.8px;
+    }
+
+    .bd-page .bd-hero-footer {
+        padding-top: 18px;
+
+        gap: 14px;
+    }
+
+}
+
+/* ========================================
+   TABLET AND MOBILE LAYOUT
+======================================== */
+
+@media (max-width: 900px) {
+
+    .bd-page .bd-split-hero {
+        grid-template-columns: minmax(0, 1fr);
+
+        height: auto;
+        min-height: 0;
+    }
+
+    .bd-page .bd-hero-media {
+        align-self: start;
+
+        width: 100%;
+
+        height: auto;
+        min-height: 0;
+        max-height: none;
+
+        aspect-ratio: auto;
+    }
+
+    .bd-page .bd-header .bd-hero-cover-image {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        max-height: none;
+
+        object-fit: contain;
+    }
+
+    .bd-page .bd-hero-panel {
+        width: 100%;
+
+        height: auto;
+        min-height: 0;
+
+        gap: 22px;
+
+        padding: 32px;
+    }
+
+    .bd-page .bd-hero-title {
+        font-size: clamp(28px, 5vw, 42px);
+
+        line-height: 1.2;
+
+        letter-spacing: -0.8px;
+    }
+
+    .bd-page .bd-hero-footer {
+        gap: 15px;
+
+        padding-top: 20px;
+    }
+
+}
+
+/* ========================================
+   SMALL MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 500px) {
+
+    .bd-page .bd-split-header {
+        margin-bottom: 24px;
+    }
+
+    .bd-page .bd-split-hero {
+        border-radius: 6px;
+    }
+
+    .bd-page .bd-hero-panel {
+        padding: 24px 20px;
+
+        gap: 18px;
+    }
+
+    .bd-page .bd-hero-accent {
+        width: 32px;
+        height: 3px;
+    }
+
+    .bd-page .bd-hero-title {
+        font-size: clamp(25px, 6.5vw, 34px);
+
+        line-height: 1.25;
+
+        letter-spacing: -0.6px;
+    }
+
+    .bd-page .bd-hero-footer {
+        padding-top: 16px;
+
+        gap: 13px;
+    }
+
+    .bd-page .bd-hero-author-avatar {
+        width: 42px;
+        height: 42px;
+
+        font-size: 14px;
+    }
+
+    .bd-page .bd-hero-author-name {
+        font-size: 14px;
+    }
+
+    .bd-page .bd-hero-author-role {
+        font-size: 12px;
+    }
+
+    .bd-page .bd-hero-meta {
+        font-size: 11px;
+
+        gap: 8px;
+    }
+
+    .bd-page .bd-hero-media:has(.bd-hero-fallback) {
+        min-height: 230px;
+    }
+
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bd-page .bd-split-hero *,
+    .bd-page .bd-split-hero *::before,
+    .bd-page .bd-split-hero *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

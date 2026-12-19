@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -12,18 +12,28 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import useAutoRefresh from "../Hooks/useAutoRefresh.js";
+
 import { useAuth } from "../Context/AuthContext.jsx";
 
 import BusinessDetails from "../Components/Business/BusinessDetails.jsx";
 import BusinessLogo from "../Components/Business/BusinessLogo.jsx";
 import BusinessSocialLinks from "../Components/Business/BusinessSocialLinks.jsx";
 import VerificationContact from "../Components/Business/VerificationContact.jsx";
+import BusinessListingStatus from "../Components/Business/BusinessListingStatus.jsx";
+
 import {
   createBusiness,
   getMyBusiness,
 } from "../Services/businessService.js";
 
 import "../Styles/ListYourBusiness.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const AUTO_REFRESH_INTERVAL = 5000;
 
 const initialFormData = {
   city: "",
@@ -34,7 +44,12 @@ const initialFormData = {
   phone: "",
 };
 
+// ========================================
+// MAIN COMPONENT
+// ========================================
+
 function ListYourBusiness() {
+
   const {
     user,
     token,
@@ -43,66 +58,232 @@ function ListYourBusiness() {
     isBusinessOwner,
   } = useAuth();
 
-  const [formData, setFormData] = useState(initialFormData);
+  // ========================================
+  // FORM STATES
+  // ========================================
 
-  const [checkingBusiness, setCheckingBusiness] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
+  const [formData, setFormData] =
+    useState(initialFormData);
 
-  const [existingBusiness, setExistingBusiness] = useState(null);
-  const [createdBusiness, setCreatedBusiness] = useState(null);
+  // ========================================
+  // BUSINESS STATES
+  // ========================================
 
-  const [checkError, setCheckError] = useState("");
-  const [error, setError] = useState("");
-  const [retryCount, setRetryCount] = useState(0);
+  const [checkingBusiness, setCheckingBusiness] =
+    useState(true);
+
+  const [submitting, setSubmitting] =
+    useState(false);
+
+  const [existingBusiness, setExistingBusiness] =
+    useState(null);
+
+  // ========================================
+  // ERROR STATES
+  // ========================================
+
+  const [checkError, setCheckError] =
+    useState("");
+
+  const [error, setError] =
+    useState("");
+
+  const [retryCount, setRetryCount] =
+    useState(0);
+
+  // ========================================
+  // AUTO REFRESH REFERENCES
+  // ========================================
+
+  const refreshBusinessRef = useRef(null);
+
+  const submittingRef = useRef(false);
+
+  const requestVersionRef = useRef(0);
 
   // ========================================
   // CHECK EXISTING BUSINESS
   // ========================================
 
   useEffect(() => {
+
+    // Wait until authentication is initialized.
+
     if (authLoading) return;
 
-    if (!isAuthenticated || !isBusinessOwner || !token) {
+    // Prevent unauthorized API requests.
+
+    if (
+      !isAuthenticated ||
+      !isBusinessOwner ||
+      !token
+    ) {
+
       setCheckingBusiness(false);
+
+      setExistingBusiness(null);
+
+      setCheckError("");
+
       return;
+
     }
 
     let cancelled = false;
 
-    const checkBusiness = async () => {
-      setCheckingBusiness(true);
-      setCheckError("");
-      setExistingBusiness(null);
+    let requestRunning = false;
+
+    setCheckingBusiness(true);
+
+    setCheckError("");
+
+    setExistingBusiness(null);
+
+    // ======================================
+    // FETCH CURRENT BUSINESS STATUS
+    // ======================================
+
+    const checkBusiness = async (
+      silent = false
+    ) => {
+
+      // Prevent duplicate requests and requests
+      // while a new business is being submitted.
+
+      if (
+        cancelled ||
+        requestRunning ||
+        submittingRef.current
+      ) {
+        return;
+      }
+
+      requestRunning = true;
+
+      const requestVersion =
+        requestVersionRef.current;
+
+      // Show loading only during initial fetch.
+
+      if (!silent) {
+
+        setCheckingBusiness(true);
+
+        setCheckError("");
+
+      }
 
       try {
+
         const response = await getMyBusiness(token);
 
-        if (!cancelled) {
-          setExistingBusiness(response.business);
-        }
-      } catch (err) {
-        if (cancelled) return;
+        // Ignore outdated responses.
 
-        // 404 means the owner has no business listing.
-        if (err.status === 404) {
-          setExistingBusiness(null);
-        } else {
-          setCheckError(
-            err.message || "Unable to check your business."
+        if (
+          cancelled ||
+          submittingRef.current ||
+          requestVersion !== requestVersionRef.current
+        ) {
+          return;
+        }
+
+        if (!response?.business) {
+
+          throw new Error(
+            "Invalid business response."
           );
+
         }
+
+        // Automatically update approval status.
+
+        setExistingBusiness(response.business);
+
+        setCheckError("");
+
+      } catch (err) {
+
+        if (
+          cancelled ||
+          submittingRef.current ||
+          requestVersion !== requestVersionRef.current
+        ) {
+          return;
+        }
+
+        // ==================================
+        // NO EXISTING BUSINESS
+        // ==================================
+
+        if (err.status === 404) {
+
+          setExistingBusiness(null);
+
+          setCheckError("");
+
+          return;
+
+        }
+
+        // Preserve current status during
+        // temporary background request failures.
+
+        if (!silent) {
+
+          setCheckError(
+
+            err.message ||
+            "Unable to check your business."
+
+          );
+
+        } else {
+
+          console.error(
+
+            "Business status auto refresh failed:",
+
+            err.message
+
+          );
+
+        }
+
       } finally {
-        if (!cancelled) {
+
+        requestRunning = false;
+
+        if (!cancelled && !silent) {
+
           setCheckingBusiness(false);
+
         }
+
       }
+
     };
+
+    // Register background refresh function.
+
+    refreshBusinessRef.current = () =>
+      checkBusiness(true);
+
+    // Initial business status request.
 
     checkBusiness();
 
+    // Cleanup outdated requests.
+
     return () => {
+
       cancelled = true;
+
+      requestVersionRef.current += 1;
+
+      refreshBusinessRef.current = null;
+
     };
+
   }, [
     authLoading,
     isAuthenticated,
@@ -112,18 +293,56 @@ function ListYourBusiness() {
   ]);
 
   // ========================================
+  // AUTOMATIC BUSINESS STATUS SYNCHRONIZATION
+  // ========================================
+
+  useAutoRefresh(
+
+    async () => {
+
+      await refreshBusinessRef.current?.();
+
+    },
+
+    AUTO_REFRESH_INTERVAL,
+
+    !authLoading &&
+      isAuthenticated &&
+      isBusinessOwner &&
+      Boolean(token) &&
+      !checkingBusiness &&
+      !submitting
+
+  );
+
+  // ========================================
+  // HANDLE MANUAL STATUS REFRESH
+  // ========================================
+
+  const handleStatusRefresh = async () => {
+
+    await refreshBusinessRef.current?.();
+
+  };
+
+  // ========================================
   // HANDLE FORM INPUTS
   // ========================================
 
   const handleChange = (e) => {
+
     const { name, value } = e.target;
 
     setFormData((previousData) => ({
+
       ...previousData,
+
       [name]: value,
+
     }));
 
     setError("");
+
   };
 
   // ========================================
@@ -131,19 +350,29 @@ function ListYourBusiness() {
   // ========================================
 
   const isValidUrl = (value) => {
+
     if (!value.trim()) return true;
 
     try {
+
       const url = new URL(value.trim());
 
       return (
+
         ["http:", "https:"].includes(url.protocol) &&
+
         !url.username &&
+
         !url.password
+
       );
+
     } catch {
+
       return false;
+
     }
+
   };
 
   // ========================================
@@ -151,48 +380,71 @@ function ListYourBusiness() {
   // ========================================
 
   const validateForm = () => {
+
     if (!user?.businessName || !user?.businessType) {
+
       return "Your business registration details are incomplete.";
+
     }
 
     if (!formData.city.trim()) {
+
       return "Please enter your business city.";
+
     }
 
     if (formData.city.trim().length > 100) {
+
       return "City must not exceed 100 characters.";
+
     }
 
     if (!formData.shortDescription.trim()) {
+
       return "Please enter a short business description.";
+
     }
 
     if (formData.shortDescription.trim().length > 80) {
+
       return "Description must not exceed 80 characters.";
+
     }
 
     if (!/^[6-9]\d{9}$/.test(formData.phone.trim())) {
+
       return "Please enter a valid 10-digit Indian mobile number.";
+
     }
 
     if (!isValidUrl(formData.website)) {
+
       return "Please enter a valid business website URL.";
+
     }
 
     if (!isValidUrl(formData.logo)) {
+
       return "Please enter a valid logo URL.";
+
     }
 
     if (
+
       formData.instagramHandle.trim() &&
+
       !/^@?[a-zA-Z0-9._]{1,30}$/.test(
         formData.instagramHandle.trim()
       )
+
     ) {
+
       return "Please enter a valid Instagram username.";
+
     }
 
     return "";
+
   };
 
   // ========================================
@@ -200,65 +452,160 @@ function ListYourBusiness() {
   // ========================================
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
 
+    // Prevent invalid or duplicate submissions.
+
     if (
+
       submitting ||
+
+      submittingRef.current ||
+
+      authLoading ||
+
       checkingBusiness ||
+
       checkError ||
+
       existingBusiness ||
-      createdBusiness ||
+
       !isAuthenticated ||
+
       !isBusinessOwner ||
+
       !token
+
     ) {
+
       return;
+
     }
 
     setError("");
 
+    // Validate form.
+
     const validationError = validateForm();
 
     if (validationError) {
+
       setError(validationError);
+
       return;
+
     }
 
+    // Prepare business data.
+
     const businessData = {
+
       city: formData.city.trim(),
-      shortDescription: formData.shortDescription.trim(),
+
+      shortDescription:
+        formData.shortDescription.trim(),
+
       logo: formData.logo.trim(),
+
       website: formData.website.trim(),
-      instagramHandle: formData.instagramHandle.trim(),
+
+      instagramHandle:
+        formData.instagramHandle.trim(),
+
       phone: formData.phone.trim(),
+
     };
 
+    // Invalidate any older background request.
+
+    submittingRef.current = true;
+
+    const submissionVersion =
+      ++requestVersionRef.current;
+
     try {
+
       setSubmitting(true);
+
+      // Submit business to backend.
 
       const response = await createBusiness(
         businessData,
         token
       );
 
-      setCreatedBusiness(response.business);
+      // Ignore responses from an outdated session.
+
+      if (
+        submissionVersion !== requestVersionRef.current
+      ) {
+        return;
+      }
+
+      if (!response?.business) {
+
+        throw new Error(
+          "Unable to confirm business submission."
+        );
+
+      }
+
+      // Immediately display current approval status.
+
+      setExistingBusiness(response.business);
+
+      setCheckError("");
+
+      setError("");
+
+      // Reset form after successful submission.
+
+      setFormData(initialFormData);
+
+      // Scroll to approval status card.
 
       window.scrollTo({
+
         top: 0,
+
         behavior: "smooth",
+
       });
 
     } catch (err) {
+
+      if (
+        submissionVersion !== requestVersionRef.current
+      ) {
+        return;
+      }
+
       setError(
-        err.message || "Unable to list your business."
+
+        err.message ||
+        "Unable to list your business."
+
       );
 
+      // Business may already exist in database.
+
       if (err.status === 409) {
-        setRetryCount((previous) => previous + 1);
+
+        setRetryCount(
+          (previous) => previous + 1
+        );
+
       }
+
     } finally {
+
+      submittingRef.current = false;
+
       setSubmitting(false);
+
     }
+
   };
 
   // ========================================
@@ -266,22 +613,39 @@ function ListYourBusiness() {
   // ========================================
 
   if (authLoading || checkingBusiness) {
+
     return (
+
       <main className="list-business-page">
+
         <div className="business-state-card">
 
           <LoaderCircle
+
             size={42}
+
             className="business-spinner"
+
           />
 
-          <h2>Loading your business details...</h2>
+          <h2>
 
-          <p>Please wait while we check your account.</p>
+            Loading your business details...
+
+          </h2>
+
+          <p>
+
+            Please wait while we check your account.
+
+          </p>
 
         </div>
+
       </main>
+
     );
+
   }
 
   // ========================================
@@ -289,39 +653,64 @@ function ListYourBusiness() {
   // ========================================
 
   if (!isAuthenticated) {
+
     return (
+
       <main className="list-business-page">
+
         <div className="business-state-card">
 
           <div className="business-state-icon">
+
             <ShieldCheck size={36} />
+
           </div>
 
-          <h2>Sign in to continue</h2>
+          <h2>
+
+            Sign in to continue
+
+          </h2>
 
           <p>
+
             You need a Business Owner account to list
             your business.
+
           </p>
 
           <Link
+
             to="/login"
+
             className="business-primary-button"
+
           >
+
             Sign In
+
             <ArrowUpRight size={19} />
+
           </Link>
 
           <Link
+
             to="/register"
+
             className="business-secondary-link"
+
           >
+
             Create an account
+
           </Link>
 
         </div>
+
       </main>
+
     );
+
   }
 
   // ========================================
@@ -329,32 +718,52 @@ function ListYourBusiness() {
   // ========================================
 
   if (!isBusinessOwner) {
+
     return (
+
       <main className="list-business-page">
+
         <div className="business-state-card">
 
           <div className="business-state-icon">
+
             <AlertCircle size={36} />
+
           </div>
 
-          <h2>Business Owner account required</h2>
+          <h2>
+
+            Business Owner account required
+
+          </h2>
 
           <p>
+
             Only registered Business Owners can create
             a business listing.
+
           </p>
 
           <Link
+
             to="/explore"
+
             className="business-primary-button"
+
           >
+
             Explore Businesses
+
             <ArrowUpRight size={19} />
+
           </Link>
 
         </div>
+
       </main>
+
     );
+
   }
 
   // ========================================
@@ -362,135 +771,73 @@ function ListYourBusiness() {
   // ========================================
 
   if (checkError) {
+
     return (
+
       <main className="list-business-page">
+
         <div className="business-state-card">
 
           <div className="business-state-icon">
+
             <AlertCircle size={36} />
+
           </div>
 
-          <h2>Unable to load your business</h2>
+          <h2>
+
+            Unable to load your business
+
+          </h2>
 
           <p>{checkError}</p>
 
           <button
+
             type="button"
+
             className="business-primary-button"
+
             onClick={() =>
-              setRetryCount((previous) => previous + 1)
+
+              setRetryCount(
+                (previous) => previous + 1
+              )
+
             }
+
           >
+
             Try Again
+
           </button>
 
         </div>
+
       </main>
+
     );
+
   }
 
   // ========================================
-  // SUCCESS STATE
-  // ========================================
-
-  if (createdBusiness) {
-    return (
-      <main className="list-business-page">
-        <div className="business-state-card">
-
-          <div className="business-success-icon">
-            <CheckCircle2 size={48} />
-          </div>
-
-          <span className="business-success-label">
-            LISTING SUCCESSFUL
-          </span>
-
-          <h2>Your business is now listed!</h2>
-
-          <p>
-            {createdBusiness.businessName} has been
-            successfully added to our business directory.
-          </p>
-
-          <div className="business-created-preview">
-
-            <div className="business-created-initials">
-              {createdBusiness.initials || "B"}
-            </div>
-
-            <div>
-              <h3>{createdBusiness.businessName}</h3>
-
-              <p>
-                {createdBusiness.businessType} ·{" "}
-                {createdBusiness.city}
-              </p>
-            </div>
-
-          </div>
-
-          <Link
-            to="/explore"
-            className="business-primary-button"
-          >
-            Explore Businesses
-            <ArrowUpRight size={19} />
-          </Link>
-
-        </div>
-      </main>
-    );
-  }
-
-  // ========================================
-  // ALREADY LISTED BUSINESS
+  // DYNAMIC BUSINESS APPROVAL STATUS
   // ========================================
 
   if (existingBusiness) {
+
     return (
-      <main className="list-business-page">
-        <div className="business-state-card">
 
-          <div className="business-state-icon">
-            <Building2 size={36} />
-          </div>
+      <BusinessListingStatus
 
-          <h2>Your business is already listed</h2>
+        business={existingBusiness}
 
-          <p>
-            Each Business Owner can have only one
-            active business listing.
-          </p>
+        onRefresh={handleStatusRefresh}
 
-          <div className="business-created-preview">
+      />
 
-            <div className="business-created-initials">
-              {existingBusiness.initials || "B"}
-            </div>
-
-            <div>
-              <h3>{existingBusiness.businessName}</h3>
-
-              <p>
-                {existingBusiness.businessType} ·{" "}
-                {existingBusiness.city}
-              </p>
-            </div>
-
-          </div>
-
-          <Link
-            to="/explore"
-            className="business-primary-button"
-          >
-            Explore Businesses
-            <ArrowUpRight size={19} />
-          </Link>
-
-        </div>
-      </main>
     );
+
   }
 
   // ========================================
@@ -498,36 +845,55 @@ function ListYourBusiness() {
   // ========================================
 
   return (
+
     <main className="list-business-page">
 
       <div className="list-business-container">
 
-        {/* Back Navigation */}
+        {/* BACK NAVIGATION */}
 
-        <Link to="/" className="business-back-link">
+        <Link
+
+          to="/"
+
+          className="business-back-link"
+
+        >
+
           <ArrowLeft size={18} />
+
           Back to Home
+
         </Link>
 
-        {/* Page Heading */}
+        {/* PAGE HEADING */}
 
         <div className="list-business-header">
 
           <div className="business-eyebrow">
+
             <span className="business-eyebrow-dot"></span>
+
             JOIN THE STARTUP ECOSYSTEM
+
           </div>
 
           <h1>
+
             Put your business
+
             <br />
+
             <span>on the map.</span>
+
           </h1>
 
           <p>
+
             Introduce your business to a growing
             community of entrepreneurs, innovators
             and opportunities across India.
+
           </p>
 
         </div>
@@ -537,78 +903,134 @@ function ListYourBusiness() {
           {/* MAIN FORM */}
 
           <form
+
             className="business-listing-form"
+
             onSubmit={handleSubmit}
+
             aria-busy={submitting}
+
           >
 
+            {/* BUSINESS DETAILS */}
+
             <BusinessDetails
+
               user={user}
+
               formData={formData}
+
               handleChange={handleChange}
+
             />
+
+            {/* BUSINESS LOGO */}
 
             <BusinessLogo
+
               user={user}
+
               formData={formData}
+
               handleChange={handleChange}
+
             />
+
+            {/* SOCIAL LINKS */}
 
             <BusinessSocialLinks
+
               formData={formData}
+
               handleChange={handleChange}
+
             />
+
+            {/* VERIFICATION CONTACT */}
 
             <VerificationContact
+
               user={user}
+
               formData={formData}
+
               handleChange={handleChange}
+
             />
 
-            {/* API and Validation Errors */}
+            {/* API AND VALIDATION ERRORS */}
 
             {error && (
+
               <div
+
                 className="business-error-alert"
+
                 role="alert"
+
               >
+
                 <AlertCircle size={21} />
+
                 <span>{error}</span>
+
               </div>
+
             )}
 
-            {/* Submit Section */}
+            {/* SUBMIT SECTION */}
 
             <div className="business-submit-section">
 
               <div className="business-submit-info">
+
                 <ShieldCheck size={20} />
 
                 <p>
+
                   Your private contact information
                   will not be displayed publicly.
+
                 </p>
+
               </div>
 
               <button
+
                 type="submit"
+
                 className="business-submit-button"
+
                 disabled={submitting}
+
               >
 
                 {submitting ? (
+
                   <>
+
                     <LoaderCircle
+
                       size={21}
+
                       className="business-spinner"
+
                     />
-                    Listing Your Business...
+
+                    Submitting Your Business...
+
                   </>
+
                 ) : (
+
                   <>
-                    List My Business
+
+                    Submit for Approval
+
                     <ArrowUpRight size={22} />
+
                   </>
+
                 )}
 
               </button>
@@ -624,58 +1046,90 @@ function ListYourBusiness() {
             <div className="business-sidebar-card">
 
               <div className="business-sidebar-icon">
+
                 <Rocket size={30} />
+
               </div>
 
               <span className="business-sidebar-eyebrow">
+
                 BUILT FOR ENTREPRENEURS
+
               </span>
 
               <h2>
+
                 Great ideas deserve
+
                 <span> to be discovered.</span>
+
               </h2>
 
               <p>
+
                 Become part of India's growing
                 business and startup ecosystem.
+
               </p>
 
               <div className="business-benefits">
 
                 <div className="business-benefit">
+
                   <CheckCircle2 size={21} />
+
                   <span>
+
                     Increase your business visibility
+
                   </span>
+
                 </div>
 
                 <div className="business-benefit">
+
                   <CheckCircle2 size={21} />
+
                   <span>
+
                     Reach potential customers
+
                   </span>
+
                 </div>
 
                 <div className="business-benefit">
+
                   <CheckCircle2 size={21} />
+
                   <span>
+
                     Connect with other businesses
+
                   </span>
+
                 </div>
 
                 <div className="business-benefit">
+
                   <CheckCircle2 size={21} />
+
                   <span>
+
                     Showcase your brand online
+
                   </span>
+
                 </div>
 
               </div>
 
               <div className="business-sidebar-bottom">
+
                 <Building2 size={19} />
+
                 One account. One business.
+
               </div>
 
             </div>
@@ -685,13 +1139,21 @@ function ListYourBusiness() {
               <ShieldCheck size={24} />
 
               <div>
-                <h3>Privacy comes first.</h3>
+
+                <h3>
+
+                  Privacy comes first.
+
+                </h3>
 
                 <p>
+
                   Your contact information remains
                   private and is not displayed on
                   your public business profile.
+
                 </p>
+
               </div>
 
             </div>
@@ -703,7 +1165,9 @@ function ListYourBusiness() {
       </div>
 
     </main>
+
   );
+
 }
 
 export default ListYourBusiness;

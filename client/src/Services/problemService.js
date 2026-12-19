@@ -1,4 +1,7 @@
-const API_URL = import.meta.env.VITE_PROBLEM_API_URL;
+const API_URL = (
+    import.meta.env.VITE_PROBLEM_API_URL ||
+    "http://localhost:5000/api/problems"
+).replace(/\/+$/, "");
 
 // ==========================================
 // COMMON API REQUEST HANDLER
@@ -6,21 +9,37 @@ const API_URL = import.meta.env.VITE_PROBLEM_API_URL;
 
 const apiRequest = async (url, options = {}) => {
     try {
-        const response = await fetch(url, options);
+
+        const response = await fetch(url, {
+            ...options,
+            cache: "no-store",
+        });
 
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
-            throw new Error(
+
+            const error = new Error(
                 data.message || "Something went wrong"
             );
+
+            error.status = response.status;
+
+            throw error;
+
         }
 
         return data;
 
     } catch (error) {
-        console.error("Problem API Error:", error.message);
+
+        console.error(
+            "Problem API Error:",
+            error.message
+        );
+
         throw error;
+
     }
 };
 
@@ -45,18 +64,21 @@ export const getAllProblems = async (
     categories = []
 ) => {
 
-    // Create query parameters
     const params = new URLSearchParams();
 
     params.append("page", page);
+
     params.append("limit", limit);
 
     // Add selected categories
+
     if (categories.length > 0) {
+
         params.append(
             "category",
             categories.join(",")
         );
+
     }
 
     return apiRequest(
@@ -84,18 +106,23 @@ export const getCategoryCounts = async () => {
 export const getMyLikedProblems = async (token) => {
 
     if (!token) {
+
         throw new Error("Please login first");
+
     }
 
     return apiRequest(
+
         `${API_URL}/my-likes`,
+
         {
             method: "GET",
 
             headers: {
-                Authorization: `Bearer ${token}`
-            }
+                Authorization: `Bearer ${token}`,
+            },
         }
+
     );
 
 };
@@ -110,18 +137,23 @@ export const likeProblem = async (
 ) => {
 
     if (!token) {
+
         throw new Error("Please login first");
+
     }
 
     return apiRequest(
+
         `${API_URL}/${problemId}/like`,
+
         {
             method: "PUT",
 
             headers: {
-                Authorization: `Bearer ${token}`
-            }
+                Authorization: `Bearer ${token}`,
+            },
         }
+
     );
 
 };
@@ -136,18 +168,23 @@ export const unlikeProblem = async (
 ) => {
 
     if (!token) {
+
         throw new Error("Please login first");
+
     }
 
     return apiRequest(
+
         `${API_URL}/${problemId}/like`,
+
         {
             method: "DELETE",
 
             headers: {
-                Authorization: `Bearer ${token}`
-            }
+                Authorization: `Bearer ${token}`,
+            },
         }
+
     );
 
 };
@@ -162,21 +199,30 @@ export const createProblem = async (
 ) => {
 
     if (!token) {
+
         throw new Error("Please login first");
+
     }
 
     return apiRequest(
+
         API_URL,
+
         {
             method: "POST",
 
             headers: {
+
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
+
+                Authorization: `Bearer ${token}`,
+
             },
 
-            body: JSON.stringify(problemData)
+            body: JSON.stringify(problemData),
+
         }
+
     );
 
 };

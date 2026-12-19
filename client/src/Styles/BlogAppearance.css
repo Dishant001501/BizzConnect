@@ -1,0 +1,521 @@
+
+/* ========================================
+   BLOG APPEARANCE — COMPACT CONTAINER
+======================================== */
+
+.bd-appearance {
+    position: relative;
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 0 18px auto;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333333;
+}
+
+/* ========================================
+   COMPACT GLASSES ICON
+======================================== */
+
+.bd-appearance-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 5px;
+
+    background: transparent;
+    color: #333333;
+
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.bd-appearance-toggle svg {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+}
+
+.bd-appearance-toggle:hover,
+.bd-appearance-toggle-active {
+    background: #e5e7eb;
+    color: #333333;
+}
+
+/* ========================================
+   APPEARANCE DROPDOWN POPUP
+======================================== */
+
+.bd-appearance-panel {
+    position: absolute;
+
+    top: calc(100% + 5px);
+    right: 0;
+
+    width: 225px;
+    max-width: calc(100vw - 32px);
+    max-height: 65vh;
+
+    margin: 0;
+    padding: 16px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #ffffff;
+    color: #333333;
+
+    border: 1px solid #eaecf0;
+    border-radius: 2px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.09),
+        0 8px 24px rgba(0, 0, 0, 0.04);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    animation: bd-popup-in 0.15s ease;
+}
+
+.bd-appearance-panel[hidden] {
+    display: none;
+}
+
+@keyframes bd-popup-in {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   POPUP HEADER
+======================================== */
+
+.bd-appearance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 0 0 14px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid #eaecf0;
+}
+
+.bd-appearance-header h3 {
+    margin: 0;
+
+    color: #202122;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    letter-spacing: normal;
+}
+
+/* ========================================
+   HIDE BUTTON
+======================================== */
+
+.bd-appearance-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 9px;
+
+    background: #eaecf0;
+    color: #333333;
+
+    border: none;
+    border-radius: 2px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+}
+
+.bd-appearance-close:hover {
+    background: #dce0e5;
+}
+
+/* ========================================
+   TEXT AND WIDTH GROUPS
+======================================== */
+
+.bd-appearance-group {
+    display: block;
+
+    min-width: 0;
+
+    margin: 0 0 18px;
+    padding: 0;
+
+    border: none;
+}
+
+.bd-appearance-group:last-child {
+    margin-bottom: 0;
+}
+
+.bd-appearance-group legend {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 5px;
+    padding: 0 0 8px;
+
+    border-bottom: 1px solid #eaecf0;
+
+    color: #54595d;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.bd-appearance-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ========================================
+   SIMPLE RADIO OPTIONS
+======================================== */
+
+.bd-appearance-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 32px;
+
+    margin: 0;
+    padding: 5px 0;
+
+    background: transparent;
+    color: #202122;
+
+    border: none;
+    border-radius: 0;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+/* No highlighted rectangular backgrounds */
+
+.bd-appearance-option:hover {
+    background: transparent;
+}
+
+.bd-appearance-option input[type="radio"] {
+    appearance: auto;
+
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+    padding: 0;
+
+    accent-color: #648d32;
+
+    cursor: pointer;
+}
+
+.bd-appearance-option span {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+/* ========================================
+   READING AREA WIDTH
+======================================== */
+
+.bd-page[data-reading-width="standard"] {
+    --bd-reading-width: 1200px;
+}
+
+.bd-page[data-reading-width="wide"] {
+    --bd-reading-width: 1480px;
+}
+
+/* No sidebar and no layout shift when opened */
+
+.bd-page[data-reading-width] .bd-reading-area {
+    display: block;
+
+    width: 100%;
+    max-width: var(--bd-reading-width);
+
+    min-width: 0;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bd-page[data-reading-width]
+.bd-article-introduction {
+    width: 100%;
+    max-width: var(--bd-reading-width);
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========================================
+   ARTICLE TEXT SIZE VARIABLES
+======================================== */
+
+.bd-page[data-text-size] {
+    --bd-body-base: 18px;
+
+    --bd-h1-base: 36px;
+    --bd-h2-base: 30px;
+    --bd-h3-base: 25px;
+    --bd-h4-base: 22px;
+    --bd-h5-base: 20px;
+    --bd-h6-base: 18px;
+
+    --bd-text-scale: 1;
+}
+
+/* Small */
+
+.bd-page[data-text-size="small"] {
+    --bd-text-scale: 0.888889;
+}
+
+/* Standard */
+
+.bd-page[data-text-size="standard"] {
+    --bd-text-scale: 1;
+}
+
+/* Large */
+
+.bd-page[data-text-size="large"] {
+    --bd-text-scale: 1.111111;
+}
+
+/* ========================================
+   DYNAMIC BODY TYPOGRAPHY
+======================================== */
+
+.bd-page[data-text-size] .bd-content,
+.bd-page[data-text-size] .bd-article-introduction p {
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: calc(
+        var(--bd-body-base) *
+        var(--bd-text-scale)
+    );
+}
+
+/* ========================================
+   DYNAMIC HEADINGS
+======================================== */
+
+.bd-page[data-text-size] .bd-content h1 {
+    font-size: calc(
+        var(--bd-h1-base) *
+        var(--bd-text-scale)
+    );
+}
+
+.bd-page[data-text-size] .bd-content h2 {
+    font-size: calc(
+        var(--bd-h2-base) *
+        var(--bd-text-scale)
+    );
+}
+
+.bd-page[data-text-size] .bd-content h3 {
+    font-size: calc(
+        var(--bd-h3-base) *
+        var(--bd-text-scale)
+    );
+}
+
+.bd-page[data-text-size] .bd-content h4 {
+    font-size: calc(
+        var(--bd-h4-base) *
+        var(--bd-text-scale)
+    );
+}
+
+.bd-page[data-text-size] .bd-content h5 {
+    font-size: calc(
+        var(--bd-h5-base) *
+        var(--bd-text-scale)
+    );
+}
+
+.bd-page[data-text-size] .bd-content h6 {
+    font-size: calc(
+        var(--bd-h6-base) *
+        var(--bd-text-scale)
+    );
+}
+
+/* ========================================
+   UNIFORM FONT FAMILY
+======================================== */
+
+.bd-page[data-text-size] .bd-content :is(
+    p,
+    li,
+    div,
+    span,
+    a,
+    strong,
+    b,
+    em,
+    i
+) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .bd-page[data-text-size] {
+        --bd-body-base: 17px;
+
+        --bd-h1-base: 32px;
+        --bd-h2-base: 28px;
+        --bd-h3-base: 24px;
+        --bd-h4-base: 22px;
+        --bd-h5-base: 20px;
+        --bd-h6-base: 18px;
+    }
+
+    .bd-page[data-text-size="small"] {
+        --bd-text-scale: 0.882353;
+    }
+
+    .bd-page[data-text-size="large"] {
+        --bd-text-scale: 1.117647;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .bd-appearance {
+        margin-bottom: 14px;
+    }
+
+    .bd-appearance-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .bd-appearance-panel {
+        width: 215px;
+
+        max-height: 55vh;
+
+        padding: 14px;
+    }
+
+    .bd-appearance-option {
+        min-height: 40px;
+    }
+
+    .bd-page[data-text-size] {
+        --bd-body-base: 16px;
+
+        --bd-h1-base: 28px;
+        --bd-h2-base: 25px;
+        --bd-h3-base: 22px;
+        --bd-h4-base: 20px;
+        --bd-h5-base: 18px;
+        --bd-h6-base: 16px;
+    }
+
+    .bd-page[data-text-size="small"] {
+        --bd-text-scale: 0.875;
+    }
+
+    .bd-page[data-text-size="large"] {
+        --bd-text-scale: 1.125;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.bd-appearance button:focus-visible,
+.bd-appearance input:focus-visible {
+    outline: 2px solid #83b83d;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bd-appearance *,
+    .bd-appearance *::before,
+    .bd-appearance *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

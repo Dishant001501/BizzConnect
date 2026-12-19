@@ -2,6 +2,20 @@ const mongoose = require("mongoose");
 const Problem = require("../models/Problem");
 
 // ==========================================
+// PUBLIC PROBLEM VISIBILITY FILTER
+// ==========================================
+
+const publicProblemFilter = {
+    approvalStatus: "approved",
+    isActive: true,
+};
+
+// Only return public information.
+
+const publicFields =
+    "_id title description category region likesCount createdAt updatedAt";
+
+// ==========================================
 // ALLOWED CATEGORIES
 // ==========================================
 
@@ -12,114 +26,173 @@ const allowedCategories = [
     "Agritech & Rural",
     "Healthcare",
     "EV & Climate",
-    "Other Sectors"
+    "Other Sectors",
 ];
 
 // ==========================================
-// CREATE PROBLEM
+// 1. CREATE PROBLEM
 // ==========================================
 
 const createProblem = async (req, res) => {
     try {
-        const { title, description, category, region } = req.body || {};
 
-        // Required fields validation
+        const {
+            title,
+            description,
+            category,
+            region,
+        } = req.body || {};
+
+        // Validate required fields
+
         if (
-            typeof title !== "string" || !title.trim() ||
-            typeof description !== "string" || !description.trim() ||
-            typeof category !== "string" || !category.trim()
+            typeof title !== "string" ||
+            !title.trim() ||
+            typeof description !== "string" ||
+            !description.trim() ||
+            typeof category !== "string" ||
+            !category.trim()
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide valid required fields"
+                message: "Please provide valid required fields",
             });
         }
 
-        // Region datatype validation
-        if (region !== undefined && typeof region !== "string") {
+        // Validate region
+
+        if (
+            region !== undefined &&
+            typeof region !== "string"
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "Region Must be a String"
+                message: "Region must be a string",
             });
         }
 
         // Default region
-        const finalRegion = region && region.trim()
-            ? region.trim()
-            : "Not Specified";
 
-        // Create problem
+        const finalRegion =
+            region && region.trim()
+                ? region.trim()
+                : "Not Specified";
+
+        // ======================================
+        // CREATE PENDING PROBLEM
+        // ======================================
+
         const problem = await Problem.create({
+
             title,
+
             description,
+
             category,
+
             region: finalRegion,
-            createdBy: req.user.id
+
+            createdBy: req.user.id,
+
+            likesCount: 0,
+
+            approvalStatus: "pending",
+
+            approvedBy: null,
+
+            approvedAt: null,
+
+            rejectionReason: "",
+
+            isActive: false,
+
         });
 
+        // Success response
+
         return res.status(201).json({
+
             success: true,
-            message: "Problem Submitted Successfully",
-            problem: problem
+
+            message:
+                "Problem submitted successfully. Pending admin approval.",
+
+            problem: {
+                _id: problem._id,
+                title: problem.title,
+                approvalStatus: problem.approvalStatus,
+                isActive: problem.isActive,
+            },
+
         });
 
     } catch (error) {
-        console.error("Create Problem Error:", error.name);
+
+        console.error(
+            "Create Problem Error:",
+            error.name
+        );
 
         if (error.name === "ValidationError") {
+
             return res.status(400).json({
                 success: false,
-                message: "Invalid problem data"
+                message: "Invalid problem data",
             });
+
         }
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// GET ALL PROBLEMS
+// 2. GET ALL PUBLIC PROBLEMS
 // ==========================================
 
 const getAllProblems = async (req, res) => {
     try {
 
-        // Receive query parameters
         const {
             category,
             page = 1,
-            limit = 8
+            limit = 8,
         } = req.query;
 
         // Validate pagination parameter types
+
         if (
             !["string", "number"].includes(typeof page) ||
             !["string", "number"].includes(typeof limit)
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid pagination parameters"
+                message: "Invalid pagination parameters",
             });
         }
 
         const pageNumber = Number(page);
+
         const limitNumber = Number(limit);
 
-        // Page validation
+        // Validate page number
+
         if (
             !Number.isSafeInteger(pageNumber) ||
             pageNumber < 1
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Page must be a positive integer"
+                message: "Page must be a positive integer",
             });
         }
 
-        // Limit validation
+        // Validate limit
+
         if (
             !Number.isSafeInteger(limitNumber) ||
             limitNumber < 1 ||
@@ -127,26 +200,32 @@ const getAllProblems = async (req, res) => {
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Limit must be an integer between 1 and 50"
+                message:
+                    "Limit must be an integer between 1 and 50",
             });
         }
 
-        // Calculate skip
         const skip = (pageNumber - 1) * limitNumber;
 
         if (!Number.isSafeInteger(skip)) {
+
             return res.status(400).json({
                 success: false,
-                message: "Page number is too large"
+                message: "Page number is too large",
             });
+
         }
 
-        // Default filter
+        // ======================================
+        // APPROVED AND ACTIVE PROBLEMS ONLY
+        // ======================================
+
         const filter = {
-            isActive: true
+            ...publicProblemFilter,
         };
 
         // Category filtering
+
         if (category !== undefined) {
 
             if (
@@ -155,253 +234,377 @@ const getAllProblems = async (req, res) => {
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Please provide a valid category"
+                    message: "Please provide a valid category",
                 });
             }
 
             const selectedCategories = category
                 .split(",")
-                .map(item => item.trim());
+                .map((item) => item.trim());
 
-            // Validate all selected categories
+            // Validate selected categories
+
             if (
                 !selectedCategories.every(
-                    item => allowedCategories.includes(item)
+                    (item) =>
+                        allowedCategories.includes(item)
                 )
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Invalid problem category"
+                    message: "Invalid problem category",
                 });
             }
 
-            // Multiple category filtering
             filter.category = {
-                $in: selectedCategories
+                $in: selectedCategories,
             };
+
         }
 
-        // Count total matching problems
-        const totalProblems = await Problem.countDocuments(filter);
+        // Fetch matching count and records
+
+        const totalProblems =
+            await Problem.countDocuments(filter);
 
         const totalPages = Math.ceil(
             totalProblems / limitNumber
         );
 
-        // Fetch problems with pagination
         const problems = await Problem.find(filter)
-            .select("-likedBy -createdBy -__v -isActive")
-            .sort({ createdAt: -1, _id: -1 })
+
+            .select(publicFields)
+
+            .sort({
+                createdAt: -1,
+                _id: -1,
+            })
+
             .skip(skip)
-            .limit(limitNumber);
+
+            .limit(limitNumber)
+
+            .lean();
 
         // Success response
+
         return res.status(200).json({
+
             success: true,
+
             message: "Problems fetched successfully",
 
-            totalProblems: totalProblems,
-            totalPages: totalPages,
+            totalProblems,
+
+            totalPages,
 
             currentPage: pageNumber,
+
             limit: limitNumber,
 
             hasNextPage: pageNumber < totalPages,
-            hasPreviousPage: pageNumber > 1 && totalPages > 0,
 
-            problems: problems
+            hasPreviousPage:
+                pageNumber > 1 && totalPages > 0,
+
+            problems,
+
         });
 
     } catch (error) {
-        console.error("Fetch Problems Error:", error.name);
+
+        console.error(
+            "Fetch Problems Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// LIKE PROBLEM
+// 3. LIKE PROBLEM
 // ==========================================
 
 const likeProblem = async (req, res) => {
     try {
 
-        // Receive problem ID and user ID
         const problemId = req.params.id;
+
         const userId = req.user.id;
 
         // Validate problem ID
+
         if (!mongoose.isObjectIdOrHexString(problemId)) {
+
             return res.status(400).json({
                 success: false,
-                message: "Invalid problem ID"
+                message: "Invalid problem ID",
             });
+
         }
 
-        // Prevent duplicate likes
+        // Only approved and active problems
+        // can receive likes.
+
         const filter = {
+
             _id: problemId,
-            isActive: true,
-            likedBy: { $ne: userId }
+
+            ...publicProblemFilter,
+
+            likedBy: {
+                $ne: userId,
+            },
+
         };
 
-        // Update object
+        // Prevent duplicate likes
+
         const update = {
+
             $addToSet: {
-                likedBy: userId
+                likedBy: userId,
             },
+
             $inc: {
-                likesCount: 1
-            }
+                likesCount: 1,
+            },
+
         };
 
         // Atomic database update
-        const problem = await Problem.findOneAndUpdate(
-            filter,
-            update,
-            {
-                returnDocument: "after",
-                runValidators: true
-            }
-        ).select("_id likesCount");
 
-        // Handle no matching document
+        const problem =
+            await Problem.findOneAndUpdate(
+
+                filter,
+
+                update,
+
+                {
+                    returnDocument: "after",
+                    runValidators: true,
+                }
+
+            ).select("_id likesCount");
+
+        // Check existing problem
+
         if (!problem) {
 
-            const existingProblem = await Problem.findOne({
-                _id: problemId,
-                isActive: true
-            }).select("_id likesCount");
+            const existingProblem =
+                await Problem.findOne({
 
-            // Problem not found
+                    _id: problemId,
+
+                    ...publicProblemFilter,
+
+                }).select("_id likesCount");
+
+            // Problem is missing or hidden
+
             if (!existingProblem) {
+
                 return res.status(404).json({
                     success: false,
-                    message: "Problem not found"
+                    message: "Problem not found",
                 });
+
             }
 
             // Problem already liked
+
             return res.status(200).json({
+
                 success: true,
+
                 message: "Problem already liked",
+
                 problemId: existingProblem._id,
+
                 likesCount: existingProblem.likesCount,
-                isLiked: true
+
+                isLiked: true,
+
             });
+
         }
 
-        // Success response
+        // Successfully liked
+
         return res.status(200).json({
+
             success: true,
+
             message: "Problem liked successfully",
+
             problemId: problem._id,
+
             likesCount: problem.likesCount,
-            isLiked: true
+
+            isLiked: true,
+
         });
 
     } catch (error) {
-        console.error("Like Problem Error:", error.name);
+
+        console.error(
+            "Like Problem Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// UNLIKE PROBLEM
+// 4. UNLIKE PROBLEM
 // ==========================================
 
 const unlikeProblem = async (req, res) => {
     try {
 
-        // Receive problem ID and user ID
         const problemId = req.params.id;
+
         const userId = req.user.id;
 
         // Validate problem ID
+
         if (!mongoose.isObjectIdOrHexString(problemId)) {
+
             return res.status(400).json({
                 success: false,
-                message: "Invalid problem ID"
+                message: "Invalid problem ID",
             });
+
         }
 
-        // Prevent duplicate unlikes and negative count
+        // Prevent duplicate unlikes
+        // and negative likes count.
+
         const filter = {
+
             _id: problemId,
-            isActive: true,
+
+            ...publicProblemFilter,
+
             likedBy: userId,
-            likesCount: { $gt: 0 }
+
+            likesCount: {
+                $gt: 0,
+            },
+
         };
 
-        // Update object
         const update = {
+
             $pull: {
-                likedBy: userId
+                likedBy: userId,
             },
+
             $inc: {
-                likesCount: -1
-            }
+                likesCount: -1,
+            },
+
         };
 
         // Atomic database update
-        const problem = await Problem.findOneAndUpdate(
-            filter,
-            update,
-            {
-                returnDocument: "after",
-                runValidators: true
-            }
-        ).select("_id likesCount");
+
+        const problem =
+            await Problem.findOneAndUpdate(
+
+                filter,
+
+                update,
+
+                {
+                    returnDocument: "after",
+                    runValidators: true,
+                }
+
+            ).select("_id likesCount");
 
         // Successfully unliked
+
         if (problem) {
+
             return res.status(200).json({
+
                 success: true,
+
                 message: "Problem unliked successfully",
+
                 problemId: problem._id,
+
                 likesCount: problem.likesCount,
-                isLiked: false
+
+                isLiked: false,
+
             });
+
         }
 
-        // Check existing problem
-        const existingProblem = await Problem.findOne({
-            _id: problemId,
-            isActive: true
-        }).select("_id likesCount likedBy");
+        // Check existing public problem
 
-        // Problem not found
+        const existingProblem =
+            await Problem.findOne({
+
+                _id: problemId,
+
+                ...publicProblemFilter,
+
+            }).select("_id likesCount likedBy");
+
+        // Problem missing or hidden
+
         if (!existingProblem) {
+
             return res.status(404).json({
                 success: false,
-                message: "Problem not found"
+                message: "Problem not found",
             });
+
         }
 
         // Check current user's like status
-        const isAlreadyLiked = existingProblem.likedBy.some(
-            (id) => id.toString() === userId.toString()
-        );
+
+        const isAlreadyLiked =
+            existingProblem.likedBy.some(
+                (id) =>
+                    id.toString() === userId.toString()
+            );
 
         // Handle duplicate unlike
+
         if (!isAlreadyLiked) {
+
             return res.status(200).json({
+
                 success: true,
+
                 message: "Problem already unliked",
+
                 problemId: existingProblem._id,
+
                 likesCount: existingProblem.likesCount,
-                isLiked: false
+
+                isLiked: false,
+
             });
+
         }
 
-        // Handle database inconsistency
+        // Handle inconsistent likes count
+
         if (existingProblem.likesCount <= 0) {
 
             console.error(
@@ -410,191 +613,266 @@ const unlikeProblem = async (req, res) => {
             );
 
             return res.status(409).json({
+
                 success: false,
-                message: "Problem likes count is inconsistent"
+
+                message:
+                    "Problem likes count is inconsistent",
+
             });
+
         }
 
-        // Handle concurrent state change
+        // Handle concurrent like state changes
+
         return res.status(409).json({
+
             success: false,
-            message: "Problem like state changed. Please try again"
+
+            message:
+                "Problem like state changed. Please try again",
+
         });
 
     } catch (error) {
-        console.error("Unlike Problem Error:", error.name);
+
+        console.error(
+            "Unlike Problem Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// GET TOP 10 MOST LIKED PROBLEMS
+// 5. GET TOP 10 MOST LIKED PROBLEMS
 // ==========================================
 
 const getTopProblems = async (req, res) => {
     try {
 
-        // Fetch active problems
-        const problems = await Problem.find({
-            isActive: true
-        })
-            .select("-likedBy -createdBy -__v -isActive")
+        // Only approved and active problems
 
-            // Highest likes first, newest first on tie
+        const problems = await Problem.find({
+
+            ...publicProblemFilter,
+
+        })
+
+            .select(publicFields)
+
             .sort({
+
                 likesCount: -1,
+
                 createdAt: -1,
-                _id: -1
+
+                _id: -1,
+
             })
 
             .limit(10)
+
             .lean();
 
-        // Assign rank to each problem
+        // Assign rankings
+
         const rankedProblems = problems.map(
+
             (problem, index) => ({
+
                 ...problem,
-                rank: index + 1
+
+                rank: index + 1,
+
             })
+
         );
 
+        // Success response
+
         return res.status(200).json({
+
             success: true,
+
             message: "Top problems fetched successfully",
+
             totalProblems: rankedProblems.length,
-            problems: rankedProblems
+
+            problems: rankedProblems,
+
         });
 
     } catch (error) {
-        console.error("Fetch Top Problems Error:", error.name);
+
+        console.error(
+            "Fetch Top Problems Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// GET CURRENT USER'S LIKED PROBLEMS
+// 6. GET CURRENT USER'S LIKED PROBLEMS
 // ==========================================
 
 const getMyLikedProblems = async (req, res) => {
     try {
 
-        // Receive authenticated user ID
         const userId = req.user.id;
 
-        // Fetch current user's liked problems
+        // Only return likes for visible problems
+
         const likedProblems = await Problem.find({
-            isActive: true,
-            likedBy: userId
+
+            ...publicProblemFilter,
+
+            likedBy: userId,
+
         })
+
             .select("_id")
+
             .lean();
 
-        // Convert problem IDs into strings
+        // Convert IDs into strings
+
         const likedProblemIds = likedProblems.map(
+
             (problem) => problem._id.toString()
+
         );
 
         // Success response
+
         return res.status(200).json({
+
             success: true,
+
             message: "Liked problems fetched successfully",
-            likedProblemIds: likedProblemIds
+
+            likedProblemIds,
+
         });
 
     } catch (error) {
-        console.error("Fetch My Likes Error:", error.name);
+
+        console.error(
+            "Fetch My Likes Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
 // ==========================================
-// GET PROBLEM CATEGORY COUNTS
+// 7. GET PROBLEM CATEGORY COUNTS
 // ==========================================
 
 const getCategoryCounts = async (req, res) => {
     try {
 
-        // ======================================
-        // COUNT ACTIVE PROBLEMS BY CATEGORY
-        // ======================================
+        // Count only approved and active problems
 
-        const categoryData = await Problem.aggregate([
+        const categoryData =
+            await Problem.aggregate([
 
-            // Filter active problems
-            {
-                $match: {
-                    isActive: true
-                }
-            },
+                {
+                    $match: {
+                        ...publicProblemFilter,
+                    },
+                },
 
-            // Group problems by category
-            {
-                $group: {
-                    _id: "$category",
-                    count: { $sum: 1 }
-                }
-            }
-        ]);
+                {
+                    $group: {
 
-        // ======================================
-        // INITIALIZE ALL CATEGORIES WITH ZERO
-        // ======================================
+                        _id: "$category",
+
+                        count: {
+                            $sum: 1,
+                        },
+
+                    },
+                },
+
+            ]);
+
+        // Initialize all categories
 
         const categoryCounts = {};
 
         allowedCategories.forEach((category) => {
+
             categoryCounts[category] = 0;
+
         });
 
-        // ======================================
-        // ASSIGN ACTUAL DATABASE COUNTS
-        // ======================================
+        // Assign actual database counts
 
         categoryData.forEach((item) => {
+
             if (allowedCategories.includes(item._id)) {
+
                 categoryCounts[item._id] = item.count;
+
             }
+
         });
 
-        // ======================================
-        // CALCULATE TOTAL ACTIVE PROBLEMS
-        // ======================================
+        // Calculate total visible problems
 
         const totalProblems = categoryData.reduce(
-            (total, item) => total + item.count,
+
+            (total, item) =>
+                total + item.count,
+
             0
+
         );
 
-        // ======================================
-        // SUCCESS RESPONSE
-        // ======================================
+        // Success response
 
         return res.status(200).json({
+
             success: true,
-            message: "Category counts fetched successfully",
-            totalProblems: totalProblems,
-            categoryCounts: categoryCounts
+
+            message:
+                "Category counts fetched successfully",
+
+            totalProblems,
+
+            categoryCounts,
+
         });
 
     } catch (error) {
-        console.error("Fetch Category Counts Error:", error.name);
+
+        console.error(
+            "Fetch Category Counts Error:",
+            error.name
+        );
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
+
     }
 };
 
@@ -603,11 +881,19 @@ const getCategoryCounts = async (req, res) => {
 // ==========================================
 
 module.exports = {
+
     createProblem,
+
     getAllProblems,
+
     likeProblem,
+
     unlikeProblem,
+
     getTopProblems,
+
     getMyLikedProblems,
-    getCategoryCounts
+
+    getCategoryCounts,
+
 };

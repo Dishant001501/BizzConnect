@@ -1,0 +1,629 @@
+/* ========================================
+   BUSINESS TABLE CONTAINER
+======================================== */
+
+.manage-businesses-page,
+.business-list-container {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.business-table-wrapper {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================
+   BUSINESS TABLE
+======================================== */
+
+.business-table {
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    text-align: left;
+}
+
+/* ========================================
+   TABLE HEADER
+======================================== */
+
+.business-table thead {
+    background: #f7f8f4;
+}
+
+.business-table th {
+    padding: 14px 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    color: #73766b;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #e8ebe3;
+}
+
+/* ========================================
+   TABLE ROWS
+======================================== */
+
+.business-table td {
+    padding: 16px 12px;
+
+    font-size: 12px;
+    color: #505348;
+
+    border-bottom: 1px solid #eceee7;
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.business-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.business-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+.business-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   BUSINESS NAME
+======================================== */
+
+.business-table-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.business-table-avatar {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaffcf;
+    color: #476b21;
+
+    border: 1px solid #d8edbf;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.business-table-name-info {
+    min-width: 0;
+}
+
+.business-table-name-info h4 {
+    max-width: 180px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #171717;
+
+    margin: 0 0 5px;
+}
+
+.business-table-name-info p {
+    max-width: 180px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 11px;
+    color: #85877d;
+
+    margin: 0;
+}
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.business-approval-badge,
+.business-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 9px;
+
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+
+    border-radius: 6px;
+
+    white-space: nowrap;
+}
+
+.business-status-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    flex-shrink: 0;
+}
+
+/* APPROVED */
+
+.business-approval-approved {
+    color: #398044;
+    background: #e9f8e8;
+}
+
+/* PENDING */
+
+.business-approval-pending {
+    color: #a16207;
+    background: #fff5d9;
+}
+
+/* REJECTED */
+
+.business-approval-rejected {
+    color: #c24141;
+    background: #ffeded;
+}
+
+/* ACTIVE */
+
+.business-active {
+    color: #398044;
+    background: #e9f8e8;
+}
+
+/* INACTIVE */
+
+.business-inactive {
+    color: #73766b;
+    background: #eeefe9;
+}
+
+/* ========================================
+   STICKY ACTION COLUMN
+======================================== */
+
+.business-table th:last-child,
+.business-table td:last-child {
+    position: sticky;
+    right: 0;
+
+    min-width: 195px;
+
+    background: #ffffff;
+
+    border-left: 1px solid #eceee7;
+
+    box-shadow: -5px 0 12px rgba(0, 0, 0, 0.035);
+
+    z-index: 2;
+}
+
+.business-table th:last-child {
+    background: #f7f8f4;
+    z-index: 3;
+}
+
+.business-table tbody tr:hover td:last-child {
+    background: #fafbf8;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.business-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    flex-wrap: nowrap;
+}
+
+.business-action-btn {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: #ffffff;
+    color: #62675a;
+
+    border: 1px solid #e2e4dc;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.business-action-btn svg {
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.business-action-btn:not(:disabled) {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.business-action-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.business-action-btn:focus-visible {
+    outline: 2px solid #83b83d;
+    outline-offset: 2px;
+}
+
+.business-action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   VIEW BUTTON
+======================================== */
+
+.business-action-view:hover:not(:disabled) {
+    color: #171717;
+    background: #eaffcf;
+    border-color: #b7ff55;
+}
+
+/* ========================================
+   APPROVE / ACTIVATE
+======================================== */
+
+.business-action-approve,
+.business-action-activate {
+    color: #398044;
+}
+
+.business-action-approve:hover:not(:disabled),
+.business-action-activate:hover:not(:disabled) {
+    background: #e9f8e8;
+    border-color: #9ed59f;
+}
+
+/* ========================================
+   DEACTIVATE
+======================================== */
+
+.business-action-deactivate {
+    color: #a16207;
+}
+
+.business-action-deactivate:hover:not(:disabled) {
+    background: #fff5d9;
+    border-color: #e5ca80;
+}
+
+/* ========================================
+   REJECT / DELETE
+======================================== */
+
+.business-action-reject,
+.business-action-delete {
+    color: #c24141;
+}
+
+.business-action-reject:hover:not(:disabled),
+.business-action-delete:hover:not(:disabled) {
+    background: #ffeded;
+    border-color: #f3b8b8;
+}
+
+/* ========================================
+   TABLE SCROLLBAR
+======================================== */
+
+.business-table-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+
+.business-table-wrapper::-webkit-scrollbar-track {
+    background: #f3f5ef;
+}
+
+.business-table-wrapper::-webkit-scrollbar-thumb {
+    background: #cbd0c1;
+    border-radius: 10px;
+}
+
+/* ========================================
+   MOBILE CARD LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+
+    .business-table-wrapper {
+        overflow-x: visible;
+    }
+
+    .business-table {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+        box-sizing: border-box;
+    }
+
+    /* Hide desktop table headings visually */
+
+    .business-table thead {
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .business-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        width: 100%;
+
+        padding: 14px;
+
+        box-sizing: border-box;
+    }
+
+    /* Each business becomes a card */
+
+    .business-table tbody tr {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 14px;
+
+        background: #ffffff;
+
+        border: 1px solid #e2e4dc;
+        border-radius: 12px;
+
+        box-sizing: border-box;
+    }
+
+    .business-table tbody tr:hover {
+        background: #ffffff;
+    }
+
+    .business-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 10px;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 11px 0;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        text-align: right;
+
+        border-bottom: 1px solid #eceee7;
+
+        box-sizing: border-box;
+    }
+
+    .business-table tbody tr:last-child td {
+        border-bottom: 1px solid #eceee7;
+    }
+
+    /* Business name section */
+
+    .business-table td:first-child {
+        display: block;
+
+        padding-top: 0;
+        padding-bottom: 15px;
+
+        text-align: left;
+    }
+
+    .business-table-name {
+        width: 100%;
+    }
+
+    .business-table-name-info h4,
+    .business-table-name-info p {
+        max-width: 100%;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Mobile field labels */
+
+    .business-table td::before {
+        color: #818477;
+
+        font-size: 11px;
+        font-weight: 600;
+
+        flex-shrink: 0;
+
+        text-align: left;
+    }
+
+    .business-table td:nth-child(2)::before {
+        content: "Business Type";
+    }
+
+    .business-table td:nth-child(3)::before {
+        content: "City";
+    }
+
+    .business-table td:nth-child(4)::before {
+        content: "Approval";
+    }
+
+    .business-table td:nth-child(5)::before {
+        content: "Status";
+    }
+
+    .business-table td:nth-child(6)::before {
+        content: "Registered";
+    }
+
+    /* ====================================
+       MOBILE ACTION SECTION
+    ==================================== */
+
+    .business-table td:last-child,
+    .business-table tbody tr:last-child td:last-child {
+        position: static;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 15px 0 0;
+
+        border: none;
+
+        box-shadow: none;
+
+        background: transparent;
+    }
+
+    .business-table tbody tr:hover td:last-child {
+        background: transparent;
+    }
+
+    .business-table td:last-child::before {
+        content: "BUSINESS ACTIONS";
+
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+    }
+
+    .business-table-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+
+        width: 100%;
+
+        gap: 8px;
+    }
+
+    .business-action-btn {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 8px;
+    }
+
+    .business-action-btn:hover:not(:disabled) {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   EXTRA SMALL SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .business-table tbody {
+        padding: 10px;
+    }
+
+    .business-table tbody tr {
+        padding: 12px;
+    }
+
+    .business-table-actions {
+        gap: 7px;
+    }
+
+    .business-action-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .business-action-btn,
+    .business-table tbody tr {
+        transition: none;
+    }
+
+}

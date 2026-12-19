@@ -44,7 +44,10 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Find authenticated user
+    // ======================================
+    // FIND AUTHENTICATED USER
+    // ======================================
+
     const user = await User.findById(decoded.id)
       .select("-password");
 
@@ -78,17 +81,34 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Attach authenticated user
+    // ======================================
+    // ATTACH AUTHENTICATED USER
+    // ======================================
+
     req.user = {
+      _id: user._id,
       id: user._id,
+      name: user.name,
+      email: user.email,
       role: user.role,
+      isActive: user.isActive,
+      createdAt: user.createdAt,
     };
+
+    // Attach business owner information
+    if (user.role === "businessOwner") {
+      req.user.businessName = user.businessName;
+      req.user.businessType = user.businessType;
+    }
 
     next();
 
   } catch (error) {
 
-    // Expired token
+    // ======================================
+    // EXPIRED TOKEN
+    // ======================================
+
     if (error.name === "TokenExpiredError") {
       return res.status(401).json({
         success: false,
@@ -96,7 +116,10 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Invalid token
+    // ======================================
+    // INVALID TOKEN
+    // ======================================
+
     if (
       error.name === "JsonWebTokenError" ||
       error.name === "CastError" ||

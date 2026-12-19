@@ -1,12 +1,22 @@
+import { useEffect } from "react";
+
 import {
   ArrowUpRight,
   BadgeCheck,
-  Building2,
 } from "lucide-react";
+
 import { Link } from "react-router-dom";
 
 import Footer from "../Components/Footer.jsx";
+
+import BusinessOwnerOnly from
+  "../Components/BusinessOwnerOnly.jsx";
+
 import "../Styles/AboutUs.css";
+
+// ========================================
+// ABOUT GALLERY IMAGES
+// ========================================
 
 const galleryImages = [
   {
@@ -27,166 +37,236 @@ const galleryImages = [
   },
 ];
 
-const workAreas = [
+// ========================================
+// MISSION POINTS
+// ========================================
+
+const missionPoints = [
   {
     number: "01",
-    title: "Startup Discovery",
-    description:
-      "Find active startups, innovative businesses, and high-growth companies shaping India's next chapter.",
-    action: "Explore",
-    theme: "dark",
-    to: "/explore",
+    title: "Discover businesses",
   },
   {
     number: "02",
-    title: "Problem Solving",
-    description:
-      "Make meaningful connections between real business challenges and people building practical solutions.",
-    action: "View problems",
-    theme: "slate",
-    to: "/problems",
+    title: "Build valuable connections",
   },
   {
     number: "03",
-    title: "PR & Media Hub",
-    description:
-      "Share milestones, launches, and founder stories with the ecosystem that is ready to take notice.",
-    action: "Read PR hub",
-    theme: "orange",
-    to: "/pr-hub",
+    title: "Grow together across India",
   },
 ];
 
+// ========================================
+// ABOUT US PAGE
+// ========================================
+
 function AboutUs() {
+
+  // SCROLL TO TOP
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, []);
+
   return (
-    <main className="about-page" id="top">
-      <section className="about-hero" aria-labelledby="about-hero-title">
-        <div className="about-hero-overlay" />
+    <>
 
-        <div className="about-shell about-hero-content">
-          <div className="about-hero-copy">
-           
-              
-            
+      <main className="about-page" id="top">
 
-            <h1 id="about-hero-title">About Us</h1>
+        {/* ABOUT HERO BANNER */}
 
-            <p className="about-hero-description">
-              Connecting Bharat&apos;s startups, businesses &amp; innovators.
+        <section
+          className="about-hero"
+          aria-labelledby="about-hero-title"
+        >
+
+          <div
+            className="about-hero-overlay"
+            aria-hidden="true"
+          />
+
+          <div className="about-shell about-hero-content">
+
+            {/* HERO CONTENT */}
+
+            <div className="about-hero-copy">
+
+              <div className="about-kicker about-kicker-light">
+
+                <span className="about-kicker-dot" />
+
+                THE BIZZCONNECT ECOSYSTEM
+
+              </div>
+
+              <h1 id="about-hero-title">
+                About Us
+              </h1>
+
+              <p className="about-hero-description">
+
+                Connecting Bharat&apos;s startups,
+                businesses &amp; innovators.
+
+              </p>
+
+              {/* BUSINESS OWNERS ONLY */}
+
+              <BusinessOwnerOnly>
+
+                <Link
+                  className="about-button"
+                  to="/list-your-business"
+                >
+
+                  List Your Business
+
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden="true"
+                  />
+
+                </Link>
+
+              </BusinessOwnerOnly>
+
+            </div>
+
+            {/* ABOUT BADGE */}
+
+            <span
+              className="about-hero-badge"
+              aria-hidden="true"
+            >
+              ABOUT US
+            </span>
+
+            {/* HERO MISSION NOTE */}
+
+            <div className="about-hero-note">
+
+              <BadgeCheck
+                size={20}
+                aria-hidden="true"
+              />
+
+              <span>
+                Built for India&apos;s next
+                generation of businesses.
+              </span>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ABOUT INFORMATION */}
+
+        <section
+          className="about-shell about-mission"
+          aria-labelledby="mission-title"
+        >
+
+          {/* FOUR ALIGNED IMAGE CARDS */}
+
+          <div
+            className="about-collage"
+            aria-label="BizzConnect community"
+          >
+
+            {galleryImages.map((image) => (
+
+              <div
+                className="about-collage-item"
+                key={image.src}
+              >
+
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+              </div>
+
+            ))}
+
+            <span className="about-collage-badge">
+              DISCOVER / CONNECT / GROW
+            </span>
+
+          </div>
+
+          {/* ABOUT US INFORMATION */}
+
+          <div className="about-mission-copy">
+
+            <p className="about-kicker">
+              WHO WE ARE
             </p>
 
-            <Link className="about-button about-button-orange" to="/list-your-business">
-              List Your Business
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
+            <h2 id="mission-title">
 
-          <span className="about-hero-badge">ABOUT US</span>
+              Empowering India&apos;s Growing
+              Business Ecosystem.
 
-          <div className="about-hero-note" aria-label="BizzConnect mission">
-            <BadgeCheck size={18} aria-hidden="true" />
-            <span>Built for India&apos;s next generation of businesses</span>
-          </div>
-        </div>
-      </section>
+            </h2>
 
-      <section className="about-shell about-mission" aria-labelledby="mission-title">
-        <div className="about-collage" aria-label="BizzConnect community">
-          {galleryImages.map((image, index) => (
-            <div className={`about-collage-item about-collage-item-${index + 1}`} key={image.src}>
-              <img src={image.src} alt={image.alt} loading="lazy" />
-            </div>
-          ))}
+            <p className="about-mission-description">
 
-          <span className="about-collage-badge">DISCOVER / CONNECT / GROW</span>
-        </div>
+              BizzConnect brings emerging startups,
+              MSMEs and growing businesses across
+              India together on one platform.
 
-        <div className="about-mission-copy">
-          
-          <h2 id="mission-title">Empowering India&apos;s Growing Business Ecosystem</h2>
-
-          <p>
-            BizzConnect is the bridge between emerging startups, regional MSMEs,
-            and high-growth businesses across Bharat. We make it easier to find
-            the right company, partner, and opportunity.
-          </p>
-
-          <p>
-            From discovery to collaboration, we help businesses become visible,
-            credible, and connected to the people who can move them forward.
-          </p>
-
-          <div className="about-mission-points">
-            <div>
-              <strong>01</strong>
-              <span>Discover verified businesses</span>
-            </div>
-            <div>
-              <strong>02</strong>
-              <span>Build valuable connections</span>
-            </div>
-            <div>
-              <strong>03</strong>
-              <span>Grow together, across India</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="about-work" aria-labelledby="work-title">
-        <div className="about-shell">
-          <div className="about-section-heading">
-            <div>
-          
-              <h2 id="work-title">Make every connection count.</h2>
-            </div>
-            <p>
-              A focused ecosystem layer for founders, businesses, and people
-              looking for what&apos;s next.
             </p>
+
+            <p className="about-mission-description">
+
+              We help businesses gain visibility,
+              discover opportunities and build
+              meaningful connections that encourage
+              collaboration and growth.
+
+            </p>
+
+            {/* MISSION POINTS */}
+
+            <div className="about-mission-points">
+
+              {missionPoints.map((point) => (
+
+                <div
+                  className="about-mission-point"
+                  key={point.number}
+                >
+
+                  <strong>{point.number}</strong>
+
+                  <span>{point.title}</span>
+
+                </div>
+
+              ))}
+
+            </div>
+
           </div>
 
-          <div className="about-work-grid">
-            {workAreas.map((area) => {
-              return (
-                <article className={`about-work-card about-work-card-${area.theme}`} key={area.number}>
-                  <div className="about-work-card-content">
-                 
-                    <h3>{area.title}</h3>
-                    <p>{area.description}</p>
-                  </div>
+        </section>
 
-                  <Link className="about-work-link" to={area.to}>
-                    {area.action}
-                    <ArrowUpRight size={19} aria-hidden="true" />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+      </main>
 
-          <Link className="about-outline-button" to="/explore">
-            Explore all startups
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="about-cta" aria-labelledby="about-cta-title">
-        <div className="about-cta-pattern" />
-        <div className="about-shell about-cta-content">
-          <Building2 size={30} strokeWidth={1.5} aria-hidden="true" />
-          <h2 id="about-cta-title">Startups, MSMEs, innovators — discover &amp; grow together.</h2>
-          <p>Join the network helping India&apos;s business ecosystem move forward.</p>
-          <Link className="about-button about-button-orange" to="/list-your-business">
-            List Your Business
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      {/* GLOBAL FOOTER */}
 
       <Footer />
-    </main>
+
+    </>
   );
 }
 

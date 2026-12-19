@@ -1,6 +1,9 @@
 const mongoose = require("mongoose");
 
-// Optional HTTP or HTTPS URL validation
+// ==========================================
+// URL VALIDATION
+// ==========================================
+
 const isValidUrl = (value) => {
   if (!value) return true;
 
@@ -63,7 +66,10 @@ const verificationContactSchema = new mongoose.Schema(
 
 const businessSchema = new mongoose.Schema(
   {
-    // Business owner reference
+    // ======================================
+    // OWNER REFERENCE
+    // ======================================
+
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -120,7 +126,7 @@ const businessSchema = new mongoose.Schema(
     },
 
     // ======================================
-    // 2. VERIFICATION CONTACT (PRIVATE)
+    // 2. PRIVATE VERIFICATION CONTACT
     // ======================================
 
     verificationContact: {
@@ -130,7 +136,7 @@ const businessSchema = new mongoose.Schema(
     },
 
     // ======================================
-    // 3. LINKS AND REGISTRATION
+    // 3. LINKS AND LOGO
     // ======================================
 
     website: {
@@ -167,7 +173,39 @@ const businessSchema = new mongoose.Schema(
     },
 
     // ======================================
-    // SYSTEM MANAGED FIELDS
+    // 4. ADMIN APPROVAL SYSTEM
+    // ======================================
+
+    approvalStatus: {
+      type: String,
+      enum: [
+        "pending",
+        "approved",
+        "rejected",
+      ],
+      default: "pending",
+      required: true,
+    },
+
+    approvedBy: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    approvedAt: {
+      type: Date,
+      default: null,
+    },
+
+    rejectionReason: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    // ======================================
+    // 5. SYSTEM MANAGED FIELDS
     // ======================================
 
     views: {
@@ -178,7 +216,7 @@ const businessSchema = new mongoose.Schema(
 
     isActive: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   {
@@ -230,9 +268,18 @@ businessSchema.pre("validate", function () {
 // ==========================================
 
 businessSchema.index({ city: 1 });
+
 businessSchema.index({ businessType: 1 });
+
 businessSchema.index({ createdAt: -1 });
+
 businessSchema.index({ views: -1 });
+
+businessSchema.index({
+  approvalStatus: 1,
+  isActive: 1,
+  createdAt: -1,
+});
 
 // ==========================================
 // EXPORT MODEL

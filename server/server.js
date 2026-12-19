@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 
@@ -15,7 +16,7 @@ const connectDB = require("./config/db");
 
 const User = require("./models/User");
 const Business = require("./models/Business");
-
+const Enquiry = require("./models/Enquiry");
 
 // ==========================================
 // ROUTES
@@ -24,6 +25,8 @@ const Business = require("./models/Business");
 const authRoutes = require("./routes/authRoutes");
 const businessRoutes = require("./routes/businessRoutes");
 const problemRoutes = require("./routes/problemRoutes");
+const blogRoutes = require("./routes/blogRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
 // ==========================================
 // EXPRESS APPLICATION
@@ -72,12 +75,15 @@ const normalizedOrigins = allowedOrigins
 app.use(
   cors({
     origin: (origin, callback) => {
+
       // Allow Postman and server-to-server requests
+
       if (!origin) {
         return callback(null, true);
       }
 
       // Allow configured frontend websites
+
       if (normalizedOrigins.includes(origin)) {
         return callback(null, true);
       }
@@ -126,22 +132,30 @@ app.get("/", (req, res) => {
 // ==========================================
 
 app.use("/api", async (req, res, next) => {
+
   try {
+
     await connectDB();
 
     next();
 
   } catch (error) {
+
     console.error(
       "Database connection error:",
       error.name
     );
 
     return res.status(503).json({
+
       success: false,
+
       message: "Database connection unavailable",
+
     });
+
   }
+
 });
 
 // ==========================================
@@ -149,9 +163,11 @@ app.use("/api", async (req, res, next) => {
 // ==========================================
 
 app.use("/api", (req, res, next) => {
+
   res.setHeader("Cache-Control", "no-store");
 
   next();
+
 });
 
 // ==========================================
@@ -159,14 +175,21 @@ app.use("/api", (req, res, next) => {
 // ==========================================
 
 app.get("/api/health", (req, res) => {
+
   return res.status(200).json({
+
     success: true,
+
     message: "Bizzconnect API is healthy",
+
     database: "Connected",
+
     environment: isProduction
       ? "production"
       : "development",
+
   });
+
 });
 
 // ==========================================
@@ -181,7 +204,6 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/businesses", businessRoutes);
 
-
 // ==========================================
 // PROBLEM ROUTES
 // ==========================================
@@ -189,14 +211,31 @@ app.use("/api/businesses", businessRoutes);
 app.use("/api/problems", problemRoutes);
 
 // ==========================================
+// PUBLIC BLOG / PR HUB ROUTES
+// ==========================================
+
+app.use("/api/blogs", blogRoutes);
+
+// ==========================================
+// CONTACT US / ENQUIRY ROUTES
+// ==========================================
+
+app.use("/api/enquiries", enquiryRoutes);
+
+// ==========================================
 // API NOT FOUND
 // ==========================================
 
 app.use((req, res) => {
+
   return res.status(404).json({
+
     success: false,
+
     message: "Route not found",
+
   });
+
 });
 
 // ==========================================
@@ -204,21 +243,28 @@ app.use((req, res) => {
 // ==========================================
 
 app.use((error, req, res, next) => {
+
   console.error("Server Error:", error.name);
 
   if (res.headersSent) {
+
     return next(error);
+
   }
 
   const status = error.status || 500;
 
   return res.status(status).json({
+
     success: false,
+
     message:
       status >= 500
         ? "Internal server error"
         : error.message,
+
   });
+
 });
 
 // ==========================================
@@ -226,16 +272,22 @@ app.use((error, req, res, next) => {
 // ==========================================
 
 const startServer = async () => {
+
   try {
+
     // Connect MongoDB
+
     await connectDB();
 
     // Initialize models and indexes
+
     await User.init();
     await Business.init();
+    await Enquiry.init();
 
     await User.createIndexes();
     await Business.createIndexes();
+    await Enquiry.createIndexes();
 
     console.log(
       "User indexes initialized successfully!"
@@ -245,21 +297,34 @@ const startServer = async () => {
       "Business indexes initialized successfully!"
     );
 
+    console.log(
+      "Enquiry indexes initialized successfully!"
+    );
+
     // Start local Express server
+
     app.listen(PORT, () => {
+
       console.log(
         `Server running on port ${PORT}`
       );
+
     });
 
   } catch (error) {
+
     console.error(
+
       "Server startup failed:",
+
       error.message
+
     );
 
     process.exit(1);
+
   }
+
 };
 
 // ==========================================
@@ -267,9 +332,13 @@ const startServer = async () => {
 // ==========================================
 
 if (process.env.VERCEL !== "1") {
+
   if (require.main === module) {
+
     startServer();
+
   }
+
 }
 
 // ==========================================

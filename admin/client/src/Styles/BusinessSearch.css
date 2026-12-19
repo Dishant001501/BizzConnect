@@ -1,0 +1,109 @@
+/* ========================================
+   BUSINESS SEARCH
+======================================== */
+
+.business-search-container {
+    padding: 18px 25px;
+    background: #ffffff;
+    border-bottom: 1px solid #eceee7;
+}
+
+.business-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 380px;
+    height: 42px;
+
+    padding: 0 13px;
+
+    background: #f8f9f6;
+    border: 1px solid #e2e4dc;
+    border-radius: 8px;
+
+    color: #818477;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* SEARCH FOCUS */
+
+.business-search-box:focus-within {
+    border-color: #83b83d;
+    box-shadow: 0 0 0 3px rgba(131, 184, 61, 0.12);
+}
+
+.business-search-box > svg {
+    flex-shrink: 0;
+}
+
+/* SEARCH INPUT */
+
+.business-search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #171717;
+
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.business-search-box input::placeholder {
+    color: #919489;
+}
+
+.business-search-box input::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* CLEAR BUTTON */
+
+.business-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 5px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: transparent;
+    color: #77776f;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.business-search-clear:hover {
+    background: #e8ebdf;
+    color: #171717;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .business-search-container {
+        padding: 15px 18px;
+    }
+
+    .business-search-box {
+        max-width: 100%;
+    }
+
+}

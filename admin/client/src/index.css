@@ -1,0 +1,101 @@
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   GLOBAL THEME
+======================================== */
+
+:root {
+    --admin-dark: #171717;
+    --admin-paper: #f3f3f0;
+    --admin-white: #ffffff;
+    --admin-lime: #b7ff55;
+    --admin-green: #83b83d;
+    --admin-muted: #77776f;
+    --admin-border: #e2e4dc;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color-scheme: light;
+}
+
+/* ========================================
+   APPLICATION LAYOUT
+======================================== */
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background: var(--admin-paper);
+    color: var(--admin-dark);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+/* ========================================
+   GLOBAL ELEMENTS
+======================================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+}
+
+::selection {
+    background: #b7ff55;
+    color: #171717;
+}

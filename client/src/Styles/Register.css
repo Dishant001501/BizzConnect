@@ -1,0 +1,916 @@
+
+/* ==========================================
+   REGISTER PAGE - HORIZONTAL LAYOUT
+========================================== */
+
+.register-page {
+  --register-paper: #f3f3f0;
+  --register-dark: #171717;
+  --register-green: #b7ff55;
+  --register-accent: #83b83d;
+  --register-border: #deded9;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: calc(100vh - 62px);
+  min-height: calc(100svh - 62px);
+
+  padding: 26px 5%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: var(--register-paper);
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   REGISTER CONTAINER
+========================================== */
+
+.register-page .register-container {
+  width: 100%;
+  max-width: 1120px;
+
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: stretch;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e2dd;
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* ==========================================
+   LEFT SIDE BRAND PANEL
+========================================== */
+
+.register-page .register-brand-panel {
+  position: relative;
+
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: clamp(28px, 3.5vw, 46px);
+
+  display: flex;
+
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 36px;
+
+  background: #171717;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   BACKGROUND DECORATION
+========================================== */
+
+.register-page .register-panel-decoration {
+  position: absolute;
+
+  z-index: -1;
+
+  width: 380px;
+  height: 380px;
+
+  right: -210px;
+  bottom: -210px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(183, 255, 85, 0.15),
+      rgba(183, 255, 85, 0.015) 70%
+    );
+
+  border: 1px solid rgba(183, 255, 85, 0.12);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.register-page .register-panel-decoration::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -45px;
+
+  border: 1px solid rgba(183, 255, 85, 0.07);
+
+  border-radius: 50%;
+}
+
+.register-page .register-panel-decoration::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -90px;
+
+  border: 1px solid rgba(183, 255, 85, 0.04);
+
+  border-radius: 50%;
+}
+
+/* ==========================================
+   BRANDING
+========================================== */
+
+.register-page .register-brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  letter-spacing: 0.6px;
+}
+
+.register-page .register-brand svg {
+  width: 25px;
+  height: 25px;
+
+  color: var(--register-green);
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   BRAND CONTENT
+========================================== */
+
+.register-page .register-brand-content {
+  position: relative;
+
+  min-width: 0;
+}
+
+.register-page .register-brand-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 20px;
+
+  color: var(--register-green);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.6px;
+}
+
+/* ==========================================
+   GREEN EYEBROW DOT
+========================================== */
+
+.register-page .register-brand-dot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--register-green);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 4px rgba(183, 255, 85, 0.12);
+}
+
+/* ==========================================
+   BRAND HEADING
+========================================== */
+
+.register-page .register-brand-content h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(35px, 4vw, 52px);
+
+  font-weight: 900;
+
+  line-height: 1.06;
+
+  letter-spacing: -2.2px;
+
+  overflow-wrap: anywhere;
+}
+
+.register-page .register-brand-content h2 span {
+  color: var(--register-green);
+}
+
+/* ==========================================
+   BRAND DESCRIPTION
+========================================== */
+
+.register-page .register-brand-content > p {
+  max-width: 340px;
+
+  margin: 20px 0 0;
+
+  color: #bcbcb5;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.75;
+}
+
+/* ==========================================
+   BRAND BENEFITS
+========================================== */
+
+.register-page .register-benefits {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+  margin-top: 26px;
+  padding-top: 24px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.12);
+}
+
+.register-page .register-benefit {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #e0e0da;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+.register-page .register-benefit svg {
+  flex-shrink: 0;
+
+  color: var(--register-green);
+}
+
+/* ==========================================
+   BRAND PANEL BOTTOM
+========================================== */
+
+.register-page .register-panel-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-top: 20px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  color: #a0a09a;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+.register-page .register-panel-bottom svg {
+  color: var(--register-green);
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RIGHT SIDE REGISTRATION PANEL
+========================================== */
+
+.register-page .register-form-panel {
+  width: 100%;
+  min-width: 0;
+
+  padding: clamp(26px, 3vw, 38px);
+
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  background: #ffffff;
+}
+
+/* ==========================================
+   FORM HEADING
+========================================== */
+
+.register-page .register-heading {
+  margin-bottom: 18px;
+}
+
+.register-page .register-heading .auth-eyebrow {
+  margin-bottom: 7px;
+
+  color: #648d32;
+
+  font-size: 10px;
+
+  letter-spacing: 1.5px;
+}
+
+.register-page .register-heading h1 {
+  margin: 0 0 7px;
+
+  font-size: clamp(26px, 2.8vw, 34px);
+
+  font-weight: 850;
+
+  letter-spacing: -1.3px;
+
+  line-height: 1.15;
+}
+
+.register-page .register-heading p {
+  margin: 0;
+
+  color: #737373;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+/* ==========================================
+   REGISTER FORM - TWO COLUMN GRID
+
+   Normal User:
+   Name      | Email
+   Password  | Full width
+
+   Business Owner:
+   Name          | Email
+   Business Type | Business Name
+   Password      | Full width
+
+   Login form remains unaffected.
+========================================== */
+
+.register-page .auth-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 12px 14px;
+}
+
+/* ==========================================
+   FULL WIDTH FORM ELEMENTS
+========================================== */
+
+.register-page .auth-role-section,
+.register-page .auth-form .auth-error,
+.register-page .auth-form .auth-submit-btn,
+.register-page .auth-form .auth-switch {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================
+   PASSWORD FIELD - FULL WIDTH
+========================================== */
+
+.register-page .auth-form
+.auth-field:has(input[name="password"]) {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.register-page .auth-field {
+  min-width: 0;
+
+  gap: 6px;
+}
+
+.register-page .auth-field label,
+.register-page .auth-role-section > label {
+  font-size: 12px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+}
+
+/* ==========================================
+   INPUT WRAPPERS
+========================================== */
+
+.register-page .auth-input-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 43px;
+
+  padding: 0 11px;
+
+  border-radius: 7px;
+}
+
+.register-page .auth-input-wrapper input {
+  min-width: 0;
+
+  padding: 10px 0;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.register-page .auth-input-wrapper select {
+  min-width: 0;
+  min-height: 41px;
+
+  font-size: 13px;
+}
+
+/* ==========================================
+   ROLE SELECTION
+========================================== */
+
+.register-page .auth-role-section {
+  gap: 7px;
+
+  margin-bottom: 2px;
+}
+
+.register-page .auth-role-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+/* ==========================================
+   COMPACT ROLE CARDS
+========================================== */
+
+.register-page .auth-role-card {
+  min-height: 73px;
+
+  padding: 10px 8px;
+
+  gap: 4px;
+
+  border-radius: 8px;
+}
+
+.register-page .auth-role-card > svg {
+  width: 21px;
+  height: 21px;
+}
+
+.register-page .auth-role-card strong {
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.register-page .auth-role-card span {
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+.register-page .auth-role-card.active {
+  background: #eaf5d9;
+
+  color: #385b14;
+
+  border-color: #87b942;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.register-page .auth-submit-btn {
+  width: 100%;
+
+  min-height: 44px;
+
+  margin-top: 3px;
+
+  padding: 11px 15px;
+
+  background: var(--register-green);
+
+  color: var(--register-dark);
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  font-weight: 800;
+}
+
+.register-page
+.auth-submit-btn:hover:not(:disabled) {
+  background: #a8eb4b;
+}
+
+/* ==========================================
+   SIGN IN LINK
+========================================== */
+
+.register-page .auth-switch {
+  margin: 0;
+
+  padding: 2px 0;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ==========================================
+   GOOGLE AUTHENTICATION
+========================================== */
+
+.register-page .register-google-section {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   ERROR STATE
+========================================== */
+
+.register-page .auth-error {
+  width: 100%;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+
+  .register-page {
+    padding: 24px 4%;
+  }
+
+  .register-page .register-container {
+    max-width: 1050px;
+  }
+
+  .register-page .register-brand-panel {
+    padding: 32px;
+  }
+
+  .register-page .register-brand-content h2 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+
+  .register-page .register-form-panel {
+    padding: 28px;
+  }
+
+}
+
+/* ==========================================
+   SHORT DESKTOP SCREEN
+
+   Compact spacing without clipping
+   registration form content.
+========================================== */
+
+@media (min-width: 901px)
+       and (max-height: 850px) {
+
+  .register-page {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .register-page .register-brand-panel {
+    padding: 28px 34px;
+
+    gap: 24px;
+  }
+
+  .register-page .register-form-panel {
+    padding: 23px 30px;
+  }
+
+  .register-page .register-heading {
+    margin-bottom: 14px;
+  }
+
+  .register-page .auth-form {
+    gap: 10px 12px;
+  }
+
+  .register-page .auth-role-card {
+    min-height: 68px;
+
+    padding: 8px;
+  }
+
+  .register-page .register-benefits {
+    margin-top: 20px;
+    padding-top: 20px;
+
+    gap: 12px;
+  }
+
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .register-page .register-container {
+    grid-template-columns:
+      minmax(0, 0.8fr)
+      minmax(0, 1.2fr);
+  }
+
+  .register-page .register-brand-panel {
+    padding: 26px;
+  }
+
+  .register-page .register-form-panel {
+    padding: 25px;
+  }
+
+  .register-page .register-brand-content h2 {
+    font-size: 36px;
+
+    letter-spacing: -1.6px;
+  }
+
+  .register-page .register-brand-content > p {
+    font-size: 13px;
+  }
+
+}
+
+/* ==========================================
+   TABLET / SMALL LAPTOP
+========================================== */
+
+@media (max-width: 900px) {
+
+  .register-page {
+    align-items: flex-start;
+
+    padding: 25px 5% 35px;
+  }
+
+  .register-page .register-container {
+    max-width: 680px;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    border-radius: 15px;
+  }
+
+  .register-page .register-brand-panel {
+    padding: 26px 30px;
+
+    gap: 24px;
+  }
+
+  .register-page .register-brand-content h2 {
+    font-size: 36px;
+
+    line-height: 1.12;
+  }
+
+  .register-page
+  .register-brand-content h2 br {
+    display: none;
+  }
+
+  .register-page .register-brand-content > p {
+    max-width: 500px;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+  }
+
+  .register-page .register-brand-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .register-page .register-benefits,
+  .register-page .register-panel-bottom {
+    display: none;
+  }
+
+  .register-page .register-form-panel {
+    padding: 30px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .register-page {
+    padding: 20px 16px 32px;
+  }
+
+  .register-page .register-container {
+    max-width: 480px;
+  }
+
+  .register-page .register-brand-panel {
+    padding: 24px;
+
+    gap: 20px;
+  }
+
+  .register-page .register-brand-content h2 {
+    font-size: clamp(28px, 7vw, 36px);
+
+    letter-spacing: -1.2px;
+  }
+
+  .register-page .register-brand {
+    font-size: 12px;
+  }
+
+  .register-page .register-brand svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .register-page .register-form-panel {
+    padding: 24px;
+  }
+
+  .register-page .register-heading h1 {
+    font-size: 27px;
+  }
+
+  .register-page .auth-form {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .register-page .auth-field {
+    grid-column: 1 / -1;
+  }
+
+  .register-page .auth-input-wrapper {
+    min-height: 46px;
+  }
+
+  .register-page .auth-input-wrapper input,
+  .register-page .auth-input-wrapper select {
+    font-size: 16px;
+  }
+
+  .register-page .auth-role-card {
+    min-height: 80px;
+  }
+
+  .register-page .auth-submit-btn {
+    min-height: 46px;
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .register-page {
+    padding: 16px 12px 25px;
+  }
+
+  .register-page .register-brand-panel {
+    padding: 20px;
+  }
+
+  .register-page .register-form-panel {
+    padding: 20px;
+  }
+
+  .register-page .register-heading h1 {
+    font-size: 24px;
+  }
+
+  .register-page .auth-role-options {
+    gap: 7px;
+  }
+
+  .register-page .auth-role-card {
+    padding: 9px 5px;
+  }
+
+  .register-page .auth-role-card strong {
+    font-size: 11px;
+  }
+
+  .register-page .auth-role-card span {
+    font-size: 9px;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .register-page .register-container {
+    animation: none;
+  }
+
+  .register-page *,
+  .register-page *::before,
+  .register-page *::after {
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .register-page
+  .auth-submit-btn:hover:not(:disabled),
+
+  .register-page
+  .auth-role-card:hover:not(:disabled) {
+    transform: none;
+  }
+
+}

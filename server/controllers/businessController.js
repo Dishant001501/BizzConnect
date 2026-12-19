@@ -14,6 +14,10 @@ const editableFields = [
   "phone",
 ];
 
+// ==========================================
+// PUBLIC BUSINESS FIELDS
+// ==========================================
+
 const publicFields = [
   "_id",
   "businessName",
@@ -30,6 +34,18 @@ const publicFields = [
 ];
 
 // ==========================================
+// PUBLIC BUSINESS VISIBILITY RULE
+// ==========================================
+
+// A business must be approved AND active
+// before appearing anywhere publicly.
+
+const publicBusinessFilter = {
+  approvalStatus: "approved",
+  isActive: true,
+};
+
+// ==========================================
 // HELPER FUNCTIONS
 // ==========================================
 
@@ -40,7 +56,10 @@ class RequestError extends Error {
   }
 }
 
-// Handle controller errors
+// ==========================================
+// HANDLE CONTROLLER ERRORS
+// ==========================================
+
 const handleError = (res, error) => {
   if (error instanceof RequestError) {
     return res.status(400).json({
@@ -50,6 +69,7 @@ const handleError = (res, error) => {
   }
 
   // Duplicate business listing
+
   if (error.code === 11000) {
     return res.status(409).json({
       success: false,
@@ -58,6 +78,7 @@ const handleError = (res, error) => {
   }
 
   // Schema validation errors
+
   if (error.name === "ValidationError") {
     const errors = Object.values(error.errors).map(
       (item) => item.message
@@ -70,6 +91,7 @@ const handleError = (res, error) => {
   }
 
   // Invalid MongoDB data
+
   if (error.name === "CastError") {
     return res.status(400).json({
       success: false,
@@ -77,7 +99,10 @@ const handleError = (res, error) => {
     });
   }
 
-  console.error("Business Controller Error:", error.name);
+  console.error(
+    "Business Controller Error:",
+    error.name
+  );
 
   return res.status(500).json({
     success: false,
@@ -85,7 +110,10 @@ const handleError = (res, error) => {
   });
 };
 
-// Validate and extract allowed fields
+// ==========================================
+// VALIDATE ALLOWED BUSINESS FIELDS
+// ==========================================
+
 const getBusinessData = (body) => {
   if (
     !body ||
@@ -116,7 +144,10 @@ const getBusinessData = (body) => {
   return data;
 };
 
-// Escape special characters in search queries
+// ==========================================
+// ESCAPE SEARCH REGEX
+// ==========================================
+
 const escapeRegex = (value) => {
   return value.replace(
     /[.*+?^${}()|[\]\\]/g,
@@ -124,7 +155,10 @@ const escapeRegex = (value) => {
   );
 };
 
-// Validate search and filter parameters
+// ==========================================
+// VALIDATE SEARCH AND FILTER PARAMETERS
+// ==========================================
+
 const getQueryText = (value, field) => {
   if (value === undefined) return "";
 
@@ -140,9 +174,13 @@ const getQueryText = (value, field) => {
   return value.trim();
 };
 
-// Return public business information only
+// ==========================================
+// FORMAT PUBLIC BUSINESS
+// ==========================================
+
 const formatPublicBusiness = (business) => {
   const data = business.toObject();
+
   const result = {};
 
   for (const field of publicFields) {
@@ -152,14 +190,28 @@ const formatPublicBusiness = (business) => {
   return result;
 };
 
-// Return private information to the listing owner only
+// ==========================================
+// FORMAT OWNER BUSINESS
+// ==========================================
+
+// Only the authenticated business owner
+// receives private contact and approval details.
+
 const formatOwnerBusiness = (business) => {
   const data = business.toObject();
 
   return {
     ...formatPublicBusiness(business),
+
     verificationContact: data.verificationContact,
+
+    approvalStatus: data.approvalStatus,
+
     isActive: data.isActive,
+
+    approvedAt: data.approvedAt || null,
+
+    rejectionReason: data.rejectionReason || "",
   };
 };
 
@@ -170,7 +222,9 @@ const formatOwnerBusiness = (business) => {
 
 const createBusiness = async (req, res) => {
   try {
-    // Only business owners can list a business
+
+    // Only business owners can create listings
+
     if (req.user?.role !== "businessOwner") {
       return res.status(403).json({
         success: false,
@@ -178,7 +232,8 @@ const createBusiness = async (req, res) => {
       });
     }
 
-    // Check existing business
+    // Check whether owner already has a business
+
     const existingBusiness = await Business.findOne({
       owner: req.user._id,
     });
@@ -190,7 +245,8 @@ const createBusiness = async (req, res) => {
       });
     }
 
-    // Check registration details
+    // Check owner registration details
+
     if (
       !req.user.name ||
       !req.user.email ||
@@ -205,17 +261,26 @@ const createBusiness = async (req, res) => {
 
     const data = getBusinessData(req.body);
 
-    // Create business using authenticated owner details
+    // ======================================
+    // CREATE BUSINESS WITH PENDING STATUS
+    // ======================================
+
     const business = await Business.create({
+
       owner: req.user._id,
 
       // Business identity
+
       businessName: req.user.businessName,
+
       businessType: req.user.businessType,
+
       city: data.city,
+
       shortDescription: data.shortDescription,
 
-      // Private verification details
+      // Private verification contact
+
       verificationContact: {
         fullName: req.user.name,
         phone: data.phone,
@@ -223,28 +288,52 @@ const createBusiness = async (req, res) => {
       },
 
       // Optional links and logo
+
       website: data.website || "",
+
       instagramHandle: data.instagramHandle || "",
+
       logo: data.logo || "",
+
+      // ====================================
+      // ADMIN APPROVAL REQUIRED
+      // ====================================
+
+      approvalStatus: "pending",
+
+      isActive: false,
+
+      approvedBy: "",
+
+      approvedAt: null,
+
+      rejectionReason: "",
+
+      views: 0,
     });
 
     return res.status(201).json({
       success: true,
-      message: "Business listed successfully",
+
+      message:
+        "Business submitted successfully. Pending admin approval.",
+
       business: formatOwnerBusiness(business),
     });
+
   } catch (error) {
     return handleError(res, error);
   }
 };
 
 // ==========================================
-// 2. GET ALL BUSINESSES
+// 2. GET ALL PUBLIC BUSINESSES
 // GET /api/businesses
 // ==========================================
 
 const getAllBusinesses = async (req, res) => {
   try {
+
     const {
       search,
       city,
@@ -254,7 +343,10 @@ const getAllBusinesses = async (req, res) => {
       limit = "6",
     } = req.query;
 
-    // Validate pagination parameters
+    // ======================================
+    // VALIDATE PAGINATION
+    // ======================================
+
     if (
       typeof page !== "string" ||
       typeof limit !== "string" ||
@@ -267,6 +359,7 @@ const getAllBusinesses = async (req, res) => {
     }
 
     const pageNumber = Number(page);
+
     const pageSize = Number(limit);
 
     if (
@@ -282,15 +375,25 @@ const getAllBusinesses = async (req, res) => {
 
     const skip = (pageNumber - 1) * pageSize;
 
-    // Only display active businesses
+    // ======================================
+    // ONLY APPROVED AND ACTIVE BUSINESSES
+    // ======================================
+
     const filter = {
-      isActive: true,
+      ...publicBusinessFilter,
     };
 
-    // Search businesses
-    const searchText = getQueryText(search, "search");
+    // ======================================
+    // SEARCH BUSINESSES
+    // ======================================
+
+    const searchText = getQueryText(
+      search,
+      "search"
+    );
 
     if (searchText) {
+
       const searchRegex = new RegExp(
         escapeRegex(searchText),
         "i"
@@ -304,7 +407,10 @@ const getAllBusinesses = async (req, res) => {
       ];
     }
 
-    // Filter by city
+    // ======================================
+    // FILTER BY CITY
+    // ======================================
+
     const cityText = getQueryText(city, "city");
 
     if (
@@ -319,7 +425,10 @@ const getAllBusinesses = async (req, res) => {
       );
     }
 
-    // Filter by business type
+    // ======================================
+    // FILTER BY BUSINESS TYPE
+    // ======================================
+
     const typeText = getQueryText(
       businessType,
       "businessType"
@@ -337,8 +446,12 @@ const getAllBusinesses = async (req, res) => {
       );
     }
 
-    // Sorting options
+    // ======================================
+    // SORTING OPTIONS
+    // ======================================
+
     const sortOptions = {
+
       trending: {
         views: -1,
         createdAt: -1,
@@ -366,12 +479,18 @@ const getAllBusinesses = async (req, res) => {
       "trending";
 
     if (!Object.hasOwn(sortOptions, sortKey)) {
-      throw new RequestError("Invalid sorting option");
+      throw new RequestError(
+        "Invalid sorting option"
+      );
     }
 
-    // Fetch businesses and count
+    // ======================================
+    // FETCH APPROVED PUBLIC BUSINESSES
+    // ======================================
+
     const [businesses, totalBusinesses] =
       await Promise.all([
+
         Business.find(filter)
           .select(publicFields.join(" "))
           .sort(sortOptions[sortKey])
@@ -380,6 +499,7 @@ const getAllBusinesses = async (req, res) => {
           .lean(),
 
         Business.countDocuments(filter),
+
       ]);
 
     const totalPages = Math.ceil(
@@ -388,18 +508,26 @@ const getAllBusinesses = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+
       message: "Businesses fetched successfully",
+
       businesses,
 
       pagination: {
         currentPage: pageNumber,
+
         totalPages,
+
         totalBusinesses,
+
         limit: pageSize,
+
         hasNextPage: pageNumber < totalPages,
+
         hasPreviousPage: pageNumber > 1,
       },
     });
+
   } catch (error) {
     return handleError(res, error);
   }
@@ -412,6 +540,7 @@ const getAllBusinesses = async (req, res) => {
 
 const getMyBusiness = async (req, res) => {
   try {
+
     if (req.user?.role !== "businessOwner") {
       return res.status(403).json({
         success: false,
@@ -419,7 +548,9 @@ const getMyBusiness = async (req, res) => {
       });
     }
 
-    // Include private data for the owner
+    // Owner can view their business regardless
+    // of approval or active status.
+
     const business = await Business.findOne({
       owner: req.user._id,
     }).select("+verificationContact");
@@ -433,24 +564,29 @@ const getMyBusiness = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+
       message: "Your business fetched successfully",
+
       business: formatOwnerBusiness(business),
     });
+
   } catch (error) {
     return handleError(res, error);
   }
 };
 
 // ==========================================
-// 4. GET BUSINESS BY ID
+// 4. GET PUBLIC BUSINESS BY ID
 // GET /api/businesses/:id
 // ==========================================
 
 const getBusinessById = async (req, res) => {
   try {
+
     const { id } = req.params;
 
     // Validate MongoDB ID
+
     if (!mongoose.isObjectIdOrHexString(id)) {
       return res.status(400).json({
         success: false,
@@ -458,11 +594,15 @@ const getBusinessById = async (req, res) => {
       });
     }
 
-    // Fetch business and increase views
+    // ======================================
+    // ONLY APPROVED AND ACTIVE PROFILES
+    // ======================================
+
     const business = await Business.findOneAndUpdate(
       {
         _id: id,
-        isActive: true,
+
+        ...publicBusinessFilter,
       },
       {
         $inc: {
@@ -471,6 +611,7 @@ const getBusinessById = async (req, res) => {
       },
       {
         returnDocument: "after",
+
         timestamps: false,
       }
     )
@@ -484,13 +625,18 @@ const getBusinessById = async (req, res) => {
       });
     }
 
-    // Find similar businesses based on business type
+    // ======================================
+    // FIND APPROVED SIMILAR BUSINESSES
+    // ======================================
+
     const similarBusinesses = await Business.find({
       _id: {
         $ne: business._id,
       },
+
       businessType: business.businessType,
-      isActive: true,
+
+      ...publicBusinessFilter,
     })
       .select(publicFields.join(" "))
       .sort({
@@ -503,22 +649,27 @@ const getBusinessById = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+
       message: "Business details fetched successfully",
+
       business,
+
       similarBusinesses,
     });
+
   } catch (error) {
     return handleError(res, error);
   }
 };
 
 // ==========================================
-// 5. UPDATE BUSINESS
+// 5. UPDATE OWN BUSINESS
 // PUT /api/businesses/:id
 // ==========================================
 
 const updateBusiness = async (req, res) => {
   try {
+
     if (req.user?.role !== "businessOwner") {
       return res.status(403).json({
         success: false,
@@ -535,9 +686,11 @@ const updateBusiness = async (req, res) => {
       });
     }
 
-    // Find only the authenticated owner's business
+    // Find only the logged-in owner's business
+
     const business = await Business.findOne({
       _id: id,
+
       owner: req.user._id,
     }).select("+verificationContact +owner");
 
@@ -557,40 +710,56 @@ const updateBusiness = async (req, res) => {
       });
     }
 
-    // Update allowed fields only
+    // ======================================
+    // UPDATE ALLOWED FIELDS ONLY
+    // ======================================
+
+    // Owners cannot change approvalStatus,
+    // isActive or other admin-managed fields.
+
     for (const field of editableFields) {
+
       if (!Object.hasOwn(data, field)) continue;
 
       if (field === "phone") {
+
         business.set(
           "verificationContact.phone",
           data.phone
         );
+
       } else {
+
         business.set(field, data[field]);
+
       }
     }
 
-    // Schema validation runs before saving
+    // Run schema validation before saving
+
     await business.save();
 
     return res.status(200).json({
       success: true,
+
       message: "Business updated successfully",
+
       business: formatOwnerBusiness(business),
     });
+
   } catch (error) {
     return handleError(res, error);
   }
 };
 
 // ==========================================
-// 6. DELETE BUSINESS
+// 6. DELETE OWN BUSINESS
 // DELETE /api/businesses/:id
 // ==========================================
 
 const deleteBusiness = async (req, res) => {
   try {
+
     if (req.user?.role !== "businessOwner") {
       return res.status(403).json({
         success: false,
@@ -608,8 +777,10 @@ const deleteBusiness = async (req, res) => {
     }
 
     // Delete only the owner's own business
+
     const business = await Business.findOneAndDelete({
       _id: id,
+
       owner: req.user._id,
     });
 
@@ -622,8 +793,10 @@ const deleteBusiness = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+
       message: "Business deleted successfully",
     });
+
   } catch (error) {
     return handleError(res, error);
   }

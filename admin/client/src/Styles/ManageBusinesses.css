@@ -1,0 +1,343 @@
+/* ========================================
+   MANAGE BUSINESSES PAGE
+======================================== */
+
+.manage-businesses-page {
+    width: 100%;
+    min-width: 0;
+    color: #171717;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.business-management-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.business-page-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #73766b;
+    margin-bottom: 10px;
+}
+
+.business-management-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+
+.business-management-header p {
+    font-size: 13px;
+    color: #77776f;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ========================================
+   REFRESH BUTTON
+======================================== */
+
+.business-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: 1px solid #e0e3d9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #171717;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.business-refresh-btn:hover:not(:disabled) {
+    background: #b7ff55;
+    border-color: #b7ff55;
+}
+
+.business-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   SUMMARY CARDS
+======================================== */
+
+.business-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.business-summary-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e4dc;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.business-summary-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaffcf;
+    color: #476b21;
+    border-radius: 10px;
+}
+
+.business-summary-card p {
+    font-size: 12px;
+    font-weight: 600;
+    color: #77776f;
+    margin: 0 0 6px;
+}
+
+.business-summary-card h2 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 0 0 5px;
+}
+
+.business-summary-card span {
+    font-size: 11px;
+    color: #8b8e83;
+    line-height: 1.5;
+}
+
+/* ========================================
+   BUSINESS LIST
+======================================== */
+
+.business-list-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e4dc;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.business-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #eceee7;
+}
+
+.business-list-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin: 0 0 5px;
+}
+
+.business-list-header p {
+    font-size: 12px;
+    color: #818477;
+    margin: 0;
+}
+
+.business-count-badge {
+    padding: 6px 10px;
+    background: #f3f5ef;
+    color: #62675a;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* ========================================
+   LOADING, EMPTY AND ERROR STATES
+======================================== */
+
+.business-state-container {
+    min-height: 320px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.business-state-container h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.business-state-container p {
+    max-width: 350px;
+    font-size: 13px;
+    color: #818477;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.business-empty-icon,
+.business-error-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    margin-bottom: 5px;
+}
+
+.business-empty-icon {
+    background: #eff5e7;
+    color: #789650;
+}
+
+.business-error-icon {
+    background: #fff0f0;
+    color: #dc2626;
+}
+
+/* ========================================
+   TEMPORARY BUSINESS PREVIEW
+======================================== */
+
+.business-preview-list {
+    padding: 0 25px;
+}
+
+.business-preview-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eceee7;
+}
+
+.business-preview-item:last-child {
+    border-bottom: none;
+}
+
+.business-preview-item h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.business-preview-item p {
+    font-size: 12px;
+    color: #77776f;
+    margin: 0;
+}
+
+.business-preview-item > span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.business-spin {
+    animation: businessSpin 0.8s linear infinite;
+}
+
+@keyframes businessSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .business-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .business-management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .business-management-header h1 {
+        font-size: 25px;
+    }
+
+    .business-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .business-list-header {
+        padding: 18px;
+    }
+
+    .business-list-header p {
+        font-size: 11px;
+    }
+
+    .business-preview-list {
+        padding: 0 18px;
+    }
+
+    .business-state-container {
+        min-height: 280px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .business-spin {
+        animation: none;
+    }
+
+    .business-refresh-btn {
+        transition: none;
+    }
+
+}

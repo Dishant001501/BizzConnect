@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 
 import {
@@ -10,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 
-import "../Styles/Problems.css";
+import useAutoRefresh from "../Hooks/useAutoRefresh.js";
 import { useAuth } from "../Context/AuthContext";
 import Footer from "../Components/Footer.jsx";
 
@@ -24,7 +25,21 @@ import {
   createProblem,
 } from "../Services/problemService";
 
-// TOP PROBLEM CARD THEMES
+import "../Styles/Problems.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const AUTO_REFRESH_INTERVAL = 5000;
+const PROBLEMS_PER_PAGE = 8;
+
+const PROBLEM_EVENTS_URL = `${
+  (
+    import.meta.env.VITE_PROBLEM_API_URL ||
+    "http://localhost:5000/api/problems"
+  ).replace(/\/+$/, "")
+}/events`;
 
 const topProblemThemes = [
   "lime",
@@ -38,8 +53,6 @@ const topProblemThemes = [
   "dark",
   "lime",
 ];
-
-// BACKEND CATEGORY LABELS
 
 const topCategoryLabels = {
   "B2B Services": "B2B",
@@ -61,11 +74,10 @@ const categories = [
   "Other Sectors",
 ];
 
-const PROBLEMS_PER_PAGE = 8;
+// ========================================
+// TOP PROBLEM CARD
+// ========================================
 
-// ========================================
-// TOP PROBLEM CARD WITH FLIPPING MODAL
-// ========================================
 function TopProblemCard({ problem }) {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
@@ -87,7 +99,8 @@ function TopProblemCard({ problem }) {
   const handleBackdropClick = (event) => {
     if (event.target !== event.currentTarget) return;
 
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect =
+      event.currentTarget.getBoundingClientRect();
 
     if (
       event.clientX < rect.left ||
@@ -101,9 +114,6 @@ function TopProblemCard({ problem }) {
 
   return (
     <article className={`problem-card ${problem.theme}`}>
-
-      {/* ORIGINAL CARD HEADER */}
-
       <div className="problem-card-top">
         <span className="problem-category">
           {problem.category}
@@ -117,19 +127,14 @@ function TopProblemCard({ problem }) {
         </span>
       </div>
 
-      {/* ORIGINAL CARD CONTENT */}
-
       <div className="problem-card-content">
         <span className="problem-index">
-          #{problem.number} / STARTUP OPPORTUNITY
+          #{problem.number} / PROBLEM STATEMENT
         </span>
 
         <h2>{problem.title}</h2>
-
         <p>{problem.description}</p>
       </div>
-
-      {/* CLICKABLE CARD */}
 
       <button
         ref={triggerRef}
@@ -153,13 +158,7 @@ function TopProblemCard({ problem }) {
           })
         }
       >
-
-        {/* 3D FLIPPING CONTAINER */}
-
         <div className="problem-popup-flip">
-
-          {/* BACK SIDE OF CARD */}
-
           <div
             className="problem-popup-back"
             aria-hidden="true"
@@ -167,12 +166,7 @@ function TopProblemCard({ problem }) {
             <span>{problem.number}</span>
           </div>
 
-          {/* FRONT SIDE OF CARD */}
-
           <div className="problem-popup-card">
-
-            {/* CLOSE BUTTON */}
-
             <button
               type="button"
               className="problem-popup-close"
@@ -182,8 +176,6 @@ function TopProblemCard({ problem }) {
               <X size={20} />
             </button>
 
-            {/* BACKGROUND NUMBER */}
-
             <span
               className="problem-popup-number"
               aria-hidden="true"
@@ -191,20 +183,15 @@ function TopProblemCard({ problem }) {
               {problem.number}
             </span>
 
-            {/* CATEGORY */}
-
             <div className="problem-popup-header">
               <span className="problem-popup-category">
                 {problem.category}
               </span>
             </div>
 
-            {/* EXISTING PROBLEM INFORMATION */}
-
             <div className="problem-popup-content">
-
               <span className="problem-popup-index">
-                #{problem.number} / STARTUP OPPORTUNITY
+                #{problem.number} / PROBLEM STATEMENT
               </span>
 
               <h2 id={titleId}>
@@ -217,15 +204,10 @@ function TopProblemCard({ problem }) {
               />
 
               <p>{problem.description}</p>
-
             </div>
-
           </div>
-
         </div>
-
       </dialog>
-
     </article>
   );
 }
@@ -245,7 +227,6 @@ function ProblemFilters({
 }) {
   return (
     <aside className="filter-category">
-
       <div className="filter-heading">
         <h4>FILTER BY CATEGORY</h4>
 
@@ -261,7 +242,6 @@ function ProblemFilters({
       </div>
 
       <div className="filter-options">
-
         {categories.map((category, index) => {
           const count = categoryCounts[category] ?? 0;
 
@@ -278,8 +258,12 @@ function ProblemFilters({
               <input
                 type="checkbox"
                 id={`problem-category-${index}`}
-                checked={selectedCategories.includes(category)}
-                onChange={() => onCategoryChange(category)}
+                checked={selectedCategories.includes(
+                  category
+                )}
+                onChange={() =>
+                  onCategoryChange(category)
+                }
               />
 
               <span className="filter-label">
@@ -291,11 +275,9 @@ function ProblemFilters({
                   ? "[--]"
                   : `[${String(count).padStart(2, "0")}]`}
               </span>
-
             </label>
           );
         })}
-
       </div>
 
       {countsError && (
@@ -314,13 +296,12 @@ function ProblemFilters({
           </button>
         </div>
       )}
-
     </aside>
   );
 }
 
 // ========================================
-// PROBLEM LIST CARD COMPONENT
+// PROBLEM LIST CARD
 // ========================================
 
 function ProblemListCard({
@@ -353,9 +334,7 @@ function ProblemListCard({
       }`}
       onClick={handleCardClick}
     >
-
       <div className="problem-list-row">
-
         <span className="list-problem-number">
           {String(index).padStart(2, "0")}
         </span>
@@ -364,7 +343,6 @@ function ProblemListCard({
           <h3>{problem.title}</h3>
 
           <div className="problem-meta">
-
             <span className="list-category">
               {problem.category}
             </span>
@@ -374,12 +352,10 @@ function ProblemListCard({
             <span>
               {problem.region || "Not Specified"}
             </span>
-
           </div>
         </div>
 
         <div className="problem-list-actions">
-
           <button
             type="button"
             className={`problem-like-btn ${
@@ -412,9 +388,7 @@ function ProblemListCard({
               fill={liked ? "currentColor" : "none"}
             />
 
-            <span>
-              {problem.likesCount ?? 0}
-            </span>
+            <span>{problem.likesCount ?? 0}</span>
           </button>
 
           <button
@@ -438,9 +412,7 @@ function ProblemListCard({
               <Plus size={17} />
             )}
           </button>
-
         </div>
-
       </div>
 
       <div
@@ -451,18 +423,12 @@ function ProblemListCard({
         aria-hidden={!expanded}
       >
         <div className="problem-expand-inner">
-
           <div className="problem-expanded-content">
-
             <span>ABOUT THIS PROBLEM</span>
-
             <p>{problem.description}</p>
-
           </div>
-
         </div>
       </div>
-
     </article>
   );
 }
@@ -489,7 +455,10 @@ function ProblemsPagination({
 
   const pageNumbers = Array.from(
     {
-      length: Math.max(0, lastPage - firstPage + 1),
+      length: Math.max(
+        0,
+        lastPage - firstPage + 1
+      ),
     },
     (_, index) => firstPage + index
   );
@@ -498,17 +467,17 @@ function ProblemsPagination({
 
   return (
     <div className="problems-pagination">
-
       <span className="pagination-info">
         PAGE {String(currentPage).padStart(2, "0")} OF{" "}
         {String(totalPages).padStart(2, "0")}
       </span>
 
       <div className="pagination-buttons">
-
         <button
           type="button"
-          onClick={() => onPageChange(currentPage - 1)}
+          onClick={() =>
+            onPageChange(currentPage - 1)
+          }
           disabled={currentPage <= 1 || loading}
           aria-label="Previous page"
         >
@@ -520,7 +489,9 @@ function ProblemsPagination({
           <button
             type="button"
             key={page}
-            className={currentPage === page ? "active" : ""}
+            className={
+              currentPage === page ? "active" : ""
+            }
             onClick={() => onPageChange(page)}
             disabled={loading}
             aria-current={
@@ -533,16 +504,18 @@ function ProblemsPagination({
 
         <button
           type="button"
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={currentPage >= totalPages || loading}
+          onClick={() =>
+            onPageChange(currentPage + 1)
+          }
+          disabled={
+            currentPage >= totalPages || loading
+          }
           aria-label="Next page"
         >
           NEXT
           <ChevronRight size={14} />
         </button>
-
       </div>
-
     </div>
   );
 }
@@ -569,10 +542,14 @@ function SubmitProblemForm({
 
     if (submitDisabled) return;
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(
+      event.currentTarget
+    );
 
     const title = formData.get("title").trim();
-    const description = formData.get("description").trim();
+    const description = formData
+      .get("description")
+      .trim();
     const category = formData.get("category");
     const region = formData.get("region").trim();
 
@@ -580,6 +557,7 @@ function SubmitProblemForm({
       setError(
         "Please enter a title, category and description."
       );
+
       return;
     }
 
@@ -595,9 +573,7 @@ function SubmitProblemForm({
 
   return (
     <div className="submit-problem-form">
-
       <div className="submit-form-heading">
-
         <div>
           <h2>Submit a Problem</h2>
 
@@ -616,13 +592,10 @@ function SubmitProblemForm({
         >
           <X size={21} />
         </button>
-
       </div>
 
       <form onSubmit={handleSubmit}>
-
         <div className="problem-form-field">
-
           <label htmlFor="new-problem-title">
             Problem Title
           </label>
@@ -636,13 +609,10 @@ function SubmitProblemForm({
             disabled={submitting}
             required
           />
-
         </div>
 
         <div className="problem-form-grid">
-
           <div className="problem-form-field">
-
             <label htmlFor="new-problem-category">
               Category
             </label>
@@ -659,16 +629,17 @@ function SubmitProblemForm({
               </option>
 
               {categories.map((category) => (
-                <option key={category} value={category}>
+                <option
+                  key={category}
+                  value={category}
+                >
                   {category}
                 </option>
               ))}
             </select>
-
           </div>
 
           <div className="problem-form-field">
-
             <label htmlFor="new-problem-region">
               Region
             </label>
@@ -681,13 +652,10 @@ function SubmitProblemForm({
               maxLength={100}
               disabled={submitting}
             />
-
           </div>
-
         </div>
 
         <div className="problem-form-field">
-
           <label htmlFor="new-problem-description">
             Problem Description
           </label>
@@ -701,30 +669,46 @@ function SubmitProblemForm({
             disabled={submitting}
             required
           />
-
         </div>
 
         {error && (
-          <p className="problem-form-error" role="alert">
+          <p
+            className="problem-form-error"
+            role="alert"
+          >
             {error}
           </p>
         )}
 
         {submissionError && (
-          <p className="problem-form-error" role="alert">
+          <p
+            className="problem-form-error"
+            role="alert"
+          >
             {submissionError}
           </p>
         )}
 
         {authLoading ? (
-          <p className="pagination-info" role="status">
+          <p
+            className="pagination-info"
+            role="status"
+          >
             Checking your login session...
           </p>
         ) : !canSubmit && (
-          <p className="problem-form-error" role="status">
+          <p
+            className="problem-form-error"
+            role="status"
+          >
             Please sign in to submit a problem.
           </p>
         )}
+
+        <p className="pagination-info">
+          Your problem will appear publicly after
+          admin approval.
+        </p>
 
         <button
           type="submit"
@@ -734,13 +718,11 @@ function SubmitProblemForm({
         >
           {submitting
             ? "Submitting..."
-            : "Submit Problem"}
+            : "Submit for Approval"}
 
           <ArrowUpRight size={17} />
         </button>
-
       </form>
-
     </div>
   );
 }
@@ -754,63 +736,123 @@ function ProblemsContent({
   authLoading,
   isAuthenticated,
 }) {
+  // TOP PROBLEMS STATES
 
-  // TOP 10 PROBLEMS STATES
+  const [topProblems, setTopProblems] =
+    useState([]);
 
-  const [topProblems, setTopProblems] = useState([]);
-  const [topLoading, setTopLoading] = useState(true);
-  const [topError, setTopError] = useState("");
-  const [topRetry, setTopRetry] = useState(0);
+  const [topLoading, setTopLoading] =
+    useState(true);
+
+  const [topError, setTopError] =
+    useState("");
+
+  const [topRetry, setTopRetry] =
+    useState(0);
 
   // ALL PROBLEMS STATES
 
-  const [allProblems, setAllProblems] = useState([]);
-  const [totalPages, setTotalPages] = useState(0);
-  const [listLoading, setListLoading] = useState(true);
-  const [listError, setListError] = useState("");
-  const [listRetry, setListRetry] = useState(0);
+  const [allProblems, setAllProblems] =
+    useState([]);
 
-  // CATEGORY COUNT STATES
+  const [totalPages, setTotalPages] =
+    useState(0);
 
-  const [categoryCounts, setCategoryCounts] = useState({});
-  const [totalProblems, setTotalProblems] = useState(0);
-  const [countsLoading, setCountsLoading] = useState(true);
-  const [countsError, setCountsError] = useState("");
-  const [countsRetry, setCountsRetry] = useState(0);
+  const [listLoading, setListLoading] =
+    useState(true);
+
+  const [listError, setListError] =
+    useState("");
+
+  const [listRetry, setListRetry] =
+    useState(0);
+
+  // CATEGORY STATES
+
+  const [categoryCounts, setCategoryCounts] =
+    useState({});
+
+  const [totalProblems, setTotalProblems] =
+    useState(0);
+
+  const [countsLoading, setCountsLoading] =
+    useState(true);
+
+  const [countsError, setCountsError] =
+    useState("");
+
+  const [countsRetry, setCountsRetry] =
+    useState(0);
 
   // PERSONALIZED LIKES STATES
 
-  const [likedProblems, setLikedProblems] = useState({});
-  const [likesLoading, setLikesLoading] = useState(true);
-  const [likesError, setLikesError] = useState("");
-  const [likeActionError, setLikeActionError] = useState("");
-  const [likesRetry, setLikesRetry] = useState(0);
-  const [pendingLikeId, setPendingLikeId] = useState(null);
+  const [likedProblems, setLikedProblems] =
+    useState({});
 
-  const likeLock = useRef(false);
-  const mountedRef = useRef(false);
+  const [likesLoading, setLikesLoading] =
+    useState(true);
 
-  // FILTERING AND PAGINATION
+  const [likesError, setLikesError] =
+    useState("");
+
+  const [likeActionError, setLikeActionError] =
+    useState("");
+
+  const [likesRetry, setLikesRetry] =
+    useState(0);
+
+  const [pendingLikeId, setPendingLikeId] =
+    useState(null);
+
+  // FILTER AND PAGINATION STATES
 
   const [selectedCategories, setSelectedCategories] =
     useState([]);
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] =
+    useState(1);
 
   // UI STATES
 
-  const [expandedProblem, setExpandedProblem] = useState(null);
-  const [showSubmitForm, setShowSubmitForm] = useState(false);
+  const [expandedProblem, setExpandedProblem] =
+    useState(null);
+
+  const [showSubmitForm, setShowSubmitForm] =
+    useState(false);
 
   // SUBMISSION STATES
 
-  const [submitting, setSubmitting] = useState(false);
-  const [submissionError, setSubmissionError] = useState("");
-  const [submissionSuccess, setSubmissionSuccess] = useState("");
+  const [submitting, setSubmitting] =
+    useState(false);
 
+  const [submissionError, setSubmissionError] =
+    useState("");
+
+  const [submissionSuccess, setSubmissionSuccess] =
+    useState("");
+
+  // ========================================
+  // REQUEST AND REAL-TIME REFERENCES
+  // ========================================
+
+  const likeLock = useRef(false);
   const submitLock = useRef(false);
+  const mountedRef = useRef(false);
 
+  const mutationVersion = useRef(0);
+
+  const refreshTop = useRef(null);
+  const refreshList = useRef(null);
+  const refreshCounts = useRef(null);
+  const refreshLikes = useRef(null);
+
+  // Shared refresh scheduler for SSE and polling.
+
+  const queueRefreshRef = useRef(null);
+
+  // ========================================
   // COMPONENT LIFECYCLE
+  // ========================================
 
   useEffect(() => {
     mountedRef.current = true;
@@ -826,13 +868,35 @@ function ProblemsContent({
 
   useEffect(() => {
     let active = true;
+    let running = false;
 
-    const fetchTopProblems = async () => {
-      try {
+    const fetchTop = async (silent = false) => {
+      if (!active) return;
+
+      if (
+        running ||
+        (silent &&
+          (likeLock.current || submitLock.current))
+      ) {
+        return false;
+      }
+
+      running = true;
+
+      const version = mutationVersion.current;
+
+      const isCurrent = () =>
+        active && version === mutationVersion.current;
+
+      if (!silent) {
         setTopLoading(true);
         setTopError("");
+      }
 
+      try {
         const data = await getTopProblems();
+
+        if (!isCurrent()) return;
 
         const formattedProblems = data.problems.map(
           (problem, index) => ({
@@ -842,39 +906,46 @@ function ProblemsContent({
               topCategoryLabels[problem.category] ||
               problem.category,
 
-            number: String(problem.rank).padStart(2, "0"),
+            number: String(
+              problem.rank || index + 1
+            ).padStart(2, "0"),
 
             title: problem.title,
-
             description: problem.description,
-
             likesCount: problem.likesCount ?? 0,
-
             theme: topProblemThemes[index] || "white",
           })
         );
 
-        if (active) {
-          setTopProblems(formattedProblems);
-        }
+        setTopProblems(formattedProblems);
+        setTopError("");
+
       } catch (error) {
-        if (active) {
+        if (isCurrent() && !silent) {
           setTopError(
-            error.message || "Failed to fetch top problems"
+            error.message ||
+            "Failed to fetch top problems"
           );
         }
+
       } finally {
-        if (active) {
+        running = false;
+
+        if (active && !silent) {
           setTopLoading(false);
         }
       }
     };
 
-    fetchTopProblems();
+    refreshTop.current = () => fetchTop(true);
+
+    fetchTop();
 
     return () => {
       active = false;
+      refreshTop.current = null;
     };
+
   }, [topRetry]);
 
   // ========================================
@@ -883,17 +954,55 @@ function ProblemsContent({
 
   useEffect(() => {
     let active = true;
+    let running = false;
 
-    const fetchAllProblems = async () => {
-      try {
+    const fetchList = async (silent = false) => {
+      if (!active) return;
+
+      if (
+        running ||
+        (silent &&
+          (likeLock.current || submitLock.current))
+      ) {
+        return false;
+      }
+
+      running = true;
+
+      const version = mutationVersion.current;
+
+      const isCurrent = () =>
+        active && version === mutationVersion.current;
+
+      if (!silent) {
         setListLoading(true);
         setListError("");
+      }
 
+      try {
         const data = await getAllProblems(
           currentPage,
           PROBLEMS_PER_PAGE,
           selectedCategories
         );
+
+        if (!isCurrent()) return;
+
+        const lastPage = Math.max(
+          1,
+          data.totalPages
+        );
+
+        // Handle deleted or deactivated problems.
+
+        if (currentPage > lastPage) {
+          setAllProblems([]);
+          setTotalPages(data.totalPages);
+          setListLoading(true);
+          setCurrentPage(lastPage);
+
+          return;
+        }
 
         const formattedProblems = data.problems.map(
           (problem) => ({
@@ -907,43 +1016,49 @@ function ProblemsContent({
           })
         );
 
-        if (!active) return;
-
-        const lastAvailablePage = Math.max(
-          1,
-          data.totalPages
-        );
-
-        if (currentPage > lastAvailablePage) {
-          setAllProblems([]);
-          setTotalPages(data.totalPages);
-          setCurrentPage(lastAvailablePage);
-          return;
-        }
-
         setAllProblems(formattedProblems);
         setTotalPages(data.totalPages);
 
+        // Close expanded cards that are no longer public.
+
+        setExpandedProblem((previous) =>
+          formattedProblems.some(
+            (problem) => problem.id === previous
+          )
+            ? previous
+            : null
+        );
+
+        setListError("");
+
       } catch (error) {
-        if (active) {
+        if (isCurrent() && !silent) {
           setListError(
-            error.message || "Failed to fetch problems"
+            error.message ||
+            "Failed to fetch problems"
           );
 
           setAllProblems([]);
         }
+
       } finally {
-        if (active) {
+        running = false;
+
+        if (active && !silent) {
           setListLoading(false);
         }
       }
     };
 
-    fetchAllProblems();
+    refreshList.current = () => fetchList(true);
+
+    fetchList();
 
     return () => {
       active = false;
+      refreshList.current = null;
     };
+
   }, [
     currentPage,
     selectedCategories,
@@ -956,90 +1071,140 @@ function ProblemsContent({
 
   useEffect(() => {
     let active = true;
+    let running = false;
 
-    const fetchCategoryCounts = async () => {
-      try {
+    const fetchCounts = async (silent = false) => {
+      if (!active) return;
+
+      if (running) return false;
+
+      running = true;
+
+      if (!silent) {
         setCountsLoading(true);
         setCountsError("");
+      }
 
+      try {
         const data = await getCategoryCounts();
 
-        if (active) {
-          setCategoryCounts(data.categoryCounts);
-          setTotalProblems(data.totalProblems);
-        }
+        if (!active) return;
+
+        setCategoryCounts(data.categoryCounts);
+        setTotalProblems(data.totalProblems);
+        setCountsError("");
+
       } catch (error) {
-        if (active) {
+        if (active && !silent) {
           setCountsError(
-            error.message || "Failed to fetch category counts"
+            error.message ||
+            "Failed to fetch category counts"
           );
         }
+
       } finally {
-        if (active) {
+        running = false;
+
+        if (active && !silent) {
           setCountsLoading(false);
         }
       }
     };
 
-    fetchCategoryCounts();
+    refreshCounts.current = () => fetchCounts(true);
+
+    fetchCounts();
 
     return () => {
       active = false;
+      refreshCounts.current = null;
     };
+
   }, [countsRetry]);
 
   // ========================================
-  // FETCH USER'S LIKED PROBLEMS
+  // FETCH CURRENT USER'S LIKED PROBLEMS
   // ========================================
 
   useEffect(() => {
-    let active = true;
-
     if (authLoading) return;
 
     if (!isAuthenticated || !token) {
       setLikedProblems({});
       setLikesLoading(false);
       setLikesError("");
+
       return;
     }
 
-    const fetchMyLikedProblems = async () => {
-      try {
+    let active = true;
+    let running = false;
+
+    const fetchLikes = async (silent = false) => {
+      if (!active) return;
+
+      if (
+        running ||
+        (silent &&
+          (likeLock.current || submitLock.current))
+      ) {
+        return false;
+      }
+
+      running = true;
+
+      const version = mutationVersion.current;
+
+      const isCurrent = () =>
+        active && version === mutationVersion.current;
+
+      if (!silent) {
         setLikesLoading(true);
         setLikesError("");
+      }
 
+      try {
         const data = await getMyLikedProblems(token);
 
-        const formattedLikes = {};
+        if (!isCurrent()) return;
 
-        data.likedProblemIds.forEach((problemId) => {
-          formattedLikes[problemId] = true;
-        });
+        const nextLikedProblems = Object.fromEntries(
+          data.likedProblemIds.map(
+            (id) => [id, true]
+          )
+        );
 
-        if (active) {
-          setLikedProblems(formattedLikes);
-        }
+        setLikedProblems(nextLikedProblems);
+        setLikesError("");
+
       } catch (error) {
-        if (active) {
+        if (isCurrent() && !silent) {
           setLikedProblems({});
 
           setLikesError(
-            error.message || "Failed to load your liked problems"
+            error.message ||
+            "Failed to load your liked problems"
           );
         }
+
       } finally {
-        if (active) {
+        running = false;
+
+        if (active && !silent) {
           setLikesLoading(false);
         }
       }
     };
 
-    fetchMyLikedProblems();
+    refreshLikes.current = () => fetchLikes(true);
+
+    fetchLikes();
 
     return () => {
       active = false;
+      refreshLikes.current = null;
     };
+
   }, [
     token,
     authLoading,
@@ -1048,13 +1213,245 @@ function ProblemsContent({
   ]);
 
   // ========================================
-  // FILTER HANDLERS
+  // REAL-TIME PROBLEM SYNCHRONIZATION
+  // SERVER-SENT EVENTS + REFRESH QUEUE
+  // ========================================
+
+  useEffect(() => {
+    let active = true;
+
+    let refreshing = false;
+    let pending = false;
+
+    let refreshTimer = null;
+    let eventSource = null;
+
+    let connectionInterrupted = false;
+
+    // ======================================
+    // SCHEDULE REFRESH
+    // ======================================
+
+    function scheduleRefresh(delay = 0) {
+      if (!active) return;
+
+      pending = true;
+
+      // Combine repeated events into one refresh.
+
+      if (
+        refreshing ||
+        refreshTimer !== null
+      ) {
+        return;
+      }
+
+      refreshTimer = setTimeout(() => {
+        refreshTimer = null;
+
+        refreshProblems();
+
+      }, delay);
+    }
+
+    // ======================================
+    // FETCH UPDATED PROBLEM DATA
+    // ======================================
+
+    async function refreshProblems() {
+      if (
+        !active ||
+        refreshing ||
+        !pending
+      ) {
+        return;
+      }
+
+      // Avoid interfering with user actions.
+
+      if (
+        likeLock.current ||
+        submitLock.current
+      ) {
+        scheduleRefresh(150);
+
+        return;
+      }
+
+      refreshing = true;
+
+      pending = false;
+
+      try {
+        const results = await Promise.all([
+          refreshTop.current?.(),
+          refreshList.current?.(),
+          refreshCounts.current?.(),
+          refreshLikes.current?.(),
+        ]);
+
+        // Retry if a request was already running.
+
+        if (results.includes(false)) {
+          pending = true;
+        }
+
+      } catch (error) {
+        console.error(
+          "Real-time problem refresh failed:",
+          error.message
+        );
+
+      } finally {
+        refreshing = false;
+
+        // Process any events received during refresh.
+
+        if (active && pending) {
+          scheduleRefresh(150);
+        }
+      }
+    }
+
+    // Share the scheduler with the polling fallback.
+
+    queueRefreshRef.current = scheduleRefresh;
+
+    // ======================================
+    // HANDLE DATABASE CHANGE EVENT
+    // ======================================
+
+    const handleProblemUpdate = () => {
+      if (!active) return;
+
+      scheduleRefresh();
+    };
+
+    // ======================================
+    // CONNECT TO SERVER-SENT EVENTS
+    // ======================================
+
+    if (typeof EventSource !== "undefined") {
+      try {
+        eventSource = new EventSource(
+          PROBLEM_EVENTS_URL
+        );
+
+        // Connection established or reconnected.
+
+        eventSource.onopen = () => {
+          if (!active) return;
+
+          connectionInterrupted = false;
+
+          console.log(
+            "Problems real-time connection established"
+          );
+
+          // Synchronize missed changes.
+
+          scheduleRefresh();
+        };
+
+        // Listen for MongoDB change events.
+
+        eventSource.addEventListener(
+          "problems-changed",
+          handleProblemUpdate
+        );
+
+        // Automatically reconnect on interruption.
+
+        eventSource.onerror = () => {
+          if (!active) return;
+
+          if (!connectionInterrupted) {
+            console.warn(
+              "Problems real-time connection interrupted. Polling fallback remains active."
+            );
+          }
+
+          connectionInterrupted = true;
+        };
+
+      } catch (error) {
+        console.warn(
+          "Unable to initialize real-time connection:",
+          error.message
+        );
+      }
+
+    } else {
+      console.warn(
+        "EventSource is unavailable. Using automatic polling."
+      );
+    }
+
+    // ======================================
+    // CLEANUP
+    // ======================================
+
+    return () => {
+      active = false;
+
+      pending = false;
+
+      queueRefreshRef.current = null;
+
+      if (refreshTimer !== null) {
+        clearTimeout(refreshTimer);
+      }
+
+      if (eventSource) {
+        eventSource.removeEventListener(
+          "problems-changed",
+          handleProblemUpdate
+        );
+
+        eventSource.onopen = null;
+        eventSource.onerror = null;
+
+        eventSource.close();
+      }
+    };
+
+  }, []);
+
+  // ========================================
+  // AUTOMATIC REFRESH FALLBACK
+  // ========================================
+
+  useAutoRefresh(
+    () => {
+      if (
+        likeLock.current ||
+        submitLock.current
+      ) {
+        return;
+      }
+
+      // Use the same queue as SSE.
+
+      queueRefreshRef.current?.();
+    },
+
+    AUTO_REFRESH_INTERVAL,
+
+    !authLoading &&
+      !submitting &&
+      pendingLikeId === null
+  );
+
+  // ========================================
+  // CATEGORY FILTER HANDLERS
   // ========================================
 
   const handleCategoryChange = (category) => {
     setSelectedCategories((previous) =>
       previous.includes(category)
-        ? previous.filter((item) => item !== category)
+        ? previous.filter(
+            (item) => item !== category
+          )
         : [...previous, category]
     );
 
@@ -1064,13 +1461,22 @@ function ProblemsContent({
   };
 
   const handleClearFilters = () => {
+    if (
+      selectedCategories.length === 0 &&
+      currentPage === 1
+    ) {
+      return;
+    }
+
     setListLoading(true);
     setSelectedCategories([]);
     setCurrentPage(1);
     setExpandedProblem(null);
   };
 
-  // PAGINATION
+  // ========================================
+  // PAGINATION HANDLER
+  // ========================================
 
   const startIndex =
     (currentPage - 1) * PROBLEMS_PER_PAGE;
@@ -1090,22 +1496,32 @@ function ProblemsContent({
     setExpandedProblem(null);
   };
 
+  // ========================================
   // EXPAND / COLLAPSE PROBLEM
+  // ========================================
 
   const handleExpand = (problemId) => {
     setExpandedProblem((previous) =>
-      previous === problemId ? null : problemId
+      previous === problemId
+        ? null
+        : problemId
     );
   };
 
-  // REFRESH PERSONALIZED LIKES
+  // ========================================
+  // RETRY PERSONALIZED LIKES
+  // ========================================
 
   const handleRetryLikes = () => {
     if (likeLock.current) return;
 
     setLikesLoading(true);
+
     setLikesError("");
-    setLikesRetry((previous) => previous + 1);
+
+    setLikesRetry(
+      (previous) => previous + 1
+    );
   };
 
   // ========================================
@@ -1121,14 +1537,22 @@ function ProblemsContent({
       setLikeActionError(
         "Please sign in to like a problem."
       );
+
       return;
     }
 
-    if (likesLoading || likesError) return;
-
-    if (likeLock.current) return;
+    if (
+      likesLoading ||
+      likesError ||
+      likeLock.current ||
+      submitLock.current
+    ) {
+      return;
+    }
 
     likeLock.current = true;
+
+    mutationVersion.current += 1;
 
     setPendingLikeId(problemId);
 
@@ -1140,24 +1564,38 @@ function ProblemsContent({
       let data;
 
       if (alreadyLiked) {
-        data = await unlikeProblem(problemId, token);
+        data = await unlikeProblem(
+          problemId,
+          token
+        );
+
       } else {
-        data = await likeProblem(problemId, token);
+        data = await likeProblem(
+          problemId,
+          token
+        );
       }
 
       if (!mountedRef.current) return;
 
+      // Update personalized heart status immediately.
+
       setLikedProblems((previous) => {
-        const updatedLikes = { ...previous };
+        const updatedLikes = {
+          ...previous,
+        };
 
         if (data.isLiked) {
           updatedLikes[problemId] = true;
+
         } else {
           delete updatedLikes[problemId];
         }
 
         return updatedLikes;
       });
+
+      // Immediately update like count.
 
       setAllProblems((previous) =>
         previous.map((problem) =>
@@ -1170,28 +1608,44 @@ function ProblemsContent({
         )
       );
 
-      setTopRetry((previous) => previous + 1);
-      setListRetry((previous) => previous + 1);
+      setTopProblems((previous) =>
+        previous.map((problem) =>
+          problem.id === problemId
+            ? {
+                ...problem,
+                likesCount: data.likesCount,
+              }
+            : problem
+        )
+      );
 
     } catch (error) {
       if (!mountedRef.current) return;
 
       setLikeActionError(
         error.message ||
-          "Unable to update like. Please try again."
+        "Unable to update like. Please try again."
       );
+
+      // Synchronize likes after a failed action.
 
       setLikesLoading(true);
 
-      setLikesRetry((previous) => previous + 1);
-      setListRetry((previous) => previous + 1);
-      setTopRetry((previous) => previous + 1);
+      setLikesRetry(
+        (previous) => previous + 1
+      );
 
     } finally {
+      mutationVersion.current += 1;
+
       likeLock.current = false;
 
       if (mountedRef.current) {
         setPendingLikeId(null);
+
+        // Silent refresh without loading flicker.
+
+        queueRefreshRef.current?.();
       }
     }
   };
@@ -1206,70 +1660,97 @@ function ProblemsContent({
     setSubmissionError("");
     setSubmissionSuccess("");
 
-    setShowSubmitForm((previous) => !previous);
+    setShowSubmitForm(
+      (previous) => !previous
+    );
   };
 
   const handleCloseSubmitForm = () => {
     if (submitLock.current) return;
 
     setSubmissionError("");
+
     setShowSubmitForm(false);
   };
 
   // ========================================
-  // SUBMIT PROBLEM API
+  // SUBMIT PROBLEM FOR ADMIN APPROVAL
   // ========================================
 
-  const handleSubmitProblem = async (problemData) => {
-    if (submitLock.current || authLoading) return;
+  const handleSubmitProblem = async (
+    problemData
+  ) => {
+    if (
+      submitLock.current ||
+      likeLock.current ||
+      authLoading
+    ) {
+      return;
+    }
 
     if (!isAuthenticated || !token) {
       setSubmissionError(
         "Please sign in to submit a problem."
       );
+
       return;
     }
 
     submitLock.current = true;
 
+    mutationVersion.current += 1;
+
     setSubmitting(true);
+
     setSubmissionError("");
     setSubmissionSuccess("");
 
     try {
-      await createProblem(problemData, token);
+      const response = await createProblem(
+        problemData,
+        token
+      );
 
       if (!mountedRef.current) return;
 
+      if (!response.success) {
+        throw new Error(
+          response.message ||
+          "Unable to submit problem"
+        );
+      }
+
+      // Close form after successful submission.
+
       setShowSubmitForm(false);
 
+      // Show submission confirmation.
+
       setSubmissionSuccess(
-        "Problem submitted successfully!"
+        "Problem submitted successfully for admin approval. Once approved, your problem will appear automatically."
       );
 
-      handleClearFilters();
+      // Return to the first page and clear filters.
 
-      setTopRetry((previous) => previous + 1);
-      setListRetry((previous) => previous + 1);
-      setCountsRetry((previous) => previous + 1);
+      handleClearFilters();
 
     } catch (error) {
       if (!mountedRef.current) return;
 
       setSubmissionError(
         error.message ||
-          "Unable to submit problem. Please try again."
+        "Unable to submit problem. Please try again."
       );
 
-      setTopRetry((previous) => previous + 1);
-      setListRetry((previous) => previous + 1);
-      setCountsRetry((previous) => previous + 1);
-
     } finally {
+      mutationVersion.current += 1;
+
       submitLock.current = false;
 
       if (mountedRef.current) {
         setSubmitting(false);
+
+        queueRefreshRef.current?.();
       }
     }
   };
@@ -1280,13 +1761,11 @@ function ProblemsContent({
 
   return (
     <main className="problems-page">
-
       <section className="problems-container">
 
         {/* TOP 10 PROBLEMS HEADING */}
 
         <div className="problems-heading">
-
           <div>
             <h1>
               TOP 10 <span>PROBLEMS</span>
@@ -1298,39 +1777,27 @@ function ProblemsContent({
               opportunities to build something meaningful.
             </p>
           </div>
-
-          <div className="problems-count">
-
-            <strong>
-              {topLoading || topError
-                ? "--"
-                : topProblems.length}
-            </strong>
-
-            <span>OPPORTUNITIES</span>
-
-          </div>
-
         </div>
 
         {/* TOP 10 BENTO GRID */}
 
         {topLoading ? (
-
-          <div className="no-problems" role="status">
-
+          <div
+            className="no-problems"
+            role="status"
+          >
             <h3>Loading top problems...</h3>
 
             <p>
               Please wait while we fetch opportunities.
             </p>
-
           </div>
 
         ) : topError ? (
-
-          <div className="no-problems" role="alert">
-
+          <div
+            className="no-problems"
+            role="alert"
+          >
             <h3>Unable to load top problems.</h3>
 
             <p>{topError}</p>
@@ -1338,47 +1805,39 @@ function ProblemsContent({
             <button
               type="button"
               onClick={() =>
-                setTopRetry((previous) => previous + 1)
+                setTopRetry(
+                  (previous) => previous + 1
+                )
               }
             >
               Retry
             </button>
-
           </div>
 
         ) : topProblems.length === 0 ? (
-
           <div className="no-problems">
-
             <h3>No problems available yet.</h3>
 
-            <p>New opportunities will appear here.</p>
-
+            <p>
+              Approved opportunities will appear here.
+            </p>
           </div>
 
         ) : (
-
           <div className="problems-grid">
-
             {topProblems.map((problem) => (
               <TopProblemCard
                 key={problem.id}
                 problem={problem}
               />
             ))}
-
           </div>
-
         )}
 
-        {/* ========================================
-            ALL PROBLEMS SECTION
-        ======================================== */}
+        {/* ALL PROBLEMS SECTION */}
 
         <section className="all-problems-section">
-
           <div className="all-problems">
-
             <h2>ALL PROBLEMS</h2>
 
             <button
@@ -1397,22 +1856,59 @@ function ProblemsContent({
               {showSubmitForm
                 ? "Close Form"
                 : "Submit a Problem"}
-
             </button>
-
           </div>
 
+          {/* SUBMISSION CONFIRMATION */}
+
           {submissionSuccess && (
-            <p
+            <div
               role="status"
-              className="pagination-info"
               style={{
-                color: "#527d23",
-                marginBottom: 16,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "15px",
+                padding: "18px 20px",
+                marginBottom: "20px",
+                background: "#edf9db",
+                color: "#476b21",
+                border: "1px solid #c9e5a5",
+                borderRadius: "10px",
               }}
             >
-              {submissionSuccess}
-            </p>
+              <div>
+                <strong>
+                  Submission Received
+                </strong>
+
+                <p
+                  style={{
+                    marginTop: "5px",
+                    fontSize: "13px",
+                    lineHeight: "1.6",
+                  }}
+                >
+                  {submissionSuccess}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setSubmissionSuccess("")
+                }
+                aria-label="Dismiss confirmation"
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
           )}
 
           {/* SUBMIT PROBLEM FORM */}
@@ -1439,19 +1935,24 @@ function ProblemsContent({
               countsLoading={countsLoading}
               countsError={countsError}
               onRetry={() =>
-                setCountsRetry((previous) => previous + 1)
+                setCountsRetry(
+                  (previous) => previous + 1
+                )
               }
               selectedCategories={selectedCategories}
               onCategoryChange={handleCategoryChange}
               onClearFilters={handleClearFilters}
             />
 
-            {/* RIGHT SIDE PROBLEMS LIST */}
+            {/* RIGHT SIDE PROBLEM LIST */}
 
             <div className="list-problem">
 
               {isAuthenticated && likesLoading && (
-                <p className="pagination-info" role="status">
+                <p
+                  className="pagination-info"
+                  role="status"
+                >
                   Loading your liked problems...
                 </p>
               )}
@@ -1483,7 +1984,9 @@ function ProblemsContent({
                   <button
                     type="button"
                     className="clear-filters"
-                    onClick={() => setLikeActionError("")}
+                    onClick={() =>
+                      setLikeActionError("")
+                    }
                   >
                     Dismiss
                   </button>
@@ -1493,19 +1996,22 @@ function ProblemsContent({
               <div className="problem-list-items">
 
                 {listLoading ? (
-
-                  <div className="no-problems" role="status">
-
+                  <div
+                    className="no-problems"
+                    role="status"
+                  >
                     <h3>Loading problems...</h3>
 
-                    <p>Fetching real-world challenges.</p>
-
+                    <p>
+                      Fetching real-world challenges.
+                    </p>
                   </div>
 
                 ) : listError ? (
-
-                  <div className="no-problems" role="alert">
-
+                  <div
+                    className="no-problems"
+                    role="alert"
+                  >
                     <h3>Unable to load problems.</h3>
 
                     <p>{listError}</p>
@@ -1513,58 +2019,65 @@ function ProblemsContent({
                     <button
                       type="button"
                       onClick={() =>
-                        setListRetry((previous) => previous + 1)
+                        setListRetry(
+                          (previous) => previous + 1
+                        )
                       }
                     >
                       Retry
                     </button>
-
                   </div>
 
                 ) : allProblems.length > 0 ? (
-
-                  allProblems.map((problem, index) => (
-                    <ProblemListCard
-                      key={problem.id}
-                      problem={problem}
-                      index={startIndex + index + 1}
-                      liked={
-                        isAuthenticated &&
-                        Boolean(likedProblems[problem.id])
-                      }
-                      expanded={
-                        expandedProblem === problem.id
-                      }
-                      onLike={() => handleLike(problem.id)}
-                      onExpand={() => handleExpand(problem.id)}
-                      isAuthenticated={isAuthenticated}
-                      likePending={
-                        pendingLikeId === problem.id
-                      }
-                      likeDisabled={
-                        authLoading ||
-                        pendingLikeId !== null ||
-                        (
+                  allProblems.map(
+                    (problem, index) => (
+                      <ProblemListCard
+                        key={problem.id}
+                        problem={problem}
+                        index={startIndex + index + 1}
+                        liked={
                           isAuthenticated &&
-                          (
-                            likesLoading ||
-                            Boolean(likesError)
+                          Boolean(
+                            likedProblems[problem.id]
                           )
-                        )
-                      }
-                    />
-                  ))
+                        }
+                        expanded={
+                          expandedProblem === problem.id
+                        }
+                        onLike={() =>
+                          handleLike(problem.id)
+                        }
+                        onExpand={() =>
+                          handleExpand(problem.id)
+                        }
+                        isAuthenticated={isAuthenticated}
+                        likePending={
+                          pendingLikeId === problem.id
+                        }
+                        likeDisabled={
+                          authLoading ||
+                          submitting ||
+                          pendingLikeId !== null ||
+                          (
+                            isAuthenticated &&
+                            (
+                              likesLoading ||
+                              Boolean(likesError)
+                            )
+                          )
+                        }
+                      />
+                    )
+                  )
 
                 ) : (
-
                   <div className="no-problems">
-
                     <h3>No problems found.</h3>
 
                     <p>
                       {selectedCategories.length > 0
                         ? "Try selecting a different category."
-                        : "New problems will appear here."}
+                        : "Approved problems will appear here."}
                     </p>
 
                     {selectedCategories.length > 0 && (
@@ -1575,11 +2088,8 @@ function ProblemsContent({
                         Clear Filters
                       </button>
                     )}
-
                   </div>
-
                 )}
-
               </div>
 
               {/* PAGINATION */}
@@ -1594,17 +2104,13 @@ function ProblemsContent({
                     loading={listLoading}
                   />
                 )}
-
             </div>
-
           </div>
-
         </section>
 
         {/* PAGE FOOTER */}
 
         <div className="problems-footer">
-
           <span>
             BHARAT STARTUP / PROBLEM DIRECTORY
           </span>
@@ -1613,13 +2119,11 @@ function ProblemsContent({
             {countsLoading || countsError
               ? "--"
               : totalProblems}
+
             {" "}CHALLENGES. ENDLESS POSSIBILITIES.
           </span>
-
         </div>
-
       </section>
-
     </main>
   );
 }
@@ -1627,6 +2131,7 @@ function ProblemsContent({
 // ========================================
 // MAIN PROBLEMS PAGE
 // ========================================
+
 function Problems() {
   const {
     token,

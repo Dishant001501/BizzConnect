@@ -1,0 +1,461 @@
+/* ========================================
+   BUSINESS LISTING STATUS PAGE
+======================================== */
+
+.business-listing-status-page {
+    width: 100%;
+    min-height: 80vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 20px;
+
+    background: #f3f3f0;
+    color: #171717;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   STATUS CARD
+======================================== */
+
+.business-listing-status-card {
+    --bls-status-color: #73766b;
+    --bls-status-background: #eeefe9;
+
+    width: 100%;
+    max-width: 540px;
+
+    padding: 44px 38px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e5dd;
+    border-radius: 22px;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.045);
+
+    animation: blsEntrance 0.45s ease both;
+}
+
+/* ========================================
+   STATUS COLORS
+======================================== */
+
+.bls-pending {
+    --bls-status-color: #a16207;
+    --bls-status-background: #fff5d9;
+}
+
+.bls-approved {
+    --bls-status-color: #398044;
+    --bls-status-background: #e9f8e8;
+}
+
+.bls-rejected {
+    --bls-status-color: #c24141;
+    --bls-status-background: #ffeded;
+}
+
+.bls-inactive,
+.bls-unknown {
+    --bls-status-color: #73766b;
+    --bls-status-background: #eeefe9;
+}
+
+/* ========================================
+   STATUS ICON
+======================================== */
+
+.bls-status-icon {
+    width: 86px;
+    height: 86px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bls-status-background);
+    color: var(--bls-status-color);
+
+    border-radius: 50%;
+
+    margin-bottom: 22px;
+}
+
+/* ========================================
+   STATUS LABEL
+======================================== */
+
+.bls-status-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    color: var(--bls-status-color);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+
+    margin-bottom: 15px;
+}
+
+.bls-status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ========================================
+   HEADING AND DESCRIPTION
+======================================== */
+
+.business-listing-status-card h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+
+    color: #171717;
+
+    margin: 0 0 14px;
+}
+
+.bls-description {
+    max-width: 400px;
+
+    color: #73766b;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0 0 28px;
+}
+
+/* ========================================
+   BUSINESS PREVIEW
+======================================== */
+
+.bls-business-preview {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    padding: 16px;
+
+    background: #f7f8f4;
+
+    border: 1px solid #e4e7dc;
+    border-radius: 13px;
+
+    box-sizing: border-box;
+
+    text-align: left;
+}
+
+.bls-business-initials {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaffcf;
+    color: #476b21;
+
+    border: 1px solid #d8edbf;
+    border-radius: 11px;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.bls-business-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bls-business-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #171717;
+
+    overflow-wrap: anywhere;
+
+    margin: 0 0 6px;
+}
+
+.bls-business-info p {
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #73766b;
+
+    overflow-wrap: anywhere;
+
+    margin: 0;
+}
+
+/* ========================================
+   INFORMATION MESSAGE
+======================================== */
+
+.bls-information {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+    padding: 16px;
+
+    margin: 20px 0 25px;
+
+    background: var(--bls-status-background);
+    color: var(--bls-status-color);
+
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    text-align: left;
+}
+
+.bls-information svg {
+    flex-shrink: 0;
+}
+
+.bls-information p {
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+/* ========================================
+   REJECTION REASON
+======================================== */
+
+.bls-rejection-reason {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+    padding: 16px;
+
+    margin-top: 18px;
+
+    background: #fff7f7;
+    color: #c24141;
+
+    border: 1px solid #f1c6c6;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    text-align: left;
+}
+
+.bls-rejection-reason svg {
+    flex-shrink: 0;
+}
+
+.bls-rejection-reason h4 {
+    font-size: 13px;
+    font-weight: 700;
+
+    margin: 0 0 7px;
+}
+
+.bls-rejection-reason p {
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    margin: 0;
+}
+
+/* ========================================
+   PRIMARY ACTION BUTTON
+======================================== */
+
+.bls-primary-button {
+    width: 100%;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 12px;
+
+    background: #b7ff55;
+    color: #171717;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.bls-primary-button:hover {
+    background: #a6ed46;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   REFRESH BUTTON
+======================================== */
+
+.bls-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 12px 18px;
+
+    margin-top: 14px;
+
+    background: transparent;
+    color: #505348;
+
+    border: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.bls-refresh-button:hover {
+    color: #476b21;
+}
+
+.bls-refresh-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   BACK TO HOME
+======================================== */
+
+.bls-home-link {
+    margin-top: 7px;
+
+    color: #85877d;
+
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.bls-home-link:hover {
+    color: #171717;
+}
+
+.bls-primary-button:focus-visible,
+.bls-refresh-button:focus-visible,
+.bls-home-link:focus-visible {
+    outline: 2px solid #83b83d;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   ENTRANCE ANIMATION
+======================================== */
+
+@keyframes blsEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .business-listing-status-page {
+        min-height: 75vh;
+        padding: 35px 15px;
+    }
+
+    .business-listing-status-card {
+        padding: 30px 22px;
+        border-radius: 16px;
+    }
+
+    .bls-status-icon {
+        width: 72px;
+        height: 72px;
+    }
+
+    .bls-business-preview {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .bls-description {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .business-listing-status-card {
+        animation: none;
+    }
+
+    .bls-primary-button,
+    .bls-refresh-button {
+        transition: none;
+    }
+
+}

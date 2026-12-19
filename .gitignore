@@ -44,3 +44,9 @@ Thumbs.db
 # Old generated frontend assets
 /client/assets/index-*.js
 /client/assets/index-*.css
+# Local admin and testing scripts
+/admin/server/scripts/createAdmin.js
+/server/scripts/seedTestProblems.js
+
+# Backup files
+*.bak
