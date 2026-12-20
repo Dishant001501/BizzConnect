@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -6,42 +5,69 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const connectDB = require("./config/db");
-const Blog = require("./models/Blog");
 
-// Admin routes
-const adminAuthRoutes = require("./routes/adminAuthRoutes");
-const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
-const adminBusinessRoutes = require("./routes/adminBusinessRoutes");
-const adminProblemRoutes = require("./routes/adminProblemRoutes");
-const adminBlogRoutes = require("./routes/adminBlogRoutes");
-const adminUserRoutes = require("./routes/adminUserRoutes");
-const adminEnquiryRoutes = require("./routes/adminEnquiryRoutes");
+// ==========================================
+// ENVIRONMENT VALIDATION
+// ==========================================
 
-
-const app = express();
-
-// Environment validation
 if (
     !process.env.ADMIN_JWT_SECRET ||
     process.env.ADMIN_JWT_SECRET.length < 64
 ) {
-    console.error("Admin JWT secret is missing or insecure");
-    process.exit(1);
+    throw new Error(
+        "Admin JWT secret is missing or insecure"
+    );
 }
 
-// Security middleware
+// ==========================================
+// EXPRESS APPLICATION
+// ==========================================
+
+const app = express();
+
+// ==========================================
+// SECURITY MIDDLEWARE
+// ==========================================
+
 app.use(helmet());
+
+// ==========================================
+// CORS CONFIGURATION
+// ==========================================
 
 app.use(
     cors({
         origin: process.env.ADMIN_CLIENT_URL,
-        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allowedHeaders: ["Content-Type", "Authorization"],
+
+        methods: [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+        ],
+
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization",
+        ],
+
+        // Cache successful browser preflight
+        // permissions for up to 10 minutes
+
+        maxAge: 600,
     })
 );
 
-// Body parser
-app.use(express.json({ limit: "1mb" }));
+// ==========================================
+// REQUEST BODY PARSER
+// ==========================================
+
+app.use(
+    express.json({
+        limit: "1mb",
+    })
+);
 
 app.use(
     express.urlencoded({
@@ -50,44 +76,198 @@ app.use(
     })
 );
 
-// Test route
+// ==========================================
+// ROOT API
+// ==========================================
+
 app.get("/", (req, res) => {
-    res.status(200).json({
+
+    res.json({
         success: true,
         message: "Bizzconnect Admin Backend is Running!",
     });
+
 });
 
-// Health check
+// ==========================================
+// SERVER HEALTH CHECK
+// ==========================================
+
 app.get("/api/admin/health", (req, res) => {
-    res.status(200).json({
+
+    res.json({
         success: true,
         service: "Bizzconnect Admin Backend",
         status: "Running",
     });
+
 });
 
-// API routes
-app.use("/api/admin/auth", adminAuthRoutes);
-app.use("/api/admin/dashboard", adminDashboardRoutes);
-app.use("/api/admin/businesses", adminBusinessRoutes);
-app.use("/api/admin/problems", adminProblemRoutes);
-app.use("/api/admin/blogs", adminBlogRoutes);
-app.use("/api/admin/users", adminUserRoutes);
-app.use("/api/admin/enquiries", adminEnquiryRoutes);
+// ==========================================
+// DATABASE CONNECTION MIDDLEWARE
+// ==========================================
 
+app.use("/api/admin", async (req, res, next) => {
 
-// Route not found
+    // Prevent caching sensitive admin responses
+
+    res.setHeader("Cache-Control", "no-store");
+
+    // Start performance measurement
+
+    const start = performance.now();
+
+    try {
+
+        // Reuse available database connection
+
+        await connectDB();
+
+    } catch (error) {
+
+        console.error(
+            "Admin DB connection failed:",
+            error.name
+        );
+
+        return res.status(503).json({
+            success: false,
+            message: "Database temporarily unavailable",
+        });
+
+    }
+
+    // Measure database connection waiting time
+
+    const wait = (
+        performance.now() - start
+    ).toFixed(1);
+
+    res.setHeader(
+        "Server-Timing",
+        "dbconnect;dur=" + wait
+    );
+
+    // ======================================
+    // BLOG PERFORMANCE MONITORING
+    // ======================================
+
+    if (
+        req.path.startsWith("/blogs") &&
+        req.method !== "GET"
+    ) {
+
+        const method = req.method;
+
+        res.once("finish", () => {
+
+            console.log(
+                "Admin blog",
+                method,
+                res.statusCode,
+                {
+                    dbConnectMs: Number(wait),
+
+                    totalMs: Math.round(
+                        performance.now() - start
+                    ),
+                }
+            );
+
+        });
+
+    }
+
+    next();
+
+});
+
+// ==========================================
+// ADMIN AUTHENTICATION ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/auth",
+    require("./routes/adminAuthRoutes")
+);
+
+// ==========================================
+// ADMIN DASHBOARD ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/dashboard",
+    require("./routes/adminDashboardRoutes")
+);
+
+// ==========================================
+// BUSINESS MANAGEMENT ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/businesses",
+    require("./routes/adminBusinessRoutes")
+);
+
+// ==========================================
+// PROBLEM MANAGEMENT ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/problems",
+    require("./routes/adminProblemRoutes")
+);
+
+// ==========================================
+// BLOG MANAGEMENT ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/blogs",
+    require("./routes/adminBlogRoutes")
+);
+
+// ==========================================
+// USER MANAGEMENT ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/users",
+    require("./routes/adminUserRoutes")
+);
+
+// ==========================================
+// ENQUIRY MANAGEMENT ROUTES
+// ==========================================
+
+app.use(
+    "/api/admin/enquiries",
+    require("./routes/adminEnquiryRoutes")
+);
+
+// ==========================================
+// ROUTE NOT FOUND
+// ==========================================
+
 app.use((req, res) => {
+
     res.status(404).json({
         success: false,
         message: "API route not found",
     });
+
 });
 
-// Global error handler
+// ==========================================
+// GLOBAL ERROR HANDLER
+// ==========================================
+
 app.use((error, req, res, next) => {
-    console.error("Admin Server Error:", error.name);
+
+    console.error(
+        "Admin Server Error:",
+        error.name
+    );
 
     if (res.headersSent) {
         return next(error);
@@ -95,43 +275,58 @@ app.use((error, req, res, next) => {
 
     const status = error.status || 500;
 
-    return res.status(status).json({
+    res.status(status).json({
+
         success: false,
+
         message:
             status >= 500
                 ? "Internal server error"
                 : error.message,
+
     });
+
 });
 
-// Start server
-const PORT = process.env.PORT || 5001;
+// ==========================================
+// LOCAL DEVELOPMENT SERVER
+// ==========================================
 
-const startServer = async () => {
-    try {
-        await connectDB();
+if (
+    process.env.VERCEL !== "1" &&
+    require.main === module
+) {
 
-        await Blog.init();
-        await Blog.createIndexes();
+    const port = process.env.PORT || 5001;
 
-        console.log("Blog indexes initialized successfully!");
+    connectDB()
+        .then(() => {
 
-        app.listen(PORT, () => {
-            console.log("----------------------------------------");
-            console.log("Bizzconnect Admin Backend");
-            console.log(`Server running on port ${PORT}`);
-            console.log(`URL: http://localhost:${PORT}`);
-            console.log("----------------------------------------");
+            app.listen(port, () => {
+
+                console.log(
+                    "Admin server running on port",
+                    port
+                );
+
+            });
+
+        })
+        .catch((error) => {
+
+            console.error(
+                "Admin startup failed:",
+                error.name
+            );
+
+            process.exit(1);
+
         });
 
-    } catch (error) {
-        console.error(
-            "Admin server startup failed:",
-            error.message
-        );
+}
 
-        process.exit(1);
-    }
-};
+// ==========================================
+// EXPORT EXPRESS APP FOR VERCEL
+// ==========================================
 
-startServer();
+module.exports = app;
