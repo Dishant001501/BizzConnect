@@ -14,7 +14,6 @@ import BlogForm from "../Components/BlogForm";
 import {
     getBlogById,
     updateBlog,
-    publishBlog,
 } from "../Services/adminBlogService";
 
 import "../Styles/BlogForm.css";
@@ -118,39 +117,18 @@ function EditBlogForm({ blogId }) {
         setSubmitting(true);
         setSubmitError("");
 
-        let changesSaved = false;
+        const publish = blog.status === "draft" && action === "published";
 
         try {
-            const response = await updateBlog(
-                blogId,
-                blogData
-            );
-
+            const response = await updateBlog(blogId, blogData, publish);
             if (!response.success) {
-                throw new Error(
-                    response.message ||
-                    "Unable to update article."
-                );
+                throw new Error(response.message || "Unable to update article.");
             }
 
-            changesSaved = true;
-
-            // Publish only when explicitly requested
-            // for an existing draft.
-
-            if (
-                blog.status === "draft" &&
-                action === "published"
-            ) {
-                const publishResponse =
-                    await publishBlog(blogId);
-
-                if (!publishResponse.success) {
-                    throw new Error(
-                        publishResponse.message ||
-                        "Unable to publish article."
-                    );
-                }
+            // An older API can accept the edits but ignore the publish flag.
+            if (publish && response.blog?.status !== "published") {
+                setSubmitError("Publication was not confirmed. Check Manage Blogs before retrying.");
+                return;
             }
 
             // Existing published and archived articles
@@ -167,9 +145,9 @@ function EditBlogForm({ blogId }) {
                 "Something went wrong.";
 
             setSubmitError(
-                changesSaved
-                    ? `Article changes were saved, but publishing could not be confirmed. ${message}`
-                    : message
+                error.response
+                    ? message
+                    : `${message} Check Manage Blogs before retrying.`
             );
         } finally {
             requestInProgress.current = false;

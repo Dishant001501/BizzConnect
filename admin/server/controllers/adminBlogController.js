@@ -494,7 +494,9 @@ const validateRequiredCoverImage = async (blog) => {
     // No fixed width or height restriction.
     // No cropping or stretching.
 
+    const started = performance.now();
     await validateCoverUrl(coverImage);
+    console.info("Blog cover validation ms", Math.round(performance.now() - started));
 
 };
 
@@ -575,6 +577,13 @@ const handleBlogError = (
 
         });
 
+    }
+
+    if (error.name === "DocumentNotFoundError") {
+        return res.status(409).json({
+            success: false,
+            message: "Article changed or was removed. Reload before retrying.",
+        });
     }
 
     if (error.code === 11000) {
@@ -742,7 +751,9 @@ const createBlog = async (req, res) => {
                     ? "Blog published successfully"
                     : "Blog draft created successfully",
 
-            blog,
+            blog: req.query.compact === "1"
+                ? { _id: blog._id, status: blog.status }
+                : blog,
 
         });
 
@@ -1002,6 +1013,11 @@ const updateBlog = async (req, res) => {
 
         }
 
+        if (req.query.publish !== undefined && req.query.publish !== "1") {
+            badRequest("Invalid publish option");
+        }
+        const publish = req.query.publish === "1";
+
         const updates = prepareBlogData(req.body);
 
         if (Object.keys(updates).length === 0) {
@@ -1034,13 +1050,24 @@ const updateBlog = async (req, res) => {
         // VALIDATE UPDATED ARTICLE
         // ====================================
 
-        if (blog.status === "published") {
+        // An explicit publish request can transition only a current draft.
+        if (publish && blog.status !== "draft") {
+            return res.status(409).json({
+                success: false,
+                message: "Article status changed. Reload before publishing.",
+            });
+        }
 
-            // Published articles must satisfy
-            // all publication requirements.
-
+        if (publish || blog.status === "published") {
             await validatePublishing(blog);
-
+            if (publish) {
+                blog.$where = { status: "draft" };
+                blog.status = "published";
+                if (!blog.publishedAt) {
+                    blog.publishedAt = new Date();
+                    blog.publishedBy = String(req.admin._id);
+                }
+            }
         } else {
 
             // Draft and archived articles must
@@ -1068,7 +1095,9 @@ const updateBlog = async (req, res) => {
             message:
                 "Blog updated successfully",
 
-            blog,
+            blog: req.query.compact === "1"
+                ? { _id: blog._id, status: blog.status }
+                : blog,
 
         });
 

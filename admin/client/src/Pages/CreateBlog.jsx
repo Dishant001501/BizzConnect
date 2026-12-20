@@ -97,7 +97,8 @@ function CreateBlog() {
 
             const response = await createBlog(
                 blogData,
-                status
+                status,
+                true // Only the ID and status are needed here.
             );
 
             // =================================

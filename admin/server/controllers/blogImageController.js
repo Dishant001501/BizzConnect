@@ -206,6 +206,7 @@ const uploadBlogImage = async (req, res) => {
         // VALIDATE AND PROCESS IMAGE
         // ====================================
 
+        const start = performance.now();
         const processedImage =
             await prepareUploadedImage(
                 req.file.buffer,
@@ -239,6 +240,7 @@ const uploadBlogImage = async (req, res) => {
         // UPLOAD VALIDATED IMAGE
         // ====================================
 
+        const ready = performance.now();
         const result = await uploadToCloudinary(
             processedImage,
             kind
@@ -247,6 +249,12 @@ const uploadBlogImage = async (req, res) => {
         // ====================================
         // RETURN UPLOADED IMAGE INFORMATION
         // ====================================
+
+        console.info("Blog image timing (ms)", {
+            kind,
+            processing: Math.round(ready - start),
+            cloudinary: Math.round(performance.now() - ready),
+        });
 
         return res.status(201).json({
 

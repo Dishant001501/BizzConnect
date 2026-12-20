@@ -48,7 +48,8 @@ export const getBlogById = async (
 
 export const createBlog = async (
     blogData,
-    status = "draft"
+    status = "draft",
+    compact = false
 ) => {
 
     const response = await adminAPI.post(
@@ -60,6 +61,7 @@ export const createBlog = async (
         {
             params: {
                 status,
+                compact: compact ? "1" : undefined,
             },
 
             timeout: 30000,
@@ -77,7 +79,8 @@ export const createBlog = async (
 
 export const updateBlog = async (
     blogId,
-    blogData
+    blogData,
+    publish = false
 ) => {
 
     const response = await adminAPI.put(
@@ -87,6 +90,7 @@ export const updateBlog = async (
         blogData,
 
         {
+            params: publish ? { publish: "1", compact: "1" } : undefined,
             timeout: 30000,
         }
 

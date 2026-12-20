@@ -536,6 +536,7 @@ function BlogForm({
         setProcessing(true);
 
         let imageTask = null;
+        const started = performance.now();
 
         try {
 
@@ -545,95 +546,45 @@ function BlogForm({
             let authorPhoto =
                 formData.author.photo.trim();
 
-            // ====================================
-            // VALIDATE COVER IMAGE
-            // ====================================
+            // Local files have already passed validateBlogImage on selection.
+            // Check both URLs before starting any uploads. Wait for both
+            // uploads even on partial failure so retries reuse successes.
+            const tasks = [
+                { kind: "cover", file: coverFile, url: coverImage },
+                { kind: "author", file: authorFile, url: authorPhoto },
+            ];
 
-            imageTask = {
-                kind: "cover",
-                source: coverFile ? "file" : "url",
-            };
-
-            clearImageError("cover");
-
-            await validateBlogImage(
-                coverFile || coverImage,
-                "cover"
-            );
-
-            // ====================================
-            // VALIDATE OPTIONAL AUTHOR PHOTO
-            // ====================================
-
-            imageTask = {
-                kind: "author",
-                source: authorFile ? "file" : "url",
-            };
-
-            clearImageError("author");
-
-            if (authorFile || authorPhoto) {
-
-                await validateBlogImage(
-                    authorFile || authorPhoto,
-                    "author"
-                );
-
+            async function runImagePhase(run) {
+                const results = await Promise.allSettled(tasks.map(run));
+                const failed = results.findIndex(r => r.status === "rejected");
+                if (failed !== -1) {
+                    const task = tasks[failed];
+                    imageTask = {
+                        kind: task.kind,
+                        source: task.file ? "file" : "url",
+                    };
+                    throw results[failed].reason;
+                }
             }
 
-            // ====================================
-            // UPLOAD COVER IMAGE TO CLOUDINARY
-            // ====================================
+            await runImagePhase(async ({ kind, file, url }) => {
+                clearImageError(kind);
+                if (!file && url) await validateBlogImage(url, kind);
+            });
 
-            if (coverFile) {
-
-                imageTask = {
-                    kind: "cover",
-                    source: "file",
-                };
-
-                coverImage = await uploadBlogImage(
-                    coverFile,
-                    "cover"
-                );
-
-                updateField(
-                    "coverImage",
-                    coverImage
-                );
-
-                setCoverFile(null);
-
-                clearImageError("cover");
-
-            }
-
-            // ====================================
-            // UPLOAD AUTHOR PHOTO TO CLOUDINARY
-            // ====================================
-
-            if (authorFile) {
-
-                imageTask = {
-                    kind: "author",
-                    source: "file",
-                };
-
-                authorPhoto = await uploadBlogImage(
-                    authorFile,
-                    "author"
-                );
-
-                updateAuthor(
-                    "photo",
-                    authorPhoto
-                );
-
-                setAuthorFile(null);
-
-                clearImageError("author");
-
-            }
+            await runImagePhase(async ({ kind, file }) => {
+                if (!file) return;
+                const url = await uploadBlogImage(file, kind);
+                if (kind === "cover") {
+                    coverImage = url;
+                    updateField("coverImage", url);
+                    setCoverFile(null);
+                } else {
+                    authorPhoto = url;
+                    updateAuthor("photo", url);
+                    setAuthorFile(null);
+                }
+            });
 
             // Image processing complete
 
@@ -682,7 +633,13 @@ function BlogForm({
 
             };
 
+            const imagesReady = performance.now();
             await onSubmit(payload, action);
+            console.info("Blog submit timing (ms)", {
+                images: Math.round(imagesReady - started),
+                save: Math.round(performance.now() - imagesReady),
+                total: Math.round(performance.now() - started),
+            });
 
         } catch (error) {
 
