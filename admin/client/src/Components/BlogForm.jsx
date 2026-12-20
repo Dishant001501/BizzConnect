@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -20,7 +20,7 @@ import BlogImageField, {
 } from "./BlogImageField";
 
 import {
-    uploadBlogImage,
+    createImageUploads,
 } from "../Services/blogImageService";
 
 import "../Styles/BlogForm.css";
@@ -174,6 +174,20 @@ function BlogForm({
     const [authorFile, setAuthorFile] =
         useState(null);
 
+    const mounted = useRef(true);
+    const [uploadState, setUploadState] = useState({});
+    const [uploads] = useState(() => createImageUploads((kind, value) => {
+        setUploadState(previous => ({ ...previous, [kind]: value }));
+    }));
+
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+            uploads.dispose();
+        };
+    }, [uploads]);
+
     // General form errors
 
     const [validationError, setValidationError] =
@@ -275,6 +289,7 @@ function BlogForm({
 
     const handleCoverUrlChange = (value) => {
 
+        uploads.clear("cover");
         setCoverFile(null);
 
         clearImageError("cover");
@@ -289,6 +304,7 @@ function BlogForm({
 
     const handleAuthorUrlChange = (value) => {
 
+        uploads.clear("author");
         setAuthorFile(null);
 
         clearImageError("author");
@@ -315,6 +331,7 @@ function BlogForm({
         // Remove selected image
 
         if (!file) {
+            uploads.clear(kind);
 
             if (kind === "cover") {
 
@@ -344,6 +361,8 @@ function BlogForm({
             // No fixed width or height requirement.
 
             await validateBlogImage(file, kind);
+            if (!mounted.current) return;
+            uploads.start(kind, file);
 
             if (kind === "cover") {
 
@@ -382,6 +401,15 @@ function BlogForm({
         }
 
     };
+
+    // ========================================
+    // RETRY ONLY THE FAILED SLOT
+    // ========================================
+    function retryImage(kind, file) {
+        if (!file || busy || requestInProgress.current) return;
+        clearImageError(kind);
+        uploads.start(kind, file, true);
+    }
 
     // ========================================
     // SAVE OR PUBLISH ARTICLE
@@ -546,45 +574,33 @@ function BlogForm({
             let authorPhoto =
                 formData.author.photo.trim();
 
-            // Local files have already passed validateBlogImage on selection.
-            // Check both URLs before starting any uploads. Wait for both
-            // uploads even on partial failure so retries reuse successes.
+            // Reuse pending or completed uploads. Pasted URLs still go
+            // through the existing browser and server checks.
             const tasks = [
                 { kind: "cover", file: coverFile, url: coverImage },
                 { kind: "author", file: authorFile, url: authorPhoto },
             ];
-
-            async function runImagePhase(run) {
-                const results = await Promise.allSettled(tasks.map(run));
-                const failed = results.findIndex(r => r.status === "rejected");
-                if (failed !== -1) {
-                    const task = tasks[failed];
-                    imageTask = {
-                        kind: task.kind,
-                        source: task.file ? "file" : "url",
-                    };
-                    throw results[failed].reason;
-                }
-            }
-
-            await runImagePhase(async ({ kind, file, url }) => {
+            const results = await Promise.allSettled(tasks.map(async ({ kind, file, url }) => {
                 clearImageError(kind);
-                if (!file && url) await validateBlogImage(url, kind);
-            });
+                if (file) return uploads.resolve(kind, file);
+                if (url) await validateBlogImage(url, kind);
+                return url;
+            }));
 
-            await runImagePhase(async ({ kind, file }) => {
-                if (!file) return;
-                const url = await uploadBlogImage(file, kind);
-                if (kind === "cover") {
-                    coverImage = url;
-                    updateField("coverImage", url);
-                    setCoverFile(null);
-                } else {
-                    authorPhoto = url;
-                    updateAuthor("photo", url);
-                    setAuthorFile(null);
+            if (!mounted.current) return;
+            const failed = results.findIndex(result => result.status === "rejected");
+            if (failed !== -1) {
+                const task = tasks[failed];
+                if (task.file) {
+                    // The upload field already shows an error and Retry.
+                    scrollToImageSection(task.kind);
+                    return;
                 }
-            });
+                imageTask = { kind: task.kind, source: "url" };
+                throw results[failed].reason;
+            }
+            coverImage = results[0].value;
+            authorPhoto = results[1].value;
 
             // Image processing complete
 
@@ -762,6 +778,8 @@ function BlogForm({
                         url={formData.coverImage}
 
                         file={coverFile}
+                        upload={uploadState.cover}
+                        onRetry={() => retryImage("cover", coverFile)}
 
                         disabled={busy}
 
@@ -913,6 +931,8 @@ function BlogForm({
                             url={formData.author.photo}
 
                             file={authorFile}
+                            upload={uploadState.author}
+                            onRetry={() => retryImage("author", authorFile)}
 
                             disabled={busy}
 

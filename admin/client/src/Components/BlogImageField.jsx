@@ -319,6 +319,8 @@ function BlogImageField({
     file = null,
     onUrlChange,
     onFileChange,
+    upload,
+    onRetry,
     disabled = false,
     error = null,
     onDismissError,
@@ -594,6 +596,41 @@ function BlogImageField({
 
             </div>
 
+            {file && upload && (
+                <div role="status" aria-live="polite" style={{
+                    display: "flex", alignItems: "center", flexWrap: "wrap",
+                    gap: 8, marginTop: 8, fontSize: 13, fontWeight: 600,
+                }}>
+                    {upload.state === "sending" && (
+                        <>
+                            <progress
+                                aria-label={isCover ? "Cover upload" : "Author photo upload"}
+                                max={100}
+                                value={upload.percent === 100 ? undefined : upload.percent ?? undefined}
+                                style={{ accentColor: "#568516", width: 112 }}
+                            />
+                            {upload.percent === 100
+                                ? "Processing image…"
+                                : upload.percent == null ? "Uploading…" : `Uploading ${upload.percent}%`}
+                        </>
+                    )}
+                    {upload.state === "ready" && (
+                        <span style={{ color: "#36731e" }}>✓ Uploaded</span>
+                    )}
+                    {upload.state === "failed" && (
+                        <>
+                            <span style={{ color: "#ac2828" }}>{upload.message}</span>
+                            <button type="button" disabled={disabled} onClick={onRetry}
+                                style={{ padding: "7px 12px", background: "#b7ff55",
+                                    color: "#171717", borderRadius: 6, border: 0,
+                                    cursor: disabled ? "wait" : "pointer" }}>
+                                Retry upload
+                            </button>
+                        </>
+                    )}
+                </div>
+            )}
+
             {/* =================================
                 DEVICE IMAGE ERROR
             ================================= */}
@@ -625,6 +662,10 @@ function BlogImageField({
                     </strong>
 
                 )}
+
+                <span>
+                    Files upload when selected, before you save the article.
+                </span>
 
                 <span>
                     JPG, PNG or WebP · Maximum 5 MB
