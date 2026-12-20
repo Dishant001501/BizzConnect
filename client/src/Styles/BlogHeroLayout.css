@@ -601,3 +601,91 @@
     height: clamp(220px, 60vw, 360px);
   }
 }
+
+
+
+/* ========================================
+   BIZZCONNECT FULL IMAGE WITH BLURRED BACKGROUND
+======================================== */
+
+.bd-header .bd-split-hero .bd-hero-media {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    background: #171717;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BLURRED BACKGROUND IMAGE */
+
+.bd-header .bd-split-hero .bd-hero-media
+.bd-hero-cover-background {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    filter: blur(30px) brightness(0.65) !important;
+    transform: scale(1.2) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 0 !important;
+    pointer-events: none;
+}
+
+/* SUBTLE DARK OVERLAY */
+
+.bd-header .bd-split-hero .bd-hero-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.12);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ORIGINAL IMAGE WITHOUT CROPPING */
+
+.bd-header.bd-split-header .bd-split-hero
+.bd-hero-media img.bd-hero-cover-image {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    filter: none !important;
+    transform: none !important;
+    background: transparent !important;
+    z-index: 2 !important;
+}
+
+/* IMAGE CREDIT */
+
+.bd-header .bd-hero-media .bd-hero-credit {
+    position: absolute;
+    z-index: 3 !important;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 700px) {
+
+    .bd-header .bd-split-hero .bd-hero-media
+    .bd-hero-cover-background {
+        filter: blur(20px) brightness(0.65) !important;
+        transform: scale(1.18) !important;
+    }
+
+}
